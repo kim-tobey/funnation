@@ -113,9 +113,9 @@
       <div class="lang-pop" id="lang-pop" role="menu" aria-labelledby="lang-pop-title" data-node-id="65514:33873" hidden>
         <p class="lang-pop__title" id="lang-pop-title">언어 변경</p>
         <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="true" lang="ko"><img src="assets/v2/lang/flag-kr.svg" width="24" height="17.1429" alt="">한국어</button>
-        <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false"><img src="assets/v2/lang/flag-us.svg" width="24" height="17.1429" alt="">영어</button>
-        <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false"><img src="assets/v2/lang/flag-cn.svg" width="24" height="17.1429" alt="">중국어</button>
-        <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false"><img src="assets/v2/lang/flag-jp.svg" width="24" height="17.1429" alt="">일본어</button>
+        <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false" lang="en"><img src="assets/v2/lang/flag-us.svg" width="24" height="17.1429" alt="">English</button>
+        <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false" lang="zh"><img src="assets/v2/lang/flag-cn.svg" width="24" height="17.1429" alt="">中文</button>
+        <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false" lang="ja"><img src="assets/v2/lang/flag-jp.svg" width="24" height="17.1429" alt="">日本語</button>
       </div>
 
     </div>
@@ -1374,6 +1374,18 @@
               <span class="method__text">
                 <strong>휴대폰 인증</strong>
                 <span>본인 명의 휴대폰으로 인증하기</span>
+              </span>
+              <span class="method__check" aria-hidden="true"><img src="assets/signup/glyph.svg" width="16" height="16" alt=""></span>
+            </label>
+            <!-- 신분증 인증 (65257:143778, 2026-11-30 추가) — 시안 설명 글이 휴대폰 문구 그대로라 '신분증으로'로 바꿈 -->
+            <label class="method">
+              <input type="radio" name="verify" value="id">
+              <span class="method__icon" aria-hidden="true">
+                <img class="method__id" src="assets/signup/id-card.png" width="31" height="20" alt="">
+              </span>
+              <span class="method__text">
+                <strong>신분증 인증</strong>
+                <span>본인 명의 신분증으로 인증하기</span>
               </span>
               <span class="method__check" aria-hidden="true"><img src="assets/signup/glyph.svg" width="16" height="16" alt=""></span>
             </label>

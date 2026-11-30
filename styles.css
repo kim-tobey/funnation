@@ -5149,10 +5149,35 @@ ul {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 80px 16px 120px;
+  padding: 40px 16px 120px;
 }
+/* PC 머리 줄 (2026-11-30 사용자 요청 — PC 도 모바일 시안 65257:142469 처럼): 앱바와 같은 56 줄에
+   뒤로 48(왼쪽 4) + 제목 왼쪽 정렬(SemiBold 22 / 28), 아래 18 → 단계 표시. 모바일은 앱바가 대신해 숨김 */
+.signup__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 375px;
+  max-width: 100%;
+  height: 56px;
+  margin-bottom: 18px;
+  padding: 0 4px;
+}
+.signup__back {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.signup__back:hover {
+  background: var(--color-bg-400);
+}
+[data-theme="light"] .signup__back img { content: url("assets/light/mo/appbar-back.svg"); }
 .signup__title {
-  margin: 0 0 32px;
+  margin: 0;
   font-size: 22px;
   font-weight: 600;
   line-height: 28px;
@@ -5649,8 +5674,28 @@ ul {
   .signup {
     padding: 18px 0 calc(var(--bottom-nav-h) + 18px);
   }
-  .signup__title {
+  .signup__title,
+  .signup__bar {
     display: none;
+  }
+  /* 로그아웃 상태 모바일 앱바 — 잡화점 · 언어 아이콘 없음 (2026-11-30 사용자 요청). 홈은 검색 · 로고 · 메뉴,
+     다른 화면은 뒤로 · 제목 · 메뉴 */
+  [data-auth="out"] .mo-appbar .mo-appbar__crown,
+  [data-auth="out"] .mo-appbar [data-lang-btn] {
+    display: none;
+  }
+  [data-auth="out"] .mo-appbar--page .mo-appbar__title {
+    right: 56px;
+  }
+  /* 앱바 제목 — 시안처럼 뒤로 바로 옆 왼쪽 정렬(x 56), 오른쪽 메뉴(48) 앞까지 */
+  [data-view="signup"] .mo-appbar__title {
+    right: 56px;
+    left: 56px;
+    text-align: left;
+  }
+  /* 바탕 — 시안 #141517 단색을 가까운 DS 색 BG 200 으로 (홈 그라데이션 대신) */
+  [data-theme="dark"][data-view="signup"] {
+    --bg-page: var(--color-bg-200);
   }
   .signup__page {
     width: 100%;
@@ -7837,7 +7882,7 @@ ul {
    펀네이션 정책안내 · 이용안내 (v2.0 65571:109874) — terms.html. 시안은 PC 다크만 있음
    ============================================================ */
 /* 위 64 · 좌우 44 · 아래 64(푸터까지) — 제목 → 탭 44 · 탭 → 본문 64 */
-.terms {
+[data-page="terms"] .terms {
   display: flex;
   flex-direction: column;
   gap: 44px;
@@ -7848,7 +7893,7 @@ ul {
   padding: 64px 44px;
 }
 /* Headline/H5 (65571:109879) — 2뎁스 메뉴가 없는 페이지의 제목은 S-Core Dream 28 */
-.terms__title {
+[data-page="terms"] .terms__title {
   margin: 0;
   font-family: var(--font-score);
   font-size: 28px;
@@ -7857,7 +7902,7 @@ ul {
   letter-spacing: -0.01em;
   color: var(--color-text-strong);
 }
-.terms__body {
+[data-page="terms"] .terms__body {
   display: flex;
   flex-direction: column;
   gap: 64px;
@@ -7967,14 +8012,14 @@ ul {
     top: var(--mo-top);
     bottom: var(--bottom-nav-h);
   }
-  .terms {
+  [data-page="terms"] .terms {
     gap: 0;
     padding: 8px 16px 40px;
   }
-  .terms__title {
+  [data-page="terms"] .terms__title {
     display: none;
   }
-  .terms__body {
+  [data-page="terms"] .terms__body {
     gap: 24px;
   }
   /* 정책 2뎁스 (66352:131183) — 앱바 바로 아래 고정, 가로 스크롤 · 칸 좌우 18 · 16 SemiBold.

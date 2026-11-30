@@ -1572,6 +1572,17 @@ window.FunBlock = (function () {
   });
   new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["data-auth"] });
 
+  // PC 머리 줄 — 모바일 앱바처럼 "← 회원가입"(시안 65257:142469). 18개 페이지 HTML 을 고치지 않게 여기서 감쌈.
+  // 뒤로 버튼은 앱바 뒤로와 같은 data-login-back 이라 아래 처리(2 · 3단계는 이전 단계, 그 밖은 닫기)를 같이 씀
+  var suTitle = view.querySelector(".signup__title");
+  if (suTitle && !view.querySelector(".signup__bar")) {
+    var suBar = document.createElement("div");
+    suBar.className = "signup__bar";
+    suBar.innerHTML = '<button class="signup__back" type="button" data-login-back aria-label="뒤로 가기"><img src="assets/mo/appbar-back.svg" width="24" height="24" alt=""></button>';
+    suTitle.parentNode.insertBefore(suBar, suTitle);
+    suBar.appendChild(suTitle);
+  }
+
   // 앱바 뒤로 가기
   var backs = document.querySelectorAll("[data-login-back]");
   for (var b = 0; b < backs.length; b++) backs[b].addEventListener("click", function (e) {
@@ -1611,9 +1622,11 @@ window.FunBlock = (function () {
   var verified = view.querySelector(".verified");
   function syncVerify() {
     var picked = false;
-    for (var i = 0; i < methods.length; i++) if (methods[i].checked) picked = true;
+    for (var i = 0; i < methods.length; i++) if (methods[i].checked) picked = methods[i].value;
     next2.disabled = !picked;
     verified.hidden = !picked;
+    // 데모 문구 — 휴대폰은 번호, 신분증은 신분증 인증 완료
+    if (picked) verified.querySelector("span").textContent = picked === "id" ? "김펀네 · 신분증 인증 완료" : "김펀네 · 010-****-1234 인증 완료";
   }
   for (var m = 0; m < methods.length; m++) methods[m].addEventListener("change", syncVerify);
   next2.addEventListener("click", function () {
