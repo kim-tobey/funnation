@@ -4633,9 +4633,10 @@ void main() {
 
   function render() {
     var key = location.hash.replace("#", "");
-    // 크리에이터 상품(#passes)은 준비 중 — 탭을 누르면 알림만(data-coming-soon), 주소로 와도 상품 탭 (2026-11-27)
+    // 2026-11-30 개발 서버 구성: 멤버십 · 구독권 · 크리에이터 상품(#studio) · 내 구독(#my) · 인벤토리
     if (key === "shop") key = "membership"; // 예전 상품 탭 주소
-    if (key === "passes" || !page.querySelector('[data-market-panel="' + key + '"]')) key = "membership";
+    if (key === "passes") key = "studio"; // 예전 크리에이터 상품 주소
+    if (!page.querySelector('[data-market-panel="' + key + '"]')) key = "membership";
     tabs.forEach(function (a) {
       var on = a.getAttribute("data-market-tab") === key;
       a.classList.toggle("subnav__tab--active", on);
@@ -4651,8 +4652,8 @@ void main() {
   });
   render();
 
-  // 이용권 장수 — 1~100, 합계 = 6,900원 × 장수
-  var PRICE = 6900;
+  // 이용권 장수 — 1~100, 합계 = 4,900원 × 장수 (2026-11-30 개발 서버 값)
+  var PRICE = 4900;
   var input = page.querySelector("[data-qty-input]");
   var total = page.querySelector("[data-qty-total]");
   var minus = page.querySelector('[data-qty-step="-1"]');
@@ -4688,7 +4689,8 @@ void main() {
   var empty = page.querySelector("[data-market-search-empty]");
   var results = page.querySelector("[data-market-results]");
   var params = new URLSearchParams(location.search);
-  var known = params.get("q") ? { name: params.get("q"), av: params.get("av") || "assets/imgWhiteBg-photo.png" } : null;
+  // 방송국에서 오지 않으면 개발 서버처럼 구독을 연 스트리머 '펀스튜디오' 한 줄을 처음부터 보여 줌 (2026-11-30)
+  var known = params.get("q") ? { name: params.get("q"), av: params.get("av") || "assets/imgWhiteBg-photo.png" } : { name: "펀스튜디오", av: "assets/v2/creator/av-daon.webp" };
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   // 구독 상태 — 서버 연동 전이라 이 브라우저에 저장(funnation-market-subs). 구독하기 ↔ 구독해제 (2026-11-27 사용자 요청)
   var SUBKEY = "funnation-market-subs";
@@ -4701,7 +4703,7 @@ void main() {
   var lastQ = "";
   function search(q) {
     lastQ = q;
-    var hit = known && q && known.name.toLowerCase().indexOf(q.toLowerCase()) !== -1;
+    var hit = known && (!q || known.name.toLowerCase().indexOf(q.toLowerCase()) !== -1);
     if (results) {
       var on = hit && !!subs()[known.name];
       results.hidden = !hit;
@@ -4733,11 +4735,27 @@ void main() {
       e.preventDefault();
       search(form.querySelector("input").value.trim());
     });
-    if (known) {
+    if (params.get("q")) {
       form.querySelector("input").value = known.name;
       search(known.name);
+    } else {
+      search("");
     }
   }
+
+  // 멤버십 칭호 영상 — 움직임 줄이기 설정이면 멈추고 첫 그림(poster)만
+  var emblem = page.querySelector("[data-market-emblem]");
+  if (emblem && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    emblem.removeAttribute("autoplay");
+    emblem.pause();
+  }
+
+  // 내 구독 등록 카드 — 자동결제 · 자동충전 토글(표시만, 서버 연동 전)
+  page.querySelectorAll("[data-market-switch]").forEach(function (sw) {
+    sw.addEventListener("click", function () {
+      sw.setAttribute("aria-checked", sw.getAttribute("aria-checked") === "true" ? "false" : "true");
+    });
+  });
 
   // 새로고침 — 한 바퀴 도는 표시만
   var refresh = page.querySelector("[data-market-refresh]");

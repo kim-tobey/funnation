@@ -379,7 +379,8 @@
         <nav class="subnav__tabs settings-tabs" role="tablist" aria-label="잡화점 메뉴">
           <a class="subnav__tab subnav__tab--active" href="#membership" role="tab" aria-controls="market-membership" aria-selected="true" data-market-tab="membership">멤버십</a>
           <a class="subnav__tab" href="#subs" role="tab" aria-controls="market-subs" data-market-tab="subs">구독권</a>
-          <a class="subnav__tab" href="#passes" role="tab" aria-controls="market-passes" data-market-tab="passes" data-coming-soon>크리에이터 상품</a>
+          <a class="subnav__tab" href="#studio" role="tab" aria-controls="market-studio" data-market-tab="studio">크리에이터 상품</a>
+          <a class="subnav__tab" href="#my" role="tab" aria-controls="market-my" data-market-tab="my">내 구독</a>
           <a class="subnav__tab" href="#inven" role="tab" aria-controls="market-inven" data-market-tab="inven">인벤토리</a>
         </nav>
       </div>
@@ -398,12 +399,17 @@
           <!-- 펀네이션 멤버십 — 정기결제 가입 + 이용권(1장 = 1개월) 구매 -->
           <div class="market-card">
             <div class="market-plan">
-              <span class="market-plan__icon"><img src="assets/v2/gnb/crown.svg" width="24" height="24" alt=""></span>
+              <!-- 멤버십 아이콘 (2026-11-30 개발 서버와 같은 사파이어 왕관 칭호 영상) — 상자 64(아바타 크기 단계), 영상 101 이 상자 밖으로 넘침 -->
+              <span class="market-plan__icon market-plan__icon--emblem"><video src="assets/v2/market/crown-1-sapphire.webm" poster="assets/v2/market/crown-1-sapphire-poster.webp" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true" data-market-emblem></video></span>
               <div class="market-plan__body">
                 <h3 class="market-plan__title">펀네이션 멤버십</h3>
-                <p class="market-plan__desc"><b>월 6,900원</b> · 매월 자동결제 · 언제든 해지(결제된 기간 끝까지 이용)</p>
+                <p class="market-plan__desc"><b>월 4,900원</b> · 이용 중</p>
+                <ul class="market-perks">
+                  <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>광고 제거</li>
+                  <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>멤버십 스티커</li>
+                </ul>
               </div>
-              <button class="st-btn st-btn--primary market-plan__cta" type="button" data-coming-soon>멤버십 가입</button>
+              <a class="st-btn market-plan__cta market-buy__cta" href="#my">내 구독</a>
             </div>
             <hr class="market-rule">
             <div class="market-buy">
@@ -418,7 +424,7 @@
                     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                   </button>
                 </div>
-                <p class="market-buy__total">합계 <strong data-qty-total>6,900원</strong></p>
+                <p class="market-buy__total">합계 <strong data-qty-total>4,900원</strong></p>
                 <button class="st-btn market-buy__cta" type="button" data-coming-soon>멤버십 이용권 사기</button>
               </div>
               <ul class="market-notes">
@@ -426,7 +432,6 @@
                 <li>유효기간 구매 후 1년</li>
                 <li>직접 쓰거나 선물할 수 있어요</li>
                 <li>단건 결제(자동결제 아님)</li>
-                <li>환불은 하나도 쓰거나 선물하지 않은 주문 전체만, 구매 후 180일 안</li>
               </ul>
             </div>
           </div>
@@ -459,6 +464,98 @@
           </div>
         </section>
 
+        <!-- ============ 크리에이터 상품 (2026-11-30 개발 서버 /market/studio) — 펀네이션 스튜디오 플러스 ============ -->
+        <section class="market-panel" id="market-studio" role="tabpanel" data-market-panel="studio" hidden>
+          <header class="market-head">
+            <div>
+              <h2 class="market-head__title">크리에이터 상품</h2>
+              <p class="market-head__desc">방송국을 연 크리에이터를 위한 구독이에요. 위젯·오버레이·랭킹 등 지금 무료인 기능은 그대로 무료예요.</p>
+            </div>
+          </header>
+          <div class="market-card">
+            <div class="market-plan">
+              <span class="market-plan__icon market-plan__icon--studio"><img src="assets/imgGroup15.svg" width="21.4737" height="12" alt=""></span>
+              <div class="market-plan__body">
+                <h3 class="market-plan__title">펀네이션 스튜디오 플러스</h3>
+                <p class="market-plan__desc"><b>월 9,900원</b> · 매월 자동결제 · 언제든 해지</p>
+              </div>
+              <button class="st-btn st-btn--primary market-plan__cta" type="button" data-coming-soon>스튜디오 플러스 시작</button>
+            </div>
+            <hr class="market-rule">
+            <ul class="market-perks market-perks--list">
+              <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>랭커 탐지기 하루 알림 무제한(무료 10회)</li>
+              <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>랭커 탐지 조건 16개(무료 8개)</li>
+              <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>탐지 기록 90일 보관(무료 30일)</li>
+              <li><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>스티커 등록 칸 +5</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ 내 구독 (2026-11-30 개발 서버 /market/subscriptions) — 이용 중 · 등록 카드 · 최근 결제 내역. 서버 연동 전 데모 값 ============ -->
+        <section class="market-panel" id="market-my" role="tabpanel" data-market-panel="my" hidden>
+          <header class="market-head">
+            <div>
+              <h2 class="market-head__title">내 구독</h2>
+              <p class="market-head__desc">펀네이션 멤버십·스트리머 구독·스튜디오의 해지·카드 변경·결제 내역을 한곳에서 관리합니다</p>
+            </div>
+          </header>
+
+          <div class="market-card">
+            <div class="market-card__head market-card__head--row">
+              <h3 class="market-card__title">이용 중</h3>
+              <button class="market-icon-btn" type="button" aria-label="새로고침" data-market-refresh>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 0 1-9.6 3.7M2.5 8a5.5 5.5 0 0 1 9.6-3.7"/><path d="M12.5 1.8v2.7H9.8M3.5 14.2v-2.7h2.7"/></svg>
+              </button>
+            </div>
+            <div class="market-box market-box--row">
+              <div class="market-plan__body">
+                <h4 class="market-plan__title">펀네이션 멤버십 <span class="market-badge">이용 중</span></h4>
+                <p class="market-plan__desc">이용 기간 2026. 11. 28. ~ 2026. 12. 27.<br>다음 결제 2026. 12. 27. · 6,900원</p>
+                <p class="market-plan__desc market-cardno"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="3" width="11" height="8" rx="1.5"/><path d="M1.5 5.8h11"/></svg>557042******6066</p>
+              </div>
+              <div class="market-res__btns">
+                <button class="st-btn market-buy__cta market-btn-sm" type="button" data-coming-soon>카드 변경</button>
+                <button class="market-text-btn" type="button" data-coming-soon>해지</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="market-card">
+            <div class="market-card__head market-card__head--row">
+              <div class="market-card__head">
+                <h3 class="market-card__title">등록 카드</h3>
+                <p class="market-card__desc">카드 한 장으로 멤버십·구독·스튜디오 자동결제와 후원 자동충전을 같이 쓸 수 있습니다.</p>
+              </div>
+              <button class="st-btn market-buy__cta market-btn-sm" type="button" data-coming-soon>+ 카드 추가</button>
+            </div>
+            <div class="market-box">
+              <div class="market-box__top">
+                <p class="market-cardname"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="3" width="11" height="8" rx="1.5"/><path d="M1.5 5.8h11"/></svg>카드(**6066)</p>
+                <div class="market-res__btns">
+                  <button class="market-text-btn" type="button" data-coming-soon>기본 카드로</button>
+                  <button class="st-btn market-buy__cta market-btn-sm" type="button" data-coming-soon>이용 중 구독을 이 카드로</button>
+                </div>
+              </div>
+              <div class="market-toggle-row">
+                <div><p class="market-toggle-row__title" id="mk-auto-pay">자동결제에 사용</p><p class="market-card__desc">멤버십·스트리머 구독·스튜디오 가입과 매월 결제 · 지금 구독 1개 결제 중</p></div>
+                <button class="st-switch" type="button" role="switch" aria-checked="true" aria-labelledby="mk-auto-pay" data-market-switch></button>
+              </div>
+              <div class="market-toggle-row">
+                <div><p class="market-toggle-row__title" id="mk-auto-charge">자동충전에 사용</p><p class="market-card__desc">후원할 때 잔액이 모자라면 모자란 만큼 1,000원 단위로 충전합니다(부가세 10% 별도). 후원할 때마다 결제 금액을 확인받고, 따로 정한 한도 없이 카드 한도까지 결제됩니다.</p></div>
+                <button class="st-switch" type="button" role="switch" aria-checked="true" aria-labelledby="mk-auto-charge" data-market-switch></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="market-card">
+            <h3 class="market-card__title">최근 결제 내역</h3>
+            <ul class="market-pay">
+              <li><span class="market-pay__name">펀네이션 멤버십 · 2회차</span><span class="market-pay__date">2026. 11. 27.</span><b>6,900원</b><span class="market-pay__state">결제 완료</span></li>
+              <li><span class="market-pay__name">펀네이션 멤버십 · 1회차</span><span class="market-pay__date">2026. 11. 27.</span><b>6,900원</b><span class="market-pay__state">결제 완료</span></li>
+            </ul>
+          </div>
+        </section>
+
         <!-- ============ 내 이용권 (2026-11-27 사용자 요청) — 실서비스 개발 서버 /market/passes '인벤토리'를 펀네이션 DS 로
              요약(보유 장 · 구독 중 · 이용권 사기) → 가방(빈 칸 6×2) → 구독 중(멤버십 줄 · 이용 기간 진행 · 연장 해지). 서버 연동 전 데모 값 -->
         <section class="market-panel" id="market-inven" role="tabpanel" data-market-panel="inven" hidden>
@@ -467,16 +564,16 @@
               <h2 class="market-head__title">인벤토리</h2>
               <p class="market-head__desc">1장 = 1개월. 산 것은 쓰거나 선물하고, 받은 것은 원할 때 씁니다.</p>
             </div>
+            <a class="market-link market-link--plain" href="#my">구독 중인 것·해지는 내 구독 →</a>
           </header>
 
           <div class="market-card">
             <div class="market-plan market-inv">
               <span class="market-plan__icon market-inv__icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5Z"/><path d="M15 6v2M15 11v2M15 16v2"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 6h16a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8a2 2 0 0 1 2-2Zm10.2 1.9v1.6h1.6V7.9Zm0 3.3v1.6h1.6v-1.6Zm0 3.3v1.6h1.6v-1.6Z"/></svg>
               </span>
               <dl class="market-inv__stats">
                 <div><dt>보유</dt><dd>0<span>장</span></dd></div>
-                <div><dt>구독 중</dt><dd>1</dd></div>
               </dl>
               <a class="st-btn st-btn--primary market-plan__cta" href="#membership">이용권 사기</a>
             </div>
@@ -505,21 +602,16 @@
           </div>
 
           <div class="market-card">
-            <div class="market-card__head market-card__head--row">
-              <h3 class="market-card__title">구독 중</h3>
-              <a class="market-link" href="#" data-coming-soon>카드·결제 관리</a>
+            <div class="market-card__head">
+              <h3 class="market-card__title">구매 기록</h3>
+              <p class="market-card__desc">환불은 한 장씩 됩니다 — 구매 후 180일 안, 내가 가진 미사용 장만(선물·사용한 장은 빼고).</p>
             </div>
-            <div class="market-plan market-sub">
-              <span class="market-plan__icon"><img src="assets/v2/gnb/crown.svg" width="24" height="24" alt=""></span>
+            <div class="market-box market-box--row">
               <div class="market-plan__body">
-                <h4 class="market-plan__title">펀네이션 멤버십 <span class="market-badge">1개월째</span></h4>
-                <p class="market-plan__desc">2026. 11. 27. ~ 2026. 12. 27.</p>
-                <div class="market-sub__prog">
-                  <span class="market-sub__bar" role="progressbar" aria-label="이용 기간" aria-valuemin="0" aria-valuemax="30" aria-valuenow="1"><i style="width: 3.4%"></i></span>
-                  <span class="market-sub__next">자동 연장 중 · 다음 2026. 12. 27.</span>
-                </div>
+                <h4 class="market-plan__title market-plan__title--sm">펀네이션 멤버십 · 1장 · 4,900원</h4>
+                <p class="market-plan__desc market-plan__desc--meta">2026. 11. 27. 구매 · 유효기간 2027. 11. 27. · 환불 기한 2027. 5. 26. · 선물 0 · 사용 0 · 환불 1</p>
               </div>
-              <button class="st-btn market-plan__cta market-buy__cta" type="button" data-coming-soon>연장 해지</button>
+              <span class="market-plan__desc">환불 가능 없음</span>
             </div>
           </div>
         </section>

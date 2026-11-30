@@ -17048,7 +17048,7 @@ button.subnav__tab {
   .market-res__btns .st-btn { flex: 1 1 0; }
 }
 /* 내 이용권 (2026-11-27) — 개발 서버 '인벤토리'를 DS 카드 부품으로 */
-.market-inv__icon { color: var(--color-brand-primary); }
+.market-inv__icon { color: var(--color-text-normal); } /* 2026-11-30 스튜디오 플러스 아이콘처럼 채운 모양 · 같은 밝은 회색 */
 .market-inv__stats {
   display: flex;
   flex: 1 1 auto;
@@ -17136,6 +17136,40 @@ button.subnav__tab {
   .market-icon-btn.is-spin svg { animation: none; }
 }
 
+/* 2026-11-30 개발 서버(dev.funnation.co.kr/market) 구성 반영 — 멤버십 혜택 체크 · 크리에이터 상품(스튜디오 플러스) · 내 구독(이용 중 · 등록 카드 · 결제 내역) · 인벤토리 구매 기록 */
+.market-perks { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 12px; line-height: 16px; color: var(--color-text-normal); }
+.market-perks li { display: inline-flex; align-items: center; gap: 4px; }
+.market-perks svg { flex: none; color: var(--color-brand-primary); }
+.market-perks--list { flex-direction: column; gap: 10px; margin: 0; font-size: 14px; line-height: 20px; }
+.market-perks--list li { gap: 10px; }
+.market-plan__icon--studio img { display: block; }
+/* 멤버십 칭호 영상 — 개발 서버는 상자 48 · 영상 76(1.58배) · 위로 2.7. 아바타 크기 64 로 같은 비율: 영상 101 · 위로 3.6 (2026-11-30 56 → 64) */
+.market-plan__icon--emblem { position: relative; width: 64px; height: 64px; overflow: visible; }
+.market-plan__icon--emblem video { position: absolute; top: 50%; left: 50%; width: 101px; height: 101px; object-fit: contain; transform: translate(-50%, calc(-50% - 3.6px)); pointer-events: none; }
+.market-box { display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid var(--color-border-200); border-radius: 10px; background: var(--color-bg-200); }
+.market-box--row { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+.market-box__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.market-cardno { display: inline-flex; align-items: center; gap: 6px; }
+.market-cardname { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; color: var(--color-text-strong); }
+.market-btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.market-text-btn { height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--color-text-normal); cursor: pointer; }
+.market-text-btn:hover { background: var(--color-bg-400); }
+.market-toggle-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.market-toggle-row > div { min-width: 0; }
+.market-toggle-row__title { margin: 0 0 2px; font-size: 13px; font-weight: 600; line-height: 20px; color: var(--color-text-strong); }
+.market-toggle-row .st-switch { flex: none; margin-top: 2px; }
+.market-pay { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.market-pay li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-border-200); font-size: 13px; color: var(--color-text-normal); }
+.market-pay li:first-child { border-top: 0; padding-top: 0; }
+.market-pay__name { flex: 1; min-width: 0; }
+.market-pay__date { color: var(--color-text-depth-400); font-variant-numeric: tabular-nums; }
+.market-pay b { font-weight: 700; color: var(--color-text-strong); font-variant-numeric: tabular-nums; }
+.market-pay__state { height: 20px; padding: 0 8px; border-radius: 4px; background: var(--color-bg-400); font-size: 11px; font-weight: 600; line-height: 20px; color: var(--color-text-normal); }
+.market-link--plain { flex: none; text-decoration: none; }
+.market-link--plain:hover { text-decoration: underline; }
+.market-plan__title--sm { font-size: 14px; }
+.market-plan__desc--meta { font-size: 12px; line-height: 18px; }
+
 @media (max-width: 767px) {
   .main__inner.market {
     align-items: stretch;
@@ -17148,6 +17182,7 @@ button.subnav__tab {
   .market-card { gap: 16px; padding: 20px 16px; }
   .market-plan { flex-wrap: wrap; gap: 12px; }
   .market-plan__icon { width: 40px; height: 40px; }
+  .market-plan__icon--emblem { width: 64px; height: 64px; }
   .market-plan__cta { width: 100%; }
   .market-buy__row { flex-wrap: wrap; gap: 12px 16px; }
   .market-buy__cta { width: 100%; }
@@ -17156,6 +17191,19 @@ button.subnav__tab {
   .market-bag { grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .market-sub__prog { flex-wrap: wrap; }
   .market-sub__bar { flex-basis: 100%; }
+  .market-box--row { flex-direction: column; }
+  .market-pay li { flex-wrap: wrap; gap: 4px 12px; }
+  .market-pay__name { flex-basis: 100%; }
+  .market-head { flex-direction: column; align-items: flex-start; }
+  /* 탭 5개 — 균등 분할하면 '크리에이터 상품'이 넘쳐 가로 스크롤로 [구현 제안] */
+  .page--market .subnav__tabs { overflow-x: auto; scrollbar-width: none; }
+  .page--market .subnav__tabs::-webkit-scrollbar { display: none; }
+  .page--market .subnav__tab { flex: 0 0 auto; padding-left: 14px; padding-right: 14px; white-space: nowrap; }
+  .market-card__head--row { align-items: flex-start; gap: 12px; }
+  .market-card__head--row > .market-card__head { flex: 1; min-width: 0; }
+  .market-card .market-btn-sm { width: auto; flex: none; }
+  .market-box { min-width: 0; }
+  .market-box__top .market-res__btns { flex-wrap: wrap; }
   /* 설정 모바일 입력칸(56 · 19) 규칙을 쓰지 않고 PC 와 같은 42 · 14 */
   .market-search .market-search__field {
     min-width: 0;
