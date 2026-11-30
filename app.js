@@ -1581,6 +1581,36 @@ window.FunBlock = (function () {
     suBar.innerHTML = '<button class="signup__back" type="button" data-login-back aria-label="뒤로 가기"><img src="assets/mo/appbar-back.svg" width="24" height="24" alt=""></button>';
     suTitle.parentNode.insertBefore(suBar, suTitle);
     suBar.appendChild(suTitle);
+    // 오른쪽 언어 선택 — 셀렉트 박스 모양(2026-11-30 사용자 요청), 모바일 앱바 "🌐 한국어 ⌄"와 같은 언어 팝업
+    var suLang = document.createElement("button");
+    suLang.type = "button";
+    suLang.className = "signup__lang";
+    suLang.setAttribute("aria-label", "언어 변경");
+    suLang.setAttribute("aria-haspopup", "menu");
+    suLang.setAttribute("aria-expanded", "false");
+    suLang.setAttribute("aria-controls", "lang-pop");
+    suLang.setAttribute("data-lang-btn", "");
+    suLang.innerHTML = '<img src="assets/mo/appbar-lang.svg" width="18" height="18" alt=""><span data-lang-label>한국어</span>' +
+      '<svg class="signup__lang-chev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M11.77 12.83l3.82-3.82a.83.83 0 0 0-1.18-1.18l-3.82 3.84a.83.83 0 0 1-1.18 0L5.59 7.83a.83.83 0 1 0-1.18 1.18l3.82 3.82a2.5 2.5 0 0 0 3.54 0z"/></svg>';
+    suBar.appendChild(suLang);
+  }
+
+  // 모바일 앱바 오른쪽 언어 선택 "🌐 한국어 ⌄" (Figma 65257:142469 우측 메뉴, 2026-11-30) — 회원가입 화면에서만 보임(CSS).
+  // data-lang-btn 이라 아래 언어 팝업 코드가 같이 엶, 고른 언어 이름은 data-lang-label 에 반영
+  var moSide = document.querySelectorAll(".mo-appbar .mo-appbar__side");
+  if (moSide.length && !document.querySelector(".mo-appbar__langsel")) {
+    var ls = document.createElement("button");
+    ls.type = "button";
+    ls.className = "mo-appbar__langsel";
+    ls.setAttribute("aria-label", "언어 변경");
+    ls.setAttribute("aria-haspopup", "menu");
+    ls.setAttribute("aria-expanded", "false");
+    ls.setAttribute("aria-controls", "lang-pop");
+    ls.setAttribute("data-lang-btn", "");
+    ls.innerHTML = '<img src="assets/mo/appbar-lang.svg" width="24" height="24" alt="">' +
+      '<span class="mo-appbar__langsel-text"><span data-lang-label>한국어</span>' +
+      '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M11.77 12.83l3.82-3.82a.83.83 0 0 0-1.18-1.18l-3.82 3.84a.83.83 0 0 1-1.18 0L5.59 7.83a.83.83 0 1 0-1.18 1.18l3.82 3.82a2.5 2.5 0 0 0 3.54 0z"/></svg></span>';
+    moSide[moSide.length - 1].appendChild(ls);
   }
 
   // 앱바 뒤로 가기
@@ -3092,6 +3122,8 @@ window.FunBlock = (function () {
   for (var k = 0; k < items.length; k++) {
     items[k].addEventListener("click", function () {
       for (var j = 0; j < items.length; j++) items[j].setAttribute("aria-checked", items[j] === this ? "true" : "false");
+      var labels = document.querySelectorAll("[data-lang-label]");
+      for (var q = 0; q < labels.length; q++) labels[q].textContent = this.textContent.trim();
       close();
       owner.focus();
     });
