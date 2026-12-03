@@ -3364,13 +3364,21 @@ ul {
   height: 84px;
   margin-top: -1px;
 }
+/* 펀캐시 10% 할인 카드 그림 (68546:32432, 2026-12-03) — 132x79, 카드 오른쪽에서 5px 넘쳐 잘림 · 세로 가운데보다 1px 위 */
+.quick-card img.quick-card__img--cash {
+  right: -5px;
+  width: 132px;
+  height: 79px;
+  margin-top: -1px;
+}
 /* 1024~1279 — 카드가 좁아지면 문구가 그림 밑으로 들어가서, 그림 자리를 비우고 제목은 넘칠 때만 말줄임 · 설명은 두 줄.
    비우는 폭은 그림 왼쪽 끝까지(108px) — 위젯·커뮤니티 그림은 투명 여백이 있어 1440 시안처럼 몇 px 겹쳐도 됨 [구현 제안] */
 @media (min-width: 768px) and (max-width: 1279px) {
   .quick-card__text {
     max-width: calc(100% - 108px);
   }
-  .quick-card:has(.quick-card__img--community) .quick-card__text {
+  .quick-card:has(.quick-card__img--community) .quick-card__text,
+  .quick-card:has(.quick-card__img--cash) .quick-card__text {
     max-width: calc(100% - 106px);
   }
   .quick-card__text strong {
