@@ -500,30 +500,75 @@
           </button>
         </div>
 
-        <!-- 공지 배너 3장 (v2.0 64112:87431) -->
-        <nav class="quick-cards" aria-label="공지">
-            <a class="quick-card" href="#" data-node-id="64112:87432">
+        <!-- 공지 배너 (로그아웃, v2.0 68734:33897) — 7장이 한 줄 띠 안에서 한 장씩 왼쪽으로 미끄러짐. 모양 · 움직임은 씨미(ci.me) 참고, 설명은 한 줄 문구(2026-12-09 사용자 요청) -->
+        <nav class="quick-cards quick-cards--slide" aria-label="공지" data-quick-slider>
+          <div class="quick-cards__view">
+          <div class="quick-cards__track" data-quick-track>
+            <a class="quick-card" href="station.html" data-node-id="68734:33898">
               <span class="quick-card__text">
-                <strong>실시간 후원하기</strong>
-                <span>바로 후원하고 응원 메시지를 전달하세요.</span>
+                <strong>방송국 꾸미기</strong>
+                <span>내 방송국을 개성 있게</span>
+                <em class="quick-card__link">내 방송국 가기 →</em>
               </span>
-              <img src="assets/v2/quick-donate.png" srcset="assets/v2/quick-donate@2x.png 2x, assets/v2/quick-donate@3x.png 3x" width="90" height="54" alt="">
+              <img class="quick-card__img--v3" src="assets/v2/quick/01-channel.webp" width="120" height="72" alt="">
             </a>
-            <!-- 2026-12-03 시안 변경(68535:137404): 가운데 = 펀캐시 10% 할인(새 그림), 위젯은 오른쪽으로, 커뮤니티 카드 빠짐 -->
-            <a class="quick-card" href="#" data-node-id="68535:137422">
+            <a class="quick-card" href="#" data-coming-soon data-node-id="68734:33907">
               <span class="quick-card__text">
-                <strong>펀캐시 10% 할인</strong>
-                <span>조블페이에서 펀캐시 충전하면 10% 할인돼요.</span>
+                <strong>스트림키 재발급</strong>
+                <span>유출 걱정 없이 새 키로</span>
+                <em class="quick-card__link">재발급 페이지 이동하기 →</em>
               </span>
-              <img class="quick-card__img--cash" src="assets/v2/quick-cash.png" srcset="assets/v2/quick-cash@2x.png 2x, assets/v2/quick-cash@3x.png 3x" width="132" height="79" alt="">
+              <img class="quick-card__img--v3" src="assets/v2/quick/02-streamkey.webp" width="120" height="72" alt="">
             </a>
-            <a class="quick-card" href="#" data-node-id="64119:87513">
+            <a class="quick-card" href="#" data-coming-soon data-node-id="68734:33915">
               <span class="quick-card__text">
-                <strong>즉시 연동 가능한 위젯</strong>
-                <span>간단한 설정으로 위젯을 연동할 수 있습니다.</span>
+                <strong>조블페이 충전 할인</strong>
+                <span>펀캐시 충전 10% 할인</span>
+                <em class="quick-card__link">조블페이 홈페이지로 이동 →</em>
               </span>
-              <img class="quick-card__img--wide" src="assets/v2/quick-widget.png" srcset="assets/v2/quick-widget@2x.png 2x, assets/v2/quick-widget@3x.png 3x" width="107" height="61" alt="">
+              <img class="quick-card__img--v3" src="assets/v2/quick/03-joblepay.webp" width="120" height="72" alt="">
             </a>
+            <a class="quick-card" href="market.html#subs" data-node-id="68734:33924">
+              <span class="quick-card__text">
+                <strong>스트리머 구독하기</strong>
+                <span>좋아하는 방송인 응원</span>
+                <em class="quick-card__link">스트리머 방송국 가기 →</em>
+              </span>
+              <img class="quick-card__img--v3" src="assets/v2/quick/04-subscribe.webp" width="120" height="72" alt="">
+            </a>
+            <a class="quick-card" href="market.html#membership" data-node-id="68742:33937">
+              <span class="quick-card__text">
+                <strong>멤버십 구매하기</strong>
+                <span>광고 없이 더 편하게</span>
+                <em class="quick-card__link">멤버십 구매하기 →</em>
+              </span>
+              <img class="quick-card__img--v3" src="assets/v2/quick/05-membership.webp" width="120" height="72" alt="">
+            </a>
+            <a class="quick-card" href="https://help.funnation.co.kr/" data-node-id="68742:33948">
+              <span class="quick-card__text">
+                <strong>고객센터 바로가기</strong>
+                <span>궁금한 점을 물어보세요</span>
+                <em class="quick-card__link">고객센터로 이동 →</em>
+              </span>
+              <img class="quick-card__img--v3" src="assets/v2/quick/06-support.webp" width="120" height="72" alt="">
+            </a>
+            <a class="quick-card" href="#" data-coming-soon data-node-id="68742:33977">
+              <span class="quick-card__text">
+                <strong>업데이트 확인하기</strong>
+                <span>새로 바뀐 기능 소식</span>
+                <em class="quick-card__link">고객센터로 이동 →</em>
+              </span>
+              <img class="quick-card__img--v3" src="assets/v2/quick/07-updates.webp" width="120" height="72" alt="">
+            </a>
+          </div>
+          </div>
+          <!-- 좌우 넘김 — 마우스를 올리면 띠 양끝에 걸쳐 나타남(씨미 상단 배너 참고) -->
+          <button class="quick-cards__nav quick-cards__nav--prev" type="button" aria-label="이전 공지" data-quick-prev>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="quick-cards__nav quick-cards__nav--next" type="button" aria-label="다음 공지" data-quick-next>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </nav>
 
         <!-- 띠 광고 배너 (v2.0 64112:13411) — 공지 배너 아래, 본문 폭 전체. "오늘 그만 보기" 로 숨김 -->

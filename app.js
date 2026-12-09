@@ -4951,3 +4951,74 @@ void main() {
     update();
   });
 })();
+
+/* 홈 공지 배너 슬라이드 (로그아웃, Figma 68734:33897 · 2026-12-09) — 5초마다 한 장씩 왼쪽으로(씨미 상단 배너 참고).
+   앞 카드 몇 장을 뒤에 복제해 두고, 복제본까지 가면 transition 없이 처음 자리로 돌아가 끊김 없이 돎.
+   마우스 · 포커스가 있거나 탭이 숨겨지면 멈춤. 한 화면 장수는 띠 폭으로 정해 CSS --qc-per 에 넣음(4 · 1140 미만 3 · 860 미만 2) */
+(function () {
+  var box = document.querySelector("[data-quick-slider]");
+  if (!box) return;
+  var track = box.querySelector("[data-quick-track]");
+  var cards = Array.prototype.slice.call(track.children);
+  var total = cards.length;
+  var per = 4;
+  var i = 0;
+  var timer = null;
+  var hold = false;
+  var lastW = -1;
+
+  // 가장 많이 보이는 장수(4)만큼 복제 — 읽기 프로그램 · 탭 이동에서는 빠짐
+  cards.slice(0, 4).forEach(function (c) {
+    var k = c.cloneNode(true);
+    k.setAttribute("aria-hidden", "true");
+    k.setAttribute("tabindex", "-1");
+    k.removeAttribute("data-node-id");
+    track.appendChild(k);
+  });
+
+  // 한 장 = 다음 카드까지 거리(카드 폭)
+  function step() { return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left; }
+  function go(n, animate) {
+    i = n;
+    track.style.transition = animate ? "" : "none";
+    track.style.transform = "translateX(" + (-i * step()) + "px)";
+    if (!animate) { void track.offsetWidth; track.style.transition = ""; }
+  }
+  function next() {
+    if (hold || document.hidden || box.offsetParent === null) return;
+    if (box.clientWidth !== lastW) measure(); // 로그인 상태가 바뀌어 숨김 → 보임이 된 경우 등
+    if (total <= per) return;
+    go(i + 1, true);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches && i >= total) go(0, false);
+  }
+  track.addEventListener("transitionend", function (e) {
+    if (e.target === track && i >= total) go(i - total, false);
+  });
+  function start() { clearInterval(timer); timer = setInterval(next, 5000); }
+  function measure() {
+    var w = lastW = box.clientWidth;
+    per = w >= 1140 ? 4 : w >= 860 ? 3 : 2; // 카드가 약 280 아래로 줄지 않게(제목 · 설명 한 줄)
+    box.style.setProperty("--qc-per", per);
+    go(i % total, false);
+  }
+  // 좌우 넘김 — 이전은 처음 자리면 복제본 끝(같은 모습)으로 순간 이동한 뒤 한 장 뒤로
+  function prev() {
+    if (i <= 0) go(total, false);
+    go(i - 1, true);
+  }
+  var pb = box.querySelector("[data-quick-prev]");
+  var nb = box.querySelector("[data-quick-next]");
+  if (pb) pb.addEventListener("click", function () { prev(); start(); });
+  if (nb) nb.addEventListener("click", function () {
+    if (i >= total) go(i - total, false);
+    go(i + 1, true);
+    start();
+  });
+  box.addEventListener("mouseenter", function () { hold = true; });
+  box.addEventListener("mouseleave", function () { hold = false; });
+  box.addEventListener("focusin", function () { hold = true; });
+  box.addEventListener("focusout", function () { hold = box.matches(":hover"); });
+  window.addEventListener("resize", measure);
+  measure();
+  start();
+})();

@@ -1,4 +1,6 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+/* 기본 UI 서체 — 2026-12-09 사용자 결정으로 Pretendard → 스포카 한 산스 Neo(100 · 300 · 400 · 500 · 700).
+   SemiBold 600 은 700, ExtraBold · Black(800 · 900)도 700 으로 보임. 그래픽 서체(S-Core Dream · 산돌)는 그대로 */
+@import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@v3.3.0/css/SpoqaHanSansNeo.css");
 
 /* ============================================================
    FUNNATION — 전체 방송 (Figma 63998:5230)
@@ -116,10 +118,10 @@
   --chip-alt: #2a3340;
   --chip-text: #dadee8;
 
-  --font-base: "Pretendard", "Pretendard Variable", -apple-system,
+  --font-base: "Spoqa Han Sans Neo", -apple-system,
     BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   /* 산돌구름 설치 폰트 — 패밀리명이 한글이라 한글명으로 지정해야 매칭됨.
-     미설치 환경에서는 Pretendard 로 폴백 */
+     미설치 환경에서는 기본 서체(스포카 한 산스 Neo)로 폴백 */
   /* 격동굴림 — 띠 광고 문구. 산돌구름 웹폰트(HTML head, 등록 도메인에서만 로드)를 먼저, 로컬은 설치 폰트(한글명)로 */
   --font-display: "Sandoll Gyeokdonggulim", "Sandoll 격동굴림", var(--font-base);
   /* 에스코어 드림 7 ExtraBold(시안: 네모니2 · G마켓 산스) — 섹션 제목 · 후원 패널 제목 · 퀵 카드 제목 (font-weight: 700 과 함께 사용) */
@@ -13815,7 +13817,7 @@ button.subnav__tab {
   padding: 2px 8px;
   border-radius: 4px;
   background: rgba(255, 176, 32, 0.16);
-  font-family: Pretendard, sans-serif;
+  font-family: var(--font-base);
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
@@ -17847,4 +17849,153 @@ button.subnav__tab {
     flex: 1 1 0;
     min-width: 0;
   }
+}
+
+/* ===== 홈 공지 배너 슬라이드 (로그아웃, Figma 68734:33897 · 2026-12-09) =====
+   글 · 그림은 시안, 모양 · 움직임은 씨미(ci.me) 상단 배너 참고(사용자 요청):
+   카드는 사이 없이 한 띠(모서리 12 · BG 400) + 1px 구분선(사용자 요청), 한 화면 4장(띠 폭 1140 미만 3 · 860 미만 2 — JS 가 --qc-per, 카드 약 280 이상),
+   5초마다 한 장씩 0.4초 cubic-bezier(0.22, 0.61, 0.36, 1), 끝나면 앞 카드 복제본으로 이어져 끊김 없이 돎,
+   마우스 · 포커스 중엔 멈추고 양끝에 넘김 화살표.
+   글자는 씨미 크기 — 제목 14/21 · 설명 Medium 13/19.5 한 줄 · 링크 13/19.5, 줄 사이 0. 제목만 S-Core Dream 16, 나머지는 기본 서체(스포카)라
+   씨미 SemiBold 600 은 Bold 700 으로. 색: 제목 Strong · 설명 Depth 300(씨미 #AAB0B6 에 가까운 DS) · 링크 시안 #9B8CFF */
+.quick-cards--slide {
+  --qc-per: 4;
+  position: relative;
+}
+/* 모바일(<768) · 로그인 상태는 원래 규칙대로 숨김 — PC 로그아웃에서만 grid 대신 block */
+@media (min-width: 768px) {
+  [data-auth="out"] .quick-cards--slide,
+  html:not([data-auth]) .quick-cards--slide { display: block; }
+}
+/* 카드는 사이 없이 한 띠(BG 400 · 모서리 12)에 붙이고 사이는 1px 선(Border 300) — 사용자 요청(씨미의 떨어진 카드와 다르게) */
+.quick-cards__view {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--quick-card-bg);
+}
+/* 선은 카드 오른쪽 1px — 띠를 1px 넓혀 마지막으로 보이는 카드의 선은 밖으로 잘림 */
+.quick-cards__track {
+  display: flex;
+  width: calc(100% + 1px);
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+.quick-cards--slide .quick-card {
+  flex: 0 0 calc(100% / var(--qc-per));
+  height: 96px; /* 씨미 배너 높이 — 101 은 글 묶음(69) 위아래가 16 씩 남아 헐거워 보임(사용자 피드백) → 위아래 13.5 */
+  padding: 0 16px;
+  border-right: 1px solid var(--color-border-300);
+  border-radius: 0;
+  background: transparent;
+}
+.quick-cards--slide .quick-card__text {
+  gap: 0;
+  max-width: calc(100% - 88px); /* 그림 왼쪽 투명 여백까지 */
+  padding-top: 0;
+  white-space: normal;
+}
+/* 제목은 S-Core Dream(DS 제목체, 사용자 요청 — 잠깐 스포카로 했다가 되돌림) 16 · 행간 21 · −1% */
+.quick-cards--slide .quick-card__text strong {
+  max-width: 100%;
+  font-family: var(--font-score);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 21px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--color-text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quick-cards--slide .quick-card__text strong::after { display: none; }
+.quick-cards--slide .quick-card__text span,
+.quick-cards--slide .quick-card__link {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 19.5px;
+  letter-spacing: 0;
+}
+/* 설명은 한 줄(제목에 맞춘 짧은 문구, 사용자 요청) — 혹시 넘치면 말줄임 */
+.quick-cards--slide .quick-card__text span {
+  display: block;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-text-depth-300);
+}
+/* 제목 · 설명은 붙이고, 색 있는 링크 줄만 설명 아래 8(씨미 링크 칸 28 = 글자 19.5 + 위 8) */
+.quick-cards--slide .quick-card__link {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #9b8cff;
+}
+[data-theme="light"] .quick-cards--slide .quick-card__text strong { color: var(--text-primary); }
+[data-theme="light"] .quick-cards--slide .quick-card__link { color: #6b5ce7; }
+/* 그림 96×58(시안 120×72 의 0.8배) — 카드 오른쪽 8 · 세로 가운데 */
+.quick-cards--slide .quick-card img.quick-card__img--v3 {
+  right: 8px;
+  width: 96px;
+  height: 58px;
+  margin-top: 0;
+}
+/* 그림 뒤 후광 — 그림 중심(카드 오른쪽에서 56)에 맞춤, 150 */
+.quick-cards--slide .quick-card::before {
+  right: -19px;
+  width: 150px;
+  height: 150px;
+}
+/* 마우스를 올리면 떠오르지 않고 바탕만 BG Cancel 로 밝아짐(테두리 빛 없음) + 그림 뒤 후광 · 그림 둥실 */
+@media (hover: hover) {
+  .quick-cards--slide .quick-card:hover,
+  .quick-cards--slide .quick-card:focus-visible {
+    transform: none;
+    box-shadow: none;
+    background-color: var(--color-bg-cancel);
+  }
+  [data-theme="light"] .quick-cards--slide .quick-card:hover { background-color: var(--quick-card-bg-hover); }
+}
+.quick-cards--slide .quick-card:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: -2px;
+}
+/* 좌우 넘김 32 원 — 씨미처럼 띠 양끝에 가운데가 걸치고, 마우스를 올리면 0.15초 나타남.
+   바탕은 씨미 #3B4049 에 가까운 Border 400, 화살표 흰색 20, hover Primary [구현 제안] */
+.quick-cards__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-border-400);
+  color: var(--color-text-strong);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.quick-cards__nav--prev { left: -16px; }
+.quick-cards__nav--next { right: -16px; }
+.quick-cards--slide:hover .quick-cards__nav,
+.quick-cards--slide:focus-within .quick-cards__nav {
+  opacity: 1;
+  pointer-events: auto;
+}
+.quick-cards__nav:hover,
+.quick-cards__nav:focus-visible {
+  background: var(--color-brand-primary);
+}
+[data-theme="light"] .quick-cards__nav { background: #fff; color: #202938; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+[data-theme="light"] .quick-cards__nav:hover { background: var(--color-brand-primary); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .quick-cards__track { transition: none; }
 }

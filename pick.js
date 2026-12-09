@@ -39,9 +39,9 @@
   css.textContent =
     "#pk-box{position:fixed;z-index:2147483646;pointer-events:none;outline:2px solid #ff4fd8;background:rgba(255,79,216,.12);border-radius:2px;transition:all .06s}" +
     "#pk-box.lock{outline-color:#3cf08a;background:rgba(60,240,138,.14)}" +
-    "#pk-tip{position:fixed;z-index:2147483647;pointer-events:none;max-width:min(420px,90vw);padding:4px 8px;border-radius:4px;background:#ff4fd8;color:#000;font:600 12px/1.4 Pretendard,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    "#pk-tip{position:fixed;z-index:2147483647;pointer-events:none;max-width:min(420px,90vw);padding:4px 8px;border-radius:4px;background:#ff4fd8;color:#000;font:600 12px/1.4 'Spoqa Han Sans Neo',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
     "#pk-tip.lock{background:#3cf08a}" +
-    "#pk-bar{position:fixed;z-index:2147483647;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;background:#000;color:#fff;border:1px solid #ff4fd8;font:500 12px/1.3 Pretendard,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.5);max-width:calc(100vw - 16px)}" +
+    "#pk-bar{position:fixed;z-index:2147483647;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;background:#000;color:#fff;border:1px solid #ff4fd8;font:500 12px/1.3 'Spoqa Han Sans Neo',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.5);max-width:calc(100vw - 16px)}" +
     "#pk-bar b{color:#ff4fd8;white-space:nowrap}#pk-bar span{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
     "#pk-bar button{all:unset;cursor:pointer;padding:5px 9px;border-radius:6px;background:#222;color:#fff;white-space:nowrap}" +
     "#pk-bar button:hover{background:#444}#pk-bar button[aria-pressed=true]{background:#ff4fd8;color:#000}";
