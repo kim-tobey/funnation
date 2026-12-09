@@ -10391,7 +10391,7 @@ ul {
     bottom: 148px;
   }
   /* 시트가 열려 있으면 [데모용] 로그인 플로팅 버튼은 숨김 (시트 버튼을 가리지 않게) */
-  [data-page="fun-watch"]:has(.fpop:not([hidden]), .fopt:not([hidden]), .fusers:not([hidden]), .fuser:not([hidden])) .fab-auth {
+  [data-page="fun-watch"]:has(.fpop:not([hidden]), .fopt:not([hidden]), .fusers:not([hidden]), .fuser:not([hidden]), .fdmenu:not([hidden])) .fab-auth {
     display: none;
   }
   .fwatch .only-pc {
@@ -16247,9 +16247,10 @@ button.subnav__tab {
   .fwatch .fkind { height: 32px; gap: 4px; padding: 9px 12px 8px; background: var(--color-bg-cancel); font-size: 12px; font-weight: 800; }
   .fwatch .fkind img { width: 16px; height: 16px; }
   .fkind--chat { display: flex; }
-  /* 2026-12-08 영상 · 미션(68675:74328)은 PC 시안만 있음 — 375 에서 채팅 · 후원 · 시그니처 · 영상 · 미션 + 설정이 한 줄에 안 들어가 모바일 시안 나올 때까지 숨김 */
+  /* 2026-12-08 영상 · 미션(68675:74328)은 375 에서 한 줄에 안 들어감 → 2026-12-09 시안(68735:77859): 칩은 숨기고
+     채팅 · 후원 · 시그(시그니처를 줄임) + 설정 자리에 ⋮(32 원). 영상 후원 · 미션 후원 · 설정은 ⋮ 메뉴로 */
   .fwatch .fkind--new { display: none; }
-  .fwatch .fdock__gear { width: 32px; height: 32px; border-radius: 50%; background: var(--color-bg-cancel); }
+  .fwatch .fdock__gear { display: none; }
   /* 2026-11-25 사용자 요청(시안 67859:85105): 방송 정보 · 설명 · 다시보기 바탕이 끊기지 않고 BG 300 한 색으로 이어짐 */
   .fwatch .fwatch__main { background: var(--color-bg-300); }
 }
@@ -16681,6 +16682,8 @@ button.subnav__tab {
    ============================================================ */
 @media (max-width: 767px) {
   .fwatch .fchat #donate-general,
+  .fwatch .fchat #donate-video,
+  .fwatch .fchat #donate-mission,
   .fwatch .fchat #donate-signature {
     top: calc(var(--mo-statusbar-h) + 48px);
     bottom: calc(var(--fw-ind) + 52px);
@@ -16691,14 +16694,20 @@ button.subnav__tab {
     scrollbar-width: none;
   }
   .fwatch .fchat #donate-general::-webkit-scrollbar,
+  .fwatch .fchat #donate-video::-webkit-scrollbar,
+  .fwatch .fchat #donate-mission::-webkit-scrollbar,
   .fwatch .fchat #donate-signature::-webkit-scrollbar { display: none; }
   /* 채팅 칸이 열려 있어도 시트는 아래 고정 줄 바로 위까지 — 채팅 입력 줄(48)은 시트가 덮음(시안) */
   .fwatch .fchat #donate-general .donate__body,
+  .fwatch .fchat #donate-video .donate__body,
+  .fwatch .fchat #donate-mission .donate__body,
   .fwatch .fchat #donate-signature .donate__body {
     flex: none;
     overflow: visible;
   }
   .fwatch .fchat #donate-general .donate__foot,
+  .fwatch .fchat #donate-video .donate__foot,
+  .fwatch .fchat #donate-mission .donate__foot,
   .fwatch .fchat #donate-signature .donate__foot { flex: none; }
 }
 
@@ -17490,4 +17499,352 @@ button.subnav__tab {
   .catch-card__title { font-size: 14px; }
   .catch-card .card__meta span { font-size: 12px; }
   .catch__nav { display: none; }
+}
+
+/* ============================================================
+   펀네이션 라이브 — 영상 후원 (2026-12-09 시안 PC 68735:78699 · 모바일 68735:77859)
+   일반 후원 팝오버 · 시트와 같은 틀 + 맨 위 유튜브 링크 카드. PC 는 제목 아래 8 에 설명(Medium 12 / 16 Depth 400)
+   ============================================================ */
+.fchat .fpop .donate__desc {
+  flex: none;
+  margin: -12px 0 0; /* 팝오버 사이 20 → 제목 아래 8 */
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-text-depth-400);
+}
+/* 유튜브 링크 카드 — BG 400 · Border 200 · 모서리 10 · 안 16 · 사이 8, 제목 S-Core Dream 14 흰색 */
+.fpop .dlink {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--color-border-200);
+}
+.fpop .dlink .dbox__head strong {
+  font-family: var(--font-score);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: -0.01em;
+  color: var(--color-text-strong);
+}
+/* 입력 — BG 300 · Border 100 · 모서리 8 · 안 8, Medium 12 / 16 (안내 Depth 400) */
+.dlink__box {
+  display: flex;
+  padding: 8px;
+  border: 1px solid var(--color-border-100);
+  border-radius: 8px;
+  background: var(--color-bg-300);
+}
+.dlink__box:focus-within {
+  border-color: var(--color-brand-primary);
+}
+.dlink__box.is-warn {
+  border-color: var(--color-sys-error, #CD0C0C);
+}
+.dlink__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-text-normal);
+}
+.dlink__input::placeholder {
+  color: var(--color-text-depth-400);
+}
+.fpop .dlink .dwarn {
+  margin: 0;
+}
+
+/* 모바일 더보기 ⋮ · 메뉴 (2026-12-09 시안 68735:77859 · 68735:78300) — PC 에는 없음 */
+.fdock__more,
+.fdmenu {
+  display: none;
+}
+@media (max-width: 767px) {
+  /* ⋮ — 32 원 · BG Chips · 아이콘 16 (설정 버튼 자리) */
+  .fwatch .fdock__more {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--color-bg-cancel);
+  }
+  .fwatch .fdock__more[aria-expanded="true"] img {
+    filter: none;
+  }
+  /* 메뉴 — 화면 아래에 붙어 고정 줄(52)을 덮음. BG 400 · 위 모서리 12 · 안 16 / 8 · 사이 8 · 위로 그림자(0 -12 5.5 30%), 높이 176 */
+  .fwatch .fdmenu {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: calc(176px + var(--fw-ind, 0px));
+    padding: 16px 8px calc(16px + var(--fw-ind, 0px));
+    border-radius: 12px 12px 0 0;
+    background: var(--color-bg-400);
+    box-shadow: 0 -12px 11px rgba(0, 0, 0, 0.3);
+    animation: fsheet-up 0.18s ease-out;
+  }
+  .fwatch .fdmenu[hidden] {
+    display: none;
+  }
+  /* 줄 — 32 · 안 9/12/8 · 아이콘 20(설정 16) → 8 → S-Core Dream 12 / 16 Normal (시안 8 Heavy — 웹폰트는 7 ExtraBold 만 있음) */
+  .fwatch .fdmenu__item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 32px;
+    padding: 9px 12px 8px;
+    border: 0;
+    border-radius: 50px;
+    background: none;
+    font-family: var(--font-score);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--color-text-normal);
+    text-align: left;
+  }
+  .fwatch .fdmenu__item img {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+  .fwatch .fdmenu__item--set img {
+    width: 16px;
+    height: 16px;
+  }
+  /* 시안 설정 아이콘 16 은 영상 · 미션 20 보다 왼쪽 2 · 글자도 4 앞 (x 36 vs 40) — 그대로 */
+  .fwatch .fdmenu__line {
+    flex: none;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--color-border-200);
+  }
+  [data-theme="light"] .fwatch .fdmenu__item img,
+  [data-theme="light"] .fwatch .fdock__more img {
+    filter: brightness(0.3);
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .fwatch .fdmenu { animation: none; }
+}
+
+/* ============================================================
+   펀네이션 라이브 — 미션 후원 (2026-12-09 시안 PC 68677:88286 · 88388 · 모바일 68677:129440)
+   일반 후원 틀 + 맨 위 미션 카드(BG 400 · Border 200 · 모서리 10 · 안 16 · 묶음 사이 20, 묶음 안 8)
+   ============================================================ */
+.fpop .dmis {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid var(--color-border-200);
+}
+.dmis__sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dmis__sec > .dwarn {
+  margin: -4px 0 0;
+}
+.dmis__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* 제목 — S-Core Dream 14 / 16 흰색 (시안 6 Bold — 웹폰트는 7 ExtraBold 만 있음) */
+.dmis__h {
+  font-family: var(--font-score);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: -0.01em;
+  color: var(--color-text-strong);
+}
+.dmis__info {
+  flex: none;
+  cursor: help;
+}
+/* 입력 칸 — BG 300 · Border 100 · 모서리 8 · 안 8, Medium 12 / 16, 글자 수 Medium 11 / 1.5 Depth 400 */
+.dmis__field {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--color-border-100);
+  border-radius: 8px;
+  background: var(--color-bg-300);
+}
+.dmis__field:focus-within {
+  border-color: var(--color-brand-primary);
+}
+.dmis__field.is-warn {
+  border-color: var(--color-sys-error);
+}
+.dmis__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-text-normal);
+  scrollbar-width: none;
+}
+.dmis__input::-webkit-scrollbar {
+  display: none;
+}
+.dmis__input::placeholder {
+  color: var(--color-text-depth-400);
+}
+.dmis__count {
+  flex: none;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-text-depth-400);
+}
+/* 미션 내용 — 84 고정, 글자 수는 오른쪽 아래. 넘치면 아래 35 를 칸 바탕색으로 흐리게(68677:88407) */
+.dmis__field--body {
+  flex-direction: column;
+  justify-content: space-between;
+  height: 84px;
+}
+.dmis__field--body .dmis__input {
+  flex: 1 1 auto;
+  height: auto;
+}
+.dmis__field--body .dmis__count {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+}
+.dmis__field--body.is-over::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 35px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(to bottom, rgba(25, 27, 36, 0), var(--color-bg-300) 60%);
+  pointer-events: none;
+}
+/* 진행시간 — 시간 칸 126 · 안 8 · 타이머 16 → 4 → Bold 16 / 20 (비었으면 Normal, 정해지면 Primary), 칩과 사이 10 */
+.dmis__timerow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dmis__time {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  width: 126px;
+  padding: 8px;
+  border: 1px solid var(--color-border-100);
+  border-radius: 8px;
+  background: var(--color-bg-300);
+}
+.dmis__time:focus-within {
+  border-color: var(--color-brand-primary);
+}
+.dmis__time.is-warn {
+  border-color: var(--color-sys-error);
+}
+.dmis__timer-on,
+.dmis__time.is-set .dmis__timer-off {
+  display: none;
+}
+.dmis__time.is-set .dmis__timer-on {
+  display: block;
+}
+.dmis__clock {
+  width: 0;
+  flex: 1 1 auto;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand-primary);
+}
+.dmis__clock::placeholder {
+  color: var(--color-text-normal);
+  opacity: 1;
+}
+/* 칩 — 26 · 안 6 · 모서리 4 · BG Chips · SemiBold 12 / 17 Normal, 사이 6 */
+.dmis__chips {
+  display: flex;
+  gap: 6px;
+}
+.dmis__chips button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-bg-cancel);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--color-text-normal);
+  white-space: nowrap;
+}
+.dmis__chips button:hover {
+  background: var(--color-border-400);
+}
+[data-theme="light"] .dmis__info,
+[data-theme="light"] .dmis__timer-off {
+  filter: brightness(0.3);
+}
+/* 모바일(68677:129543) — 시간 칸 아래 10 에 칩 5개가 폭을 똑같이 나눔 */
+@media (max-width: 767px) {
+  .dmis__timerow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dmis__chips {
+    align-self: stretch;
+  }
+  .dmis__chips button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }

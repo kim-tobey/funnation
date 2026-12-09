@@ -1957,8 +1957,8 @@ window.FunBlock = (function () {
   // 글자 수 표시 (0/200) — 200자를 넘겨 입력할 수 있고, 넘으면 오류 문구로 알림
   var counted = watch.querySelectorAll("[data-count]");
   for (var n = 0; n < counted.length; n++) counted[n].addEventListener("input", function () {
-    var box = this.closest(".dmsg__box, .dmission__field");
-    box.querySelector(".dmsg__count, .dmission__count").textContent = this.value.length + "/200";
+    var box = this.closest(".dmsg__box, .dmission__field, .dmis__field");
+    box.querySelector(".dmsg__count, .dmission__count, .dmis__count").textContent = this.value.length + "/" + (this.getAttribute("data-max") || 200);
   });
 
   // 익명 — 켜면 닉네임 자리에 "익명"
@@ -2075,11 +2075,67 @@ window.FunBlock = (function () {
      최소 금액은 영상 후원 10,000원(시안 "최소금액표시"), 나머지 1,000원 */
   var BANNED = ["씨발", "시발", "병신", "개새끼"];
   var MAX_CLIP = 300; // 영상 후원 최대 재생 시간(초)
+  var YT_URL = /^(https?:\/\/)?(www\.|m\.)?(youtube\.com\/(watch\?v=|shorts\/|live\/)|youtu\.be\/)[\w-]{6,}/;
   function secOf(input) {
     var d = input.value.replace(/[^0-9]/g, "");
     if (!d) return null;
     return (d.length > 2 ? +d.slice(0, -2) : 0) * 60 + +d.slice(-2);
   }
+  /* 미션 진행시간 (68677:88286) — "HH : MM : SS". 숫자만 받아 오른쪽부터 채움(최대 6자리), 칩은 더하기(최대 99:59:59) [구현 제안] */
+  var CLOCK_MAX = 99 * 3600 + 59 * 60 + 59;
+  function clockSec(v) {
+    var d = String(v || "").replace(/[^0-9]/g, "");
+    if (!d) return 0;
+    d = ("000000" + d).slice(-6);
+    return +d.slice(0, 2) * 3600 + +d.slice(2, 4) * 60 + +d.slice(4);
+  }
+  function clockFmt(sec) {
+    sec = Math.min(sec, CLOCK_MAX);
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return p(Math.floor(sec / 3600)) + " : " + p(Math.floor(sec % 3600 / 60)) + " : " + p(sec % 60);
+  }
+  function setClock(input, sec) {
+    input.value = sec ? clockFmt(sec) : "";
+    input.closest(".dmis__time").classList.toggle("is-set", !!sec);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  var clocks = watch.querySelectorAll("[data-mission-time]");
+  for (var ck = 0; ck < clocks.length; ck++) {
+    clocks[ck].addEventListener("input", function (e) {
+      var d = this.value.replace(/[^0-9]/g, "").replace(/^0+/, "").slice(-6);
+      if (!d) { this.value = ""; this.closest(".dmis__time").classList.remove("is-set"); return; }
+      d = ("000000" + d).slice(-6);
+      this.value = d.slice(0, 2) + " : " + d.slice(2, 4) + " : " + d.slice(4);
+      this.closest(".dmis__time").classList.add("is-set");
+    });
+    // 칸을 떠나면 60 넘는 분 · 초를 올림 (00 : 00 : 90 → 00 : 01 : 30)
+    clocks[ck].addEventListener("blur", function () {
+      var sec = clockSec(this.value);
+      this.value = sec ? clockFmt(sec) : "";
+      this.closest(".dmis__time").classList.toggle("is-set", !!sec);
+    });
+  }
+  watch.addEventListener("click", function (e) {
+    var chip = e.target.closest("[data-addtime]");
+    if (!chip) return;
+    var input = chip.closest(".dmis").querySelector("[data-mission-time]");
+    setClock(input, Math.min(clockSec(input.value) + +chip.getAttribute("data-addtime"), CLOCK_MAX));
+  });
+  // 미션 제목 — 두 줄(32)까지 늘고 넘치면 안에서 스크롤 (68677:88393). 내용 — 넘치면 아래 흐림
+  var mfields = watch.querySelectorAll("[data-mission-title], [data-mission-body]");
+  function mfit(el) {
+    if (el.hasAttribute("data-mission-title")) {
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 32) + "px";
+    } else {
+      el.closest(".dmis__field").classList.toggle("is-over", el.scrollHeight - el.scrollTop - el.clientHeight > 2);
+    }
+  }
+  for (var mf = 0; mf < mfields.length; mf++) {
+    mfields[mf].addEventListener("input", function () { mfit(this); });
+    mfields[mf].addEventListener("scroll", function () { mfit(this); });
+  }
+
   function warn(el, msg, field) {
     el.textContent = msg ? "⚠️ " + msg : "";
     el.hidden = !msg;
@@ -2116,8 +2172,16 @@ window.FunBlock = (function () {
       hint.querySelector("[data-donate-charge]").hidden = !lack;
       amount.closest(".damount__box").classList.toggle("is-warn", lack);
       // 2026-11-25 사용자 요청: 펀네이션 일반 후원은 응원 메시지를 쓰기 전까지 후원하기 꺼짐(시안)
-      var noMsg = key0 === "general" && !text.trim();
-      panel.querySelector("[data-donate-submit]").classList.toggle("is-off", lack || won < min || noMsg);
+      // 2026-12-09: 영상 · 미션 후원도 같은 규칙(시안 68735:78699 · 68677:88388 — 메시지를 안 쓰면 꺼짐)
+      var noMsg = (key0 === "general" || key0 === "video" || key0 === "mission") && !text.trim();
+      // 2026-12-09 영상 후원(68735:78699): 유튜브 링크가 맞게 들어가야 후원하기 켜짐
+      var vurl = key0 === "video" && panel.querySelector("[data-video-url]");
+      var noLink = vurl && !YT_URL.test(vurl.value.trim());
+      // 미션 후원(68677:88286): 미션 제목 · 진행시간이 있어야 켜짐
+      var mtitle = key0 === "mission" && panel.querySelector("[data-mission-title]");
+      var mtime = key0 === "mission" && panel.querySelector("[data-mission-time]");
+      var noMission = mtitle && (!mtitle.value.trim() || !(mtime && clockSec(mtime.value)));
+      panel.querySelector("[data-donate-submit]").classList.toggle("is-off", lack || won < min || noMsg || noLink || noMission);
     }
 
     var key = panel.getAttribute("data-donate-panel");
@@ -2132,17 +2196,20 @@ window.FunBlock = (function () {
       var u = url.value.trim();
       ok = warn(panel.querySelector("#d-video-url-warn"),
         !u ? (all ? "영상 URL을 입력해주세요" : "")
-          : /^(https?:\/\/)?(www\.|m\.)?(youtube\.com\/(watch\?v=|shorts\/|live\/)|youtu\.be\/)[\w-]{6,}/.test(u) ? ""
+          : YT_URL.test(u) ? ""
           : "지원되는 Youtube 영상 URL을 입력해주세요",
-        [url.closest(".dfield")]) && ok;
+        [url.closest(".dfield, .dlink__box")]) && ok;
+      // 펀네이션 라이브 영상 후원(68735:78699)은 시작 · 종료 시간 칸이 없음
       var start = panel.querySelector("[data-video-start]");
       var end = panel.querySelector("[data-video-end]");
-      var s0 = secOf(start), s1 = secOf(end);
-      ok = warn(panel.querySelector("#d-video-time-warn"),
-        s0 === null || s1 === null ? ""
-          : s1 <= s0 ? "종료 시간은 시작 시간보다 늦어야 합니다"
-          : s1 - s0 > MAX_CLIP ? "허용된 영상 재생 시간을 초과했습니다" : "",
-        [start.closest(".dfield"), end.closest(".dfield")]) && ok;
+      if (start && end) {
+        var s0 = secOf(start), s1 = secOf(end);
+        ok = warn(panel.querySelector("#d-video-time-warn"),
+          s0 === null || s1 === null ? ""
+            : s1 <= s0 ? "종료 시간은 시작 시간보다 늦어야 합니다"
+            : s1 - s0 > MAX_CLIP ? "허용된 영상 재생 시간을 초과했습니다" : "",
+          [start.closest(".dfield"), end.closest(".dfield")]) && ok;
+      }
     }
     if (key === "mission") {
       var title = panel.querySelector("[data-mission-title]");
@@ -2150,9 +2217,13 @@ window.FunBlock = (function () {
       var LONG = "입력 가능한 글자 수를 초과했습니다";
       ok = warn(panel.querySelector("#d-mission-title-warn"),
         title.value.length > 200 ? LONG : all && !title.value.trim() ? "미션 제목을 입력해주세요" : "",
-        [title.closest(".dmission__box")]) && ok;
-      ok = warn(panel.querySelector("#d-mission-body-warn"), body.value.length > 200 ? LONG : "",
-        [body.closest(".dmission__box")]) && ok;
+        [title.closest(".dmission__box, .dmis__field")]) && ok;
+      ok = warn(panel.querySelector("#d-mission-body-warn"), body.value.length > (+body.getAttribute("data-max") || 200) ? LONG : "",
+        [body.closest(".dmission__box, .dmis__field")]) && ok;
+      // 펀네이션 라이브 미션 후원 — 진행시간 필수
+      var mt = panel.querySelector("[data-mission-time]");
+      if (mt) ok = warn(panel.querySelector("#d-mission-time-warn"), all && !clockSec(mt.value) ? "진행시간을 정해주세요" : "",
+        [mt.closest(".dmis__time")]) && ok;
     }
     panel.querySelector("[data-warn-form]").hidden = ok || !panel.hasAttribute("data-tried");
     return ok;
@@ -2178,7 +2249,9 @@ window.FunBlock = (function () {
     // 펀네이션 시그니처 후원은 금액 칩 없이 고른 시그니처 금액만 (67427:80721 — 처음 0)
     // 펀네이션: 시그니처는 0, 일반 후원은 최소 금액 1만원 (모바일 시안 67427:88972 의 처음 값)
     var funKey = panel.closest(".fchat") && panel.getAttribute("data-donate-panel");
-    setAmount(panel.querySelector("[data-donate-amount]"), funKey === "signature" ? 0 : funKey === "general" ? 10000 : 5000);
+    setAmount(panel.querySelector("[data-donate-amount]"), funKey === "signature" ? 0 : funKey === "general" || funKey === "video" ? 10000 : 5000);
+    var clk = panel.querySelector("[data-mission-time]");
+    if (clk) clk.closest(".dmis__time").classList.remove("is-set");
     var picked = sigOf(panel).querySelector('.dsig__item[aria-pressed="true"]');
     if (picked) picked.setAttribute("aria-pressed", "false");
     check(panel);
@@ -2204,6 +2277,16 @@ window.FunBlock = (function () {
     // 메시지를 안 써서 꺼진 상태면 메시지 칸으로만 보냄
     var m = panel.querySelector("[data-donate-msg]");
     if (panel.closest(".fchat") && panel.getAttribute("data-donate-panel") === "general" && m && !m.value.trim()) { m.focus(); return; }
+    // 영상 · 미션 — 빈 필수 칸(링크 · 미션 제목 · 진행시간 · 메시지) 중 첫 칸으로만 보냄
+    if (panel.closest(".fchat") && /^(video|mission)$/.test(panel.getAttribute("data-donate-panel"))) {
+      var need = [panel.querySelector("[data-video-url]"), panel.querySelector("[data-mission-title]"), panel.querySelector("[data-mission-time]"), m];
+      for (var ne = 0; ne < need.length; ne++) {
+        var f = need[ne];
+        if (!f) continue;
+        var empty = f.hasAttribute("data-mission-time") ? !clockSec(f.value) : f.hasAttribute("data-video-url") ? !YT_URL.test(f.value.trim()) : !f.value.trim();
+        if (empty) { f.focus(); return; }
+      }
+    }
     panel.setAttribute("data-tried", "");
     if (check(panel)) donate(panel);
     else {
@@ -2702,6 +2785,38 @@ window.FunBlock = (function () {
     if (settings.hidden || settings.contains(e.target) || e.target.closest('[data-donate="settings"]')) return;
     if (window.funDonateCurrent && window.funDonateCurrent() === "settings") window.funDonateShow(null);
   });
+
+  /* 모바일 더보기 ⋮ (2026-12-09 시안 68735:77859 · 68735:78079) — 고정 줄에 영상 · 미션 칩이 안 들어가 설정 자리에 ⋮,
+     누르면 아래에서 메뉴: 영상 후원(영상 시트) · 미션 후원(준비 중) · 설정(채팅 설정 시트). 바깥 · Esc · 항목을 누르면 닫힘 */
+  var dmenu = document.getElementById("fdmenu");
+  var dmenuBtn = fw.querySelector("[data-fdmenu-btn]");
+  function dmenuOpen(on) {
+    if (!dmenu || dmenu.hidden === !on) return;
+    dmenu.hidden = !on;
+    dmenuBtn.setAttribute("aria-expanded", on ? "true" : "false");
+  }
+  if (dmenu && dmenuBtn) {
+    dmenuBtn.addEventListener("click", function () { dmenuOpen(dmenu.hidden); });
+    dmenu.addEventListener("click", function (e) {
+      var item = e.target.closest("[data-fdmenu]");
+      if (!item) return;
+      var key = item.getAttribute("data-fdmenu");
+      dmenuOpen(false);
+      e.stopPropagation(); // 연 시트가 같은 누름의 '바깥 누르면 닫기'에 바로 닫히지 않게
+      if (key === "settings") {
+        var gear = fw.querySelector('[data-donate="settings"]');
+        if (gear) gear.click();
+      } else if ((key === "video" || key === "mission") && window.funDonateShow) {
+        window.funDonateShow(window.funDonateCurrent() === key ? null : key);
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!dmenu.hidden && !dmenu.contains(e.target) && !dmenuBtn.contains(e.target)) dmenuOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !dmenu.hidden) { e.stopImmediatePropagation(); dmenuOpen(false); dmenuBtn.focus(); }
+    }, true);
+  }
 
   // 채팅 팝업 · 채팅 새 창으로 보기 — 이 화면을 채팅만 보이는 작은 창으로 (?chat=popout)
   var popouts = fw.querySelectorAll("[data-chat-popout]");

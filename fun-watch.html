@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=20261127i">
+<link rel="stylesheet" href="styles.css?v=20261209d">
 </head>
 <!-- 펀네이션 라이브 영상 상세 — 2026-11-25 Figma 새 시안(66132:92982 안 67859:67980) 기준. 2026-11-23 실서비스 기준 구현은 폐기 -->
 <body>
@@ -907,12 +907,22 @@
                   <!-- 모바일 채팅 (67859:82131) — 누르면 플레이어 아래로 채팅 칸이 열림, 다시 누르거나 × 로 닫음 -->
                   <button class="fkind fkind--chat" type="button" aria-pressed="false" aria-controls="wchat" data-fmochat><img class="fkind__off" src="assets/fun-watch/v4/chat-16.svg" width="16" height="16" alt=""><img class="fkind__on" src="assets/fun-watch/v4/chat-16-on.svg" width="16" height="16" alt="">채팅</button>
                   <button class="fkind" type="button" aria-pressed="false" aria-controls="donate-general" data-donate="general" data-donate-toggle><img class="fkind__off" src="assets/fun-watch/v2/gift.svg" width="20" height="20" alt=""><img class="fkind__on" src="assets/fun-watch/v3/gift-on.svg" width="20" height="20" alt="">후원</button>
-                  <button class="fkind" type="button" aria-pressed="false" aria-controls="donate-signature" data-donate="signature" data-donate-toggle><img class="fkind__off" src="assets/fun-watch/v3/signature-vip.svg" width="20" height="20" alt=""><img class="fkind__on" src="assets/fun-watch/v3/signature-vip-on.svg" width="20" height="20" alt="">시그니처</button>
-                  <!-- 2026-12-08 시안(68675:74328) — 영상 · 미션 칩 추가. 누르면 나오는 화면은 아직 없음(버튼만) -->
-                  <button class="fkind fkind--new" type="button" data-fkind="video"><img src="assets/fun-watch/v5/film-20.svg" width="20" height="20" alt="">영상</button>
-                  <button class="fkind fkind--new" type="button" data-fkind="mission"><img src="assets/fun-watch/v5/sword-20.svg" width="20" height="20" alt="">미션</button>
+                  <button class="fkind" type="button" aria-pressed="false" aria-controls="donate-signature" data-donate="signature" data-donate-toggle><img class="fkind__off" src="assets/fun-watch/v3/signature-vip.svg" width="20" height="20" alt=""><img class="fkind__on" src="assets/fun-watch/v3/signature-vip-on.svg" width="20" height="20" alt="">시그</button>
+                  <!-- 2026-12-08 시안(68675:74328) — 영상 · 미션 칩 추가. 영상 · 미션은 2026-12-09 시안(68735:78699 · 68677:88286)의 후원 팝오버를 엶.
+                       모바일(68735:77859)은 한 줄에 안 들어가 칩을 숨기고 ⋮ 메뉴(영상 후원 · 미션 후원 · 설정)로 -->
+                  <button class="fkind fkind--new" type="button" aria-pressed="false" aria-controls="donate-video" data-donate="video" data-donate-toggle><img class="fkind__off" src="assets/fun-watch/v5/film-20.svg" width="20" height="20" alt=""><img class="fkind__on" src="assets/fun-watch/v5/film-20-on.svg" width="20" height="20" alt="">영상</button>
+                  <button class="fkind fkind--new" type="button" aria-pressed="false" aria-controls="donate-mission" data-donate="mission" data-donate-toggle><img class="fkind__off" src="assets/fun-watch/v5/sword-20.svg" width="20" height="20" alt=""><img class="fkind__on" src="assets/fun-watch/v5/sword-20-on.svg" width="20" height="20" alt="">미션</button>
                 </div>
                 <button class="fdock__gear" type="button" aria-label="채팅 설정" aria-pressed="false" aria-controls="fchat-settings" data-donate="settings" data-donate-toggle><img class="fdock__gear-off" src="assets/fun-watch/v4/setting-16.svg" width="16" height="16" alt=""><img class="fdock__gear-on" src="assets/fun-watch/v4/setting-16-on.svg" width="16" height="16" alt=""></button>
+                <!-- 모바일 더보기 ⋮ (2026-12-09 시안 68735:77859) — 설정 자리. 누르면 아래에서 메뉴(68735:78300) -->
+                <button class="fdock__more" type="button" aria-label="더보기" aria-haspopup="menu" aria-expanded="false" aria-controls="fdmenu" data-fdmenu-btn><img src="assets/fun-watch/v5/more-vertical-16.svg" width="16" height="16" alt=""></button>
+              </div>
+              <!-- 모바일 더보기 메뉴 (68735:78300) — 화면 아래에 붙어 고정 줄을 덮음. BG 400 · 위 모서리 12 · 안 16/8 · 줄 32 · 사이 8 -->
+              <div class="fdmenu" id="fdmenu" role="menu" aria-label="더보기" data-node-id="68735:78300" hidden>
+                <button class="fdmenu__item" type="button" role="menuitem" data-fdmenu="video"><img src="assets/fun-watch/v5/film-20.svg" width="20" height="20" alt="">영상 후원</button>
+                <button class="fdmenu__item" type="button" role="menuitem" data-fdmenu="mission"><img src="assets/fun-watch/v5/sword-20.svg" width="20" height="20" alt="">미션 후원</button>
+                <hr class="fdmenu__line">
+                <button class="fdmenu__item fdmenu__item--set" type="button" role="menuitem" data-fdmenu="settings"><img src="assets/fun-watch/v4/setting-16.svg" width="16" height="16" alt="">설정</button>
               </div>
             </div>
 
@@ -958,6 +968,174 @@
                       <button class="damount__clear" type="button" aria-label="금액 지우기" data-donate-clear><img src="assets/watch/close-circle.svg" width="24" height="24" alt=""><img src="assets/watch/close-circle-active.svg" width="20" height="20" alt=""><img src="assets/watch/close-circle-warn.svg" width="20" height="20" alt=""></button>
                     </div>
                     <p class="dwarn" id="d-general-amount-warn" data-warn hidden></p>
+                    <!-- 금액 안내 (67427:77456 · 67427:78308) — 최소 금액 · 잔액 부족(+ 충전하기). Depth 500 11 -->
+                    <div class="dhint" data-donate-hint hidden><p data-donate-hint-text></p><a class="dhint__charge" href="wallet.html" data-donate-charge hidden>충전하기</a></div>
+                    <div class="damount__chips">
+                      <button type="button" data-add="1000">+1천</button>
+                      <button type="button" data-add="10000">+1만</button>
+                      <button type="button" data-add="100000">+10만</button>
+                      <button type="button" data-add="300000">+30만</button>
+                      <button type="button" data-add="500000">+50만</button>
+                      <button type="button" data-add="all">전액</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="donate__foot">
+                <p class="dwarn" data-warn-form hidden>⚠️ 입력정보를 확인해주세요</p>
+                <button class="donate__submit" type="button" data-donate-submit>후원하기</button>
+              </footer>
+            </section>
+
+            <!-- 영상 후원 (2026-12-09 시안 PC 68735:78699 · 모바일 68735:77859) — 일반 후원 팝오버 + 위에 유튜브 링크 카드. 최소 1만원, 링크가 있어야 후원하기 켜짐 -->
+            <section class="donate fpop" id="donate-video" data-donate-panel="video" aria-labelledby="donate-video-title" data-node-id="68735:78699" hidden>
+              <header class="donate__head">
+                <h3 id="donate-video-title">영상</h3>
+                <button class="donate__close" type="button" aria-label="영상 후원 닫기" data-donate-close><img class="only-pc" src="assets/watch/close-sm.svg" width="24" height="24" alt=""><img class="only-mo" src="assets/fun-watch/v2/close-md-sheet.svg" width="24" height="24" alt=""></button>
+              </header>
+              <!-- PC 설명 (68735:78704) — Medium 12 / 16 Depth 400, 제목 아래 8. 모바일 시안(68735:77859)에는 없음 -->
+              <p class="donate__desc only-pc">영상 후원은 스트리머가 수락하면 후원이 됩니다. 수락하지 않으면 펀캐시로 다시 적립됩니다.</p>
+              <div class="donate__body">
+                <div class="dform">
+                  <!-- 유튜브 링크 (68735:78706) — 카드 안 16 · 사이 8, 제목 S-Core Dream 14, 입력 BG 300 · Border 100 · 모서리 8 · 안 8 · Medium 12 -->
+                  <div class="dbox dlink" data-node-id="68735:78706">
+                    <label class="dbox__head" for="d-video-url"><strong>유튜브 링크</strong></label>
+                    <div class="dlink__box"><input class="dlink__input" id="d-video-url" type="url" inputmode="url" placeholder="https://youtube.com/watch?v=..." autocomplete="off" aria-describedby="d-video-url-warn" data-video-url></div>
+                    <p class="dwarn" id="d-video-url-warn" data-warn hidden></p>
+                  </div>
+                  <div class="dmsg">
+                    <div class="dmsg__top">
+                      <p class="dmsg__name"><button class="dmsg__edit" type="button" aria-label="후원 닉네임 바꾸기" data-donate-nickedit><img src="assets/v2/avatar/action-edit.svg" width="20" height="20" alt=""></button><strong data-donate-nick title="후원 닉네임 바꾸기">토비라마</strong><input class="dmsg__nickin" type="text" maxlength="10" aria-label="후원 닉네임" autocomplete="off" data-donate-nickin hidden><span>님</span><!-- 모바일 칭호 칩 (67427:89006) — PC 는 아래 칭호 칸 --><button class="dmsg__grade" type="button" data-coming-soon><img src="assets/v2/station/grade/grade-15-s.webp" width="18" height="18" alt=""><b class="fname fname--gold">골드 다이아</b><img src="assets/watch/chevron-right.svg" width="16" height="16" alt=""></button></p>
+                      <label class="dmsg__anon">익명<input class="switch" type="checkbox" role="switch" data-donate-anon></label>
+                    </div>
+                    <div class="dmsg__box">
+                      <textarea class="dmsg__input" id="d-video-msg" rows="2" placeholder="응원의 한마디를 남겨주세요" aria-label="응원 메시지" aria-describedby="d-video-msg-warn" data-count data-donate-msg></textarea>
+                      <div class="dmsg__foot">
+                        <div class="dmsg__voice">
+                          <button class="dmsg__vol" type="button" aria-pressed="true" data-donate-vol><img src="assets/fun-watch/v2/checkbox-check.svg" width="16" height="16" alt="">채팅 읽어주기</button>
+                          <i class="dmsg__bar" aria-hidden="true"></i>
+                          <button class="dmsg__tts" type="button" aria-label="읽어줄 목소리 바꾸기" aria-haspopup="dialog" aria-controls="fvoice" data-donate-voice><span>야옹이</span><img src="assets/watch/chevron-right.svg" width="20" height="20" alt=""><img class="dmsg__speaker" src="assets/fun-watch/v2/volume-16.svg" width="16" height="16" alt=""></button>
+                        </div>
+                        <span class="dmsg__count" aria-hidden="true">0/200</span>
+                      </div>
+                    </div>
+                    <p class="dwarn" id="d-video-msg-warn" data-warn hidden></p>
+                  </div>
+                  <button class="dbox dtitle" type="button" data-coming-soon>
+                    <span class="dbox__head"><strong>칭호</strong><img src="assets/watch/chevron-right.svg" width="20" height="20" alt=""></span>
+                    <span class="dtitle__value">표시 안 함</span>
+                  </button>
+                  <hr class="dform__line">
+                  <div class="dbox damount">
+                    <div class="dbox__head">
+                      <label for="d-video-amount"><strong>후원 금액</strong></label>
+                      <span class="dcash"><img src="assets/watch/cash.png" width="14" height="14" alt=""><span class="dcash__label">내 펀캐시</span><i aria-hidden="true"></i><b data-donate-balance>100,000</b><b class="dcash__own">보유</b></span>
+                    </div>
+                    <div class="damount__box">
+                      <input class="damount__input" id="d-video-amount" type="text" inputmode="numeric" value="10,000" autocomplete="off" aria-describedby="d-video-amount-warn" data-donate-amount>
+                      <span class="damount__unit">원</span>
+                      <button class="damount__clear" type="button" aria-label="금액 지우기" data-donate-clear><img src="assets/watch/close-circle.svg" width="24" height="24" alt=""><img src="assets/watch/close-circle-active.svg" width="20" height="20" alt=""><img src="assets/watch/close-circle-warn.svg" width="20" height="20" alt=""></button>
+                    </div>
+                    <p class="dwarn" id="d-video-amount-warn" data-warn hidden></p>
+                    <!-- 금액 안내 (67427:77456 · 67427:78308) — 최소 금액 · 잔액 부족(+ 충전하기). Depth 500 11 -->
+                    <div class="dhint" data-donate-hint hidden><p data-donate-hint-text></p><a class="dhint__charge" href="wallet.html" data-donate-charge hidden>충전하기</a></div>
+                    <div class="damount__chips">
+                      <button type="button" data-add="1000">+1천</button>
+                      <button type="button" data-add="10000">+1만</button>
+                      <button type="button" data-add="100000">+10만</button>
+                      <button type="button" data-add="300000">+30만</button>
+                      <button type="button" data-add="500000">+50만</button>
+                      <button type="button" data-add="all">전액</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="donate__foot">
+                <p class="dwarn" data-warn-form hidden>⚠️ 입력정보를 확인해주세요</p>
+                <button class="donate__submit" type="button" data-donate-submit>후원하기</button>
+              </footer>
+            </section>
+
+            <!-- 미션 후원 (2026-12-09 시안 PC 68677:88286 · 88388 · 모바일 68677:129440) — 일반 후원 팝오버 + 위에 미션내용 · 진행시간 카드 -->
+            <section class="donate fpop" id="donate-mission" data-donate-panel="mission" aria-labelledby="donate-mission-title" data-node-id="68677:88286" hidden>
+              <header class="donate__head">
+                <h3 id="donate-mission-title">미션</h3>
+                <button class="donate__close" type="button" aria-label="미션 후원 닫기" data-donate-close><img class="only-pc" src="assets/watch/close-sm.svg" width="24" height="24" alt=""><img class="only-mo" src="assets/fun-watch/v2/close-md-sheet.svg" width="24" height="24" alt=""></button>
+              </header>
+              <div class="donate__body">
+                <div class="dform">
+                  <!-- 미션내용 · 진행시간 (68677:88291, 모바일 68677:129543) — 카드 안 16 · 묶음 사이 20.
+                       제목은 두 줄까지 늘고 넘치면 스크롤(68677:88393), 내용은 84 고정 · 넘치면 스크롤 + 아래 흐림 -->
+                  <div class="dbox dmis" data-node-id="68677:88291">
+                    <div class="dmis__sec">
+                      <label class="dmis__h" for="d-mission-title">미션내용</label>
+                      <div class="dmis__field dmis__field--title">
+                        <textarea class="dmis__input" id="d-mission-title" rows="1" maxlength="200" placeholder="미션 제목*" aria-required="true" aria-describedby="d-mission-title-warn" data-count data-max="200" data-mission-title></textarea>
+                        <span class="dmis__count" aria-hidden="true">0/200</span>
+                      </div>
+                      <p class="dwarn" id="d-mission-title-warn" data-warn hidden></p>
+                      <div class="dmis__field dmis__field--body">
+                        <textarea class="dmis__input" id="d-mission-body" maxlength="20000" placeholder="미션 내용 (선택)" aria-label="미션 내용 (선택)" aria-describedby="d-mission-body-warn" data-count data-max="20000" data-mission-body></textarea>
+                        <span class="dmis__count" aria-hidden="true">0/20000</span>
+                      </div>
+                      <p class="dwarn" id="d-mission-body-warn" data-warn hidden></p>
+                    </div>
+                    <div class="dmis__sec">
+                      <div class="dmis__head">
+                        <label class="dmis__h" for="d-mission-time">진행시간</label>
+                        <img class="dmis__info" src="assets/fun-watch/v5/info-16.svg" width="16" height="16" alt="" title="스트리머가 미션을 진행할 시간이에요. 시간을 직접 입력하거나 아래 버튼으로 더하세요">
+                      </div>
+                      <div class="dmis__timerow">
+                        <div class="dmis__time">
+                          <img class="dmis__timer-off" src="assets/fun-watch/v5/timer-16.svg" width="16" height="16" alt="">
+                          <img class="dmis__timer-on" src="assets/fun-watch/v5/timer-16-on.svg" width="16" height="16" alt="">
+                          <input class="dmis__clock" id="d-mission-time" type="text" inputmode="numeric" placeholder="00 : 00 : 00" autocomplete="off" aria-describedby="d-mission-time-warn" data-mission-time>
+                        </div>
+                        <div class="dmis__chips">
+                          <button type="button" data-addtime="60">1분</button>
+                          <button type="button" data-addtime="180">3분</button>
+                          <button type="button" data-addtime="300">5분</button>
+                          <button type="button" data-addtime="600">10분</button>
+                          <button type="button" data-addtime="1800">30분</button>
+                        </div>
+                      </div>
+                      <p class="dwarn" id="d-mission-time-warn" data-warn hidden></p>
+                    </div>
+                  </div>
+                  <div class="dmsg">
+                    <div class="dmsg__top">
+                      <p class="dmsg__name"><button class="dmsg__edit" type="button" aria-label="후원 닉네임 바꾸기" data-donate-nickedit><img src="assets/v2/avatar/action-edit.svg" width="20" height="20" alt=""></button><strong data-donate-nick title="후원 닉네임 바꾸기">토비라마</strong><input class="dmsg__nickin" type="text" maxlength="10" aria-label="후원 닉네임" autocomplete="off" data-donate-nickin hidden><span>님</span><!-- 모바일 칭호 칩 (67427:89006) — PC 는 아래 칭호 칸 --><button class="dmsg__grade" type="button" data-coming-soon><img src="assets/v2/station/grade/grade-15-s.webp" width="18" height="18" alt=""><b class="fname fname--gold">골드 다이아</b><img src="assets/watch/chevron-right.svg" width="16" height="16" alt=""></button></p>
+                      <label class="dmsg__anon">익명<input class="switch" type="checkbox" role="switch" data-donate-anon></label>
+                    </div>
+                    <div class="dmsg__box">
+                      <textarea class="dmsg__input" id="d-mission-msg" rows="2" placeholder="응원의 한마디를 남겨주세요" aria-label="응원 메시지" aria-describedby="d-mission-msg-warn" data-count data-donate-msg></textarea>
+                      <div class="dmsg__foot">
+                        <div class="dmsg__voice">
+                          <button class="dmsg__vol" type="button" aria-pressed="true" data-donate-vol><img src="assets/fun-watch/v2/checkbox-check.svg" width="16" height="16" alt="">채팅 읽어주기</button>
+                          <i class="dmsg__bar" aria-hidden="true"></i>
+                          <button class="dmsg__tts" type="button" aria-label="읽어줄 목소리 바꾸기" aria-haspopup="dialog" aria-controls="fvoice" data-donate-voice><span>야옹이</span><img src="assets/watch/chevron-right.svg" width="20" height="20" alt=""><img class="dmsg__speaker" src="assets/fun-watch/v2/volume-16.svg" width="16" height="16" alt=""></button>
+                        </div>
+                        <span class="dmsg__count" aria-hidden="true">0/200</span>
+                      </div>
+                    </div>
+                    <p class="dwarn" id="d-mission-msg-warn" data-warn hidden></p>
+                  </div>
+                  <button class="dbox dtitle" type="button" data-coming-soon>
+                    <span class="dbox__head"><strong>칭호</strong><img src="assets/watch/chevron-right.svg" width="20" height="20" alt=""></span>
+                    <span class="dtitle__value">표시 안 함</span>
+                  </button>
+                  <hr class="dform__line">
+                  <div class="dbox damount">
+                    <div class="dbox__head">
+                      <label for="d-mission-amount"><strong>후원 금액</strong></label>
+                      <span class="dcash"><img src="assets/watch/cash.png" width="14" height="14" alt=""><span class="dcash__label">내 펀캐시</span><i aria-hidden="true"></i><b data-donate-balance>100,000</b><b class="dcash__own">보유</b></span>
+                    </div>
+                    <div class="damount__box">
+                      <input class="damount__input" id="d-mission-amount" type="text" inputmode="numeric" value="5,000" autocomplete="off" aria-describedby="d-mission-amount-warn" data-donate-amount>
+                      <span class="damount__unit">원</span>
+                      <button class="damount__clear" type="button" aria-label="금액 지우기" data-donate-clear><img src="assets/watch/close-circle.svg" width="24" height="24" alt=""><img src="assets/watch/close-circle-active.svg" width="20" height="20" alt=""><img src="assets/watch/close-circle-warn.svg" width="20" height="20" alt=""></button>
+                    </div>
+                    <p class="dwarn" id="d-mission-amount-warn" data-warn hidden></p>
                     <!-- 금액 안내 (67427:77456 · 67427:78308) — 최소 금액 · 잔액 부족(+ 충전하기). Depth 500 11 -->
                     <div class="dhint" data-donate-hint hidden><p data-donate-hint-text></p><a class="dhint__charge" href="wallet.html" data-donate-charge hidden>충전하기</a></div>
                     <div class="damount__chips">
@@ -1529,6 +1707,6 @@
   <span class="auth-out">로그인</span>
 </button>
 
-<script src="app.js?v=20261127d"></script>
+<script src="app.js?v=20261209d"></script>
 </body>
 </html>
