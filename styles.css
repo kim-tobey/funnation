@@ -17935,16 +17935,16 @@ button.subnav__tab {
 }
 [data-theme="light"] .quick-cards--slide .quick-card__text strong { color: var(--text-primary); }
 [data-theme="light"] .quick-cards--slide .quick-card__link { color: #6b5ce7; }
-/* 그림 96×58(시안 120×72 의 0.8배) — 카드 오른쪽 8 · 세로 가운데 */
+/* 그림 120×72(시안 크기 — 96 → 110 → 120, 사용자 요청) — 카드 오른쪽 4 · 세로 가운데 */
 .quick-cards--slide .quick-card img.quick-card__img--v3 {
-  right: 8px;
-  width: 96px;
-  height: 58px;
+  right: 4px;
+  width: 120px;
+  height: 72px;
   margin-top: 0;
 }
-/* 그림 뒤 후광 — 그림 중심(카드 오른쪽에서 56)에 맞춤, 150 */
+/* 그림 뒤 후광 — 그림 중심(카드 오른쪽에서 64)에 맞춤, 150 */
 .quick-cards--slide .quick-card::before {
-  right: -19px;
+  right: -11px;
   width: 150px;
   height: 150px;
 }
