@@ -5022,3 +5022,22 @@ void main() {
   measure();
   start();
 })();
+
+/* ===== 시작 팝업(우하단 배너) — 홈 =====
+   SOOP 메인 팝업 동작: X = 이번에만 닫기(다시 들어오면 또 보임), "24시간 동안 보지 않기"를 누르면 바로 닫고 24시간 동안 안 보임(이 브라우저 저장) */
+(function () {
+  var pop = document.getElementById("start-pop");
+  if (!pop) return;
+  var KEY = "funnation-start-pop-hide";
+  var until = 0;
+  try { until = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+  if (Date.now() < until) return;
+  pop.hidden = false;
+  function close() { pop.hidden = true; }
+  pop.querySelector("[data-start-pop-close]").addEventListener("click", close);
+  pop.querySelector("[data-start-pop-hide]").addEventListener("change", function (e) {
+    if (!e.target.checked) return;
+    try { localStorage.setItem(KEY, String(Date.now() + 24 * 60 * 60 * 1000)); } catch (err) {}
+    setTimeout(close, 150);
+  });
+})();

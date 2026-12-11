@@ -1614,6 +1614,23 @@
   </div>
 </div>
 
+<!-- 시작 팝업(우하단 배너) — SOOP 메인 'OUR Pick 특별상 투표하기' 팝업 모양 [구현 제안 · 시안 없음]. 그림 = 글로벌 칭호 엠블럼 변경 안내(사용자 제공, 2:3 · 그림 속 '자세히 보기'는 지우고 실제 버튼으로) -->
+<aside class="start-pop" id="start-pop" aria-label="이벤트 안내" hidden>
+  <div class="start-pop__media">
+    <a class="start-pop__link" href="#" data-coming-soon>
+      <img class="start-pop__img" src="assets/v2/popup/start-bg.webp" width="1024" height="1536" alt="시스템 개편 사전 안내 — 글로벌 칭호 엠블럼 변경. 아이언부터 마스터 프라임까지 21종의 엠블럼을 미리 만나보세요.">
+    </a>
+    <a class="start-pop__cta" href="#" data-coming-soon>자세히 보기<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="start-pop__close" data-start-pop-close aria-label="닫기"></button>
+  </div>
+  <div class="start-pop__foot">
+    <label class="start-pop__hide">
+      <input type="checkbox" class="start-pop__check" data-start-pop-hide>
+      <span>24시간 동안 보지 않기</span>
+    </label>
+  </div>
+</aside>
+
 <!-- 모바일 하단 내비게이션 (64026:37346) -->
 <nav class="bottom-nav" aria-label="주요 메뉴">
   <div class="bottom-nav__list">

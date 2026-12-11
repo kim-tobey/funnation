@@ -17999,3 +17999,167 @@ button.subnav__tab {
 @media (prefers-reduced-motion: reduce) {
   .quick-cards__track { transition: none; }
 }
+
+/* ===== 시작 팝업(우하단 배너) — 홈 =====
+   SOOP 메인 'OUR Pick 특별상 투표하기' 팝업(2026-12-11 실측: 320×450 · 오른쪽 30 · 아래 84 · 모서리 12)을 바탕으로 [구현 제안 · 시안 없음].
+   그림 = 글로벌 칭호 엠블럼 변경 안내(1024×1536 = 2:3, 그림 속 '자세히 보기'는 지운 start-bg.webp).
+   같은 날 사용자 피드백(X · 24시간 글자가 잘 안 보임, 자세히 보기는 DS 대로):
+   - 닫기 = DS 'Overlay Black 50 — 플레이어 원형 컨트롤 버튼' 32 원 + 흰 X 20(선 2)
+   - '24시간 동안 보지 않기'는 그림 아래 바(48 · BG 400 · 위 선 Border 200)로 — DS 체크박스 20(Off 투명 + Border 400 1.5 · On Primary) → 8 → Medium 13 Text Normal
+   - 자세히 보기 = DS 버튼 S(42 · 좌우 24 · Bold 14 · 자간 0 · 모서리 8, 바탕은 LNB 선택 칸 그라데이션 · hover/눌림은 검정 12/22% 덮기 · 포커스 Focus 링) + 화살표 16, 그림 속 원래 버튼 자리(세로 91.5%) 가운데
+   반응형: 1280 이상 그림 360×540 · 오른쪽 30 · 아래 84 / 768–1279 320 · 오른쪽 24 · 아래 84(데모 로그인 버튼 위) / 768 미만 280 · 16 · 하단 내비 위 16.
+   높이가 낮은 화면은 GNB(모바일 앱바) 아래 16 까지만 쓰도록 그림을 줄임(비율 2:3 유지, 아래 바 48 포함) */
+.start-pop {
+  --sp-w: 360px;
+  --sp-right: 30px;
+  --sp-bottom: 84px;
+  --sp-foot: 48px;
+  position: fixed;
+  right: var(--sp-right);
+  bottom: var(--sp-bottom);
+  z-index: 190; /* 모달(200~) 아래 */
+  display: flex;
+  flex-direction: column;
+  width: min(var(--sp-w), calc((100vh - 64px - 16px - var(--sp-bottom) - var(--sp-foot)) * 2 / 3));
+  width: min(var(--sp-w), calc((100dvh - 64px - 16px - var(--sp-bottom) - var(--sp-foot)) * 2 / 3));
+  /* 폭을 2px 단위로 내림 — 그림 높이(폭 × 1.5)가 정수가 되어 아래 바 · 체크박스가 반 픽셀에 걸리지 않게 */
+  width: round(down, min(var(--sp-w), calc((100dvh - 64px - 16px - var(--sp-bottom) - var(--sp-foot)) * 2 / 3)), 2px);
+  min-width: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-bg-400);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  font-family: var(--font-base);
+  animation: start-pop-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.start-pop[hidden] { display: none; }
+.start-pop__media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+}
+.start-pop__link,
+.start-pop__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.start-pop__img { object-fit: cover; }
+
+/* 자세히 보기 — DS 버튼 S */
+.start-pop__cta {
+  position: absolute;
+  left: 50%;
+  top: 91.5%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 42px;
+  padding: 0 20px 0 24px; /* 화살표 쪽 안쪽 여백 보정 */
+  border-radius: 8px;
+  /* LNB 선택 칸과 같은 좌(보라) → 우(시안) 그라데이션 */
+  background: var(--azure-active) linear-gradient(90deg, #4864ff 0%, #4466ff 23%, #3c8dff 75%, #418aff 100%);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: box-shadow 0.15s;
+}
+.start-pop__cta svg { flex: none; width: 16px; height: 16px; }
+/* hover · 눌림은 그라데이션 위를 검정으로 살짝 덮어 Hovered · Pressed 정도로 어둡게 */
+.start-pop__cta:hover { box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.12); }
+.start-pop__cta:active { box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.22); }
+.start-pop__cta:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
+
+/* 닫기 — Overlay Black 50 원 */
+.start-pop__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.5) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23fff' stroke-linecap='round' stroke-width='2' d='m5 5 10 10M15 5 5 15'/%3e%3c/svg%3e") center / 20px 20px no-repeat;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.start-pop__close:hover { background-color: rgba(0, 0, 0, 0.7); }
+
+/* 아래 바 — 24시간 동안 보지 않기 */
+.start-pop__foot {
+  display: flex;
+  align-items: center;
+  height: var(--sp-foot);
+  padding: 0 16px;
+  box-shadow: inset 0 1px 0 var(--color-border-200); /* 위 선 — 테두리로 넣으면 안쪽 높이가 1px 줄어 가운데가 0.5px 내려감 */
+}
+.start-pop__hide {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-text-normal);
+  cursor: pointer;
+}
+.start-pop__check {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.start-pop__hide::before { /* DS 체크박스 66332:17851 */
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-border-400);
+  border-radius: 4px;
+  background: transparent center / 14px 14px no-repeat;
+}
+.start-pop__hide:has(.start-pop__check:checked)::before {
+  border-color: var(--color-brand-primary);
+  background-color: var(--color-brand-primary);
+  background-image: url("assets/v2/settings/check-on-14.svg");
+}
+.start-pop__close:focus-visible,
+.start-pop__hide:has(.start-pop__check:focus-visible) {
+  outline: 2px solid #81b3ff;
+  outline-offset: 2px;
+}
+.start-pop__link:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
+@keyframes start-pop-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+/* 768–1279: 콘텐츠가 좁아 조금 줄임 */
+@media (max-width: 1279px) {
+  .start-pop { --sp-w: 320px; --sp-right: 24px; }
+}
+/* 모바일: 하단 내비 위, 앱바 56 아래까지만 */
+@media (max-width: 767px) {
+  .start-pop {
+    --sp-w: 280px;
+    --sp-right: 16px;
+    --sp-bottom: calc(var(--bottom-nav-h, 64px) + 16px + env(safe-area-inset-bottom, 0px));
+    width: min(var(--sp-w), calc(100vw - 32px), calc((100vh - 56px - 16px - var(--sp-bottom) - var(--sp-foot)) * 2 / 3));
+    width: min(var(--sp-w), calc(100vw - 32px), calc((100dvh - 56px - 16px - var(--sp-bottom) - var(--sp-foot)) * 2 / 3));
+    width: round(down, min(var(--sp-w), calc(100vw - 32px), calc((100dvh - 56px - 16px - var(--sp-bottom) - var(--sp-foot)) * 2 / 3)), 2px);
+    min-width: 200px;
+  }
+  .start-pop__close { top: 10px; right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-pop { animation: none; }
+}
