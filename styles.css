@@ -18163,3 +18163,11 @@ button.subnav__tab {
 @media (prefers-reduced-motion: reduce) {
   .start-pop { animation: none; }
 }
+
+/* ===== 라이브 목록(펀네이션 라이브 · 유튜브 라이브) — 모바일은 페이지 제목 · 설명 숨김 =====
+   2026-12-11 사용자 요청: <768 에서 "🔥 지금 라이브 중 / 인기 라이브 · 전체 방송" + "크리에이터의 라이브를 만나보세요." 줄을 뺌 — 칩 줄이 탭 바로 아래로. PC 는 그대로. */
+@media (max-width: 767px) {
+  .live-section--page > .section-header--sub {
+    display: none;
+  }
+}
