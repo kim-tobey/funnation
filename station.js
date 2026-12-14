@@ -996,7 +996,8 @@ function renderSide(){
   const el=$('#gside');
   if(S.admin.on&&canAdmin()){el.innerHTML=admSideHTML();return}
   if(S.shell==='fn'){el.innerHTML=fnSideHTML();return}
-  el.innerHTML=`<div class="lnbtop"><div class="lt-pf">${pfRing(D.name)}<span class="lbl"><b>${D.name}</b>${S.live?'<span class="lv">LIVE</span>':'<span class="ofb">OFFLINE</span>'}</span></div><div class="lbtns"><button class="lbtn" data-act="oos" title="펀네이션 홈으로">${ic('chevL',14)}<span class="lbl">홈으로</span></button><button class="lbtn lbtn--deco" data-act="decoEnter" title="방송국 꾸미기"><span class="lbl">방송국 꾸미기</span></button></div></div>${!S.loggedIn&&innerWidth<768?'<button class="loginbtn" style="width:100%;margin-bottom:10px" data-act="login">로그인</button>':''}<hr>${panelHTML()}`;
+  /* 2026-12-14 사용자 요청: 방송국 LNB 맨 위 프로필(사진 · 이름 · LIVE) 삭제 — 홈으로 · 방송국 꾸미기 줄부터. 관리 모드 · 펀네이션 메뉴의 머리는 그대로 */
+  el.innerHTML=`<div class="lnbtop"><div class="lbtns"><button class="lbtn" data-act="oos" title="펀네이션 홈으로">${ic('chevL',14)}<span class="lbl">홈으로</span></button><button class="lbtn lbtn--deco" data-act="decoEnter" title="방송국 꾸미기"><span class="lbl">방송국 꾸미기</span></button></div></div>${!S.loggedIn&&innerWidth<768?'<button class="loginbtn" style="width:100%;margin-bottom:10px" data-act="login">로그인</button>':''}<hr>${panelHTML()}`;
 }
 function renderHeader(){
   const nm=actorName(),role=S.mode==='streamer'?'스트리머':S.mode==='manager'?'매니저':'';
