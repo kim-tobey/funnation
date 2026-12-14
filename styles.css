@@ -7646,10 +7646,11 @@ ul {
    ============================================================ */
 :root {
   --cr-title: var(--color-text-strong);
-  --cr-chip-on-bg: var(--color-text-strong);
-  --cr-chip-on-text: var(--color-bg-100);
-  --cr-chip-bg: var(--color-border-300);
-  --cr-chip-text: var(--color-text-normal);
+  /* 2026-12-14 사용자 요청: 색만 필터 칩(.chips button)과 같게 — 선택 Primary · 흰 글자, 비선택 --chip · --chip-text (크기 · 글자 · 모양은 그대로) */
+  --cr-chip-on-bg: var(--color-brand-primary);
+  --cr-chip-on-text: #fff;
+  --cr-chip-bg: var(--chip);
+  --cr-chip-text: var(--chip-text);
   --cr-search-bg: var(--color-bg-400);
   --cr-search-text: var(--color-text-normal);
   --cr-search-hint: var(--color-text-depth-400);
@@ -7662,10 +7663,11 @@ ul {
 /* [구현 제안] 라이트 시안 없음 — 다른 라이트 화면 값에 맞춤 */
 [data-theme="light"] {
   --cr-title: #202938;
-  --cr-chip-on-bg: #202938;
+  /* 2026-12-14 사용자 요청: 색만 필터 칩(.chips button)과 같게 — 선택 Primary · 흰 글자, 비선택 --chip · --chip-text (크기 · 글자 · 모양은 그대로) */
+  --cr-chip-on-bg: var(--color-brand-primary);
   --cr-chip-on-text: #fff;
-  --cr-chip-bg: #eef1f5;
-  --cr-chip-text: #414b5d;
+  --cr-chip-bg: var(--chip);
+  --cr-chip-text: var(--chip-text);
   --cr-search-bg: #fff;
   --cr-search-text: #202938;
   --cr-search-hint: #8a93a6;
