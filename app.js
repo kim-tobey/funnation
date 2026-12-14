@@ -4042,8 +4042,8 @@ document.addEventListener("click", function (e) {
   ];
   var ENDED = [];
   var TABS = {
-    ongoing: { title: "진행 중인 이벤트", empty: "진행 중인 이벤트가 없습니다.", list: ONGOING, status: "진행중", hero: true },
-    ended: { title: "종료된 이벤트", empty: "종료된 이벤트가 없습니다.", list: ENDED, status: "종료", hero: false }
+    ongoing: { title: "🎉 진행 중인 이벤트", empty: "진행 중인 이벤트가 없습니다.", list: ONGOING, status: "진행중", hero: true },
+    ended: { title: "🎉 종료된 이벤트", empty: "종료된 이벤트가 없습니다.", list: ENDED, status: "종료", hero: false }
   };
 
   var hero = document.getElementById("event-hero");
