@@ -4735,14 +4735,15 @@ void main() {
    ============================================================ */
 (function () {
   var html = document.documentElement;
-  var DEFAULT = 6;
+  var DEFAULT = 11; /* 처음(저장 없음) — 대화 안 읽음 4 + 알림 안 읽음 7 (talk.js 샘플, 2026-12-14) */
   function count() {
     var s;
     try { s = JSON.parse(localStorage.getItem("funnation-talk")); } catch (e) { s = null; }
     if (!s || s.v !== 1 || !s.convs) return DEFAULT;
     var n = 0;
     s.convs.forEach(function (c) { if (!c.mute && !c.blocked) n += c.unread || 0; });
-    (s.notis || []).forEach(function (x) { if (!x.read) n++; });
+    if (s.nv !== 2) n += 7; /* 채팅톡을 아직 안 연 저장 — 새 알림 샘플(안 읽음 7)로 바뀔 예정 */
+    else (s.notis || []).forEach(function (x) { if (!x.read) n++; });
     return n;
   }
   function render() {

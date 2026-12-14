@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://o6cdhdutve.execute-api.ap-northeast-2.amazonaws.com">
 <link rel="stylesheet" href="https://o6cdhdutve.execute-api.ap-northeast-2.amazonaws.com/v1/api/css/drop_fontstream_css/?sid=gAAAAABq4sdeUvN_k3MsbvmMbZ_hBQFXfvEFSB2urLi1zybsfs0w_bksF-xrdzoNI69oxk_6Hv077SoP0M2EzWJCT3KGRbt5qdq9vhMcW010SeUDh5R02FT8iGpCI5xOjMvgScgXjRxcMcwj8Jo8ZvH4AE903t3kwE6qp7f6jM47d9dtp77LGtu6LAOFROE9J4kMMclS5je4qcppj1EPJJmQq0oUEN6FFF_ggb35Gkx0vhXI1AbrJ0xF6e_eenerTiwRE-Nlu49u" charset="utf-8" referrerpolicy="origin">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="talk.css?v=20261125d">
+<link rel="stylesheet" href="talk.css?v=20261214a">
 </head>
 <body>
 
@@ -396,7 +396,24 @@
             </label>
             <button class="talk-ib talk-find__set" type="button" aria-label="채팅톡 설정" aria-haspopup="dialog" data-talk-settings><img src="assets/fun-watch/settings.svg" width="18" height="18" alt=""></button>
           </div>
+          <!-- 알림 탭 머리 (2026-12-14 사용자 요청, 실서비스 /donor/notifications 내용을 우리 틀로) —
+               종류 칩(전체 · 후원 · 채팅톡 · 방송 · 시스템, 안 읽음 있으면 빨간 점) · 안 읽은 것만 토글 · ⋮(모두 읽음 · 선택하기 · 읽은 알림 모두 삭제) · 알림 설정 -->
+          <div class="talk-nhead" data-noti-head hidden>
+            <div class="talk-chips" role="group" aria-label="알림 종류" data-noti-chips></div>
+            <div class="talk-nhead__bar">
+              <label class="talk-only"><input class="switch switch--s" type="checkbox" role="switch" data-noti-only>안 읽은 것만</label>
+              <button class="talk-ib" type="button" aria-label="알림 더보기" aria-haspopup="menu" aria-expanded="false" data-noti-more><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+              <a class="talk-ib talk-find__set" href="settings.html#notify" aria-label="알림 설정" title="알림 설정"><img src="assets/fun-watch/settings.svg" width="18" height="18" alt=""></a>
+              <div class="talk-menu talk-nmenu" role="menu" data-noti-menu hidden>
+                <button role="menuitem" type="button" data-noti-act="readall">모두 읽음</button>
+                <button role="menuitem" type="button" data-noti-act="pick">선택하기</button>
+                <button role="menuitem" type="button" class="is-danger" data-noti-act="clear">읽은 알림 모두 삭제</button>
+              </div>
+            </div>
+          </div>
           <ul class="talk-rows" data-talk-rows></ul>
+          <!-- 선택 모드 아래 바 — N개 선택 · 전체 선택 · 읽음 · 삭제 · 취소 -->
+          <div class="talk-pickbar" data-pickbar hidden></div>
         </section>
         <section class="talk-room" data-talk-room aria-label="대화방"></section>
       </div>
@@ -736,7 +753,7 @@
 </button>
 
 <script src="app.js"></script>
-<script src="talk.js?v=20261125b"></script>
+<script src="talk.js?v=20261214a"></script>
 
 </body>
 </html>

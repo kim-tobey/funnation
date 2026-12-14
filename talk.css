@@ -560,3 +560,196 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
 .talk-av.is-live img,
 .talk-room__who .talk-av.is-live img { box-shadow: none; }
 .talk-msg__av img { background: #1f212e; }
+
+/* ============================================================
+   알림 탭 (2026-12-14 사용자 요청 — 실서비스 /donor/notifications 의 내용을 채팅톡 틀로) [구현 제안 · 시안 없음]
+   왼쪽: 종류 칩 · 안 읽은 것만 · ⋮(모두 읽음 · 선택하기 · 읽은 알림 모두 삭제) · 알림 설정 → 날짜 묶음 목록(안 읽음 빨간 점)
+   오른쪽: 알림 상세(말머리 · 날짜 · 제목 H6 · 본문 · 이동 버튼 / 대화 요청은 수락 · 거절), 고르기 전엔 공지사항 바로가기
+   ============================================================ */
+.talk-nhead { position: relative; flex: none; padding: 16px 16px 4px; }
+.talk-nhead[hidden] { display: none; }
+.talk-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.talk-chips::-webkit-scrollbar { display: none; }
+/* 홈 필터와 같은 Filter S — 28 · 24 · Medium 12/16, 선택 Primary Bold */
+.talk-chip {
+  position: relative;
+  flex: none;
+  height: 28px;
+  padding: 6px 12px;
+  border-radius: 24px;
+  background: #2a2d3f; /* BG Cancel */
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-text-normal);
+  white-space: nowrap;
+}
+.talk-chip:hover { background: var(--color-border-400); }
+.talk-chip.is-on { background: var(--color-brand-primary); font-weight: 700; color: #fff; }
+.talk-chip:has(.talk-chip__dot) { padding-right: 15px; }
+.talk-chip__dot { position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: #ff4242; }
+.talk-nhead__bar { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
+.talk-only { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--color-text-depth-300); cursor: pointer; }
+.talk-nmenu { top: 92px; right: 16px; }
+.talk-nmenu[hidden] { display: none; }
+
+/* 목록 */
+.is-noti .talk-rows { padding-top: 4px; }
+.talk-ndate { padding: 14px 12px 6px; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--color-text-depth-400); }
+.talk-nrow { position: relative; border-radius: 10px; }
+.talk-nrow__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 36px 12px 12px;
+  border-radius: 10px;
+  text-align: left;
+  color: inherit;
+}
+/* 바탕은 줄 전체(대화 요청의 수락 · 거절까지)에 */
+.talk-nrow:hover { background: var(--color-bg-300); }
+.talk-nrow:has(.talk-nrow__main[aria-current="true"]), .talk-nrow.is-picked { background: var(--color-bg-400); }
+.talk-nicon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-bg-400);
+  color: var(--color-text-depth-300);
+}
+.talk-av.talk-nicon { background: none; }
+.talk-nicon--donate { color: var(--color-brand-primary); }
+.talk-nicon--talk { color: var(--color-brand-primary); }
+.talk-nicon--live { color: #ff4242; }
+.talk-nrow__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.talk-nrow__top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+/* 말머리 — 역할 배지와 같은 Primary 14% · #6CA6FF */
+.talk-nlabel {
+  flex: none;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(74, 146, 255, .14);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #6ca6ff;
+}
+.talk-nrow__time { margin-left: auto; font-size: 12px; line-height: 16px; color: var(--color-text-depth-500); white-space: nowrap; }
+.talk-nrow__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--color-text-depth-300);
+}
+.talk-nrow.is-unread .talk-nrow__title { color: var(--color-text-strong); }
+.talk-nrow__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  word-break: keep-all;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-depth-400);
+}
+.talk-nrow.is-unread .talk-nrow__text { color: var(--color-text-depth-300); }
+/* 안 읽음 — 빨간 점 8 (숫자 배지와 같은 라이브 빨강, 2026-12-14 사용자 결정) */
+.talk-ndot { position: absolute; top: 18px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: #ff4242; }
+/* 줄 삭제 — 마우스를 올렸을 때 · 키보드 포커스 때만 (점 자리) */
+.talk-nrow__del {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--color-text-depth-300);
+  opacity: 0;
+}
+.talk-nrow:hover .talk-nrow__del, .talk-nrow__del:focus-visible { opacity: 1; }
+.talk-nrow:hover .talk-ndot { opacity: 0; }
+.talk-nrow__del:hover { background: #2a2d3f; color: #fff; }
+.talk-nrow .talk-noti__acts { margin: -4px 0 0 64px; padding-bottom: 12px; }
+@media (hover: none) { .talk-nrow__del { display: none; } .talk-nrow:hover .talk-ndot { opacity: 1; } }
+
+/* 선택 모드 — 아이콘 자리 체크박스(DS 체크박스 20) · 아래 바 */
+.talk-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 10px;
+  border: 1.5px solid var(--color-border-400);
+  border-radius: 4px;
+  color: transparent;
+}
+.talk-nrow.is-picked .talk-check { border-color: var(--color-brand-primary); background: var(--color-brand-primary); color: #fff; }
+.talk-pickbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 0 8px 0 16px;
+  background: var(--color-bg-300);
+  border-top: 1px solid var(--talk-line);
+}
+.talk-pickbar[hidden] { display: none; }
+.talk-pickbar__n { flex: 1; font-size: 13px; color: var(--color-text-depth-300); white-space: nowrap; }
+.talk-pickbar__n b { font-weight: 700; color: var(--color-text-strong); }
+.talk-pickbar button { height: 36px; padding: 0 10px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--color-text-normal); white-space: nowrap; }
+.talk-pickbar button:hover:not(:disabled) { background: #2a2d3f; }
+.talk-pickbar button:disabled { color: var(--color-text-depth-500); cursor: default; }
+.talk-pickbar .is-danger:not(:disabled) { color: #ff6363; }
+
+/* 오른쪽 — 알림 상세 */
+.talk-nlink { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--color-brand-primary); }
+.talk-nlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.talk-nd__cat { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.talk-nd__cat .talk-nicon { width: 36px; height: 36px; }
+.talk-nd__cat b { font-size: 16px; font-weight: 700; color: var(--color-text-strong); }
+.talk-nd { flex: 1; min-height: 0; overflow-y: auto; }
+.talk-nd__in { max-width: 640px; padding: 40px 40px 48px; }
+.talk-nd__meta { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--color-text-depth-400); }
+.talk-nd__title {
+  margin: 16px 0 24px;
+  font-family: var(--font-score, "S-Core Dream"), sans-serif;
+  font-size: 19px; /* H6 */
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  color: var(--color-text-strong);
+}
+.talk-nd__text { margin: 0 0 12px; word-break: keep-all; font-size: 14px; line-height: 1.6; color: var(--color-text-normal); }
+.talk-nd__acts { display: flex; gap: 8px; margin-top: 28px; }
+.talk-nd__acts .talk-btn { gap: 4px; height: 42px; padding: 0 24px; border-radius: 8px; font-size: 14px; font-weight: 700; } /* DS 버튼 S */
+.talk-nd__who { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.talk-nd__who .talk-av { width: 56px; height: 56px; }
+.talk-nd__who span { display: flex; flex-direction: column; gap: 2px; }
+.talk-nd__who b { font-size: 16px; font-weight: 700; color: var(--color-text-strong); }
+.talk-nd__who small { font-size: 13px; color: var(--color-text-depth-400); }
+.talk-nd__quote { margin: 0 0 16px; padding: 14px 16px; border-radius: 4px 16px 16px 16px; background: var(--color-bg-400); font-size: 14px; line-height: 1.5; color: var(--color-text-normal); }
+
+@media (max-width: 767px) {
+  .talk-nhead { padding: 12px 16px 0; }
+  .talk-nmenu { top: 84px; }
+  .is-noti .talk-rows { padding: 0 8px; }
+  .talk-nrow__main { padding: 12px 32px 12px 8px; }
+  .talk-ndot { right: 12px; }
+  .talk-nrow .talk-noti__acts { margin-left: 60px; }
+  /* 선택 바는 하단 내비 위에 고정 */
+  .talk-pickbar { position: fixed; left: 0; right: 0; bottom: var(--bottom-nav-h, 84px); z-index: 60; }
+  .talk-nd__in { padding: 24px 16px 40px; }
+  .talk-nd__acts .talk-btn { flex: 1; }
+}
