@@ -18297,14 +18297,14 @@ button.subnav__tab {
   box-shadow: 0 0 0 calc(var(--u) * 10) rgba(255, 248, 235, 0.35), 0 0 0 calc(var(--u) * 11) rgba(140, 100, 62, 0.35), 0 0 calc(var(--u) * 50) rgba(255, 240, 210, 0.8);
 }
 .hof-kv__clock-label { font-size: calc(var(--u) * 14); font-weight: 700; line-height: 1.35; color: #6b4b2e; }
-.hof-kv__dday { font-family: var(--font-display); font-size: calc(var(--u) * 56); font-weight: 400; line-height: 1; color: #4a2c14; }
+.hof-kv__dday { font-family: var(--font-base); font-size: calc(var(--u) * 56); font-weight: 700; letter-spacing: -0.01em; line-height: 1; color: #4a2c14; }
 .hof-kv__time {
   padding: calc(var(--u) * 5) calc(var(--u) * 14); border-radius: 9999px; background: #fff; border: 1px solid rgba(140, 100, 62, 0.4);
   font-size: calc(var(--u) * 14); font-weight: 700; line-height: 1; letter-spacing: 0.04em; color: #4a2c14; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .hof-kv__cta {
   margin-top: calc(var(--u) * 26); height: calc(var(--u) * 52); padding: 0 calc(var(--u) * 34); display: flex; align-items: center; border-radius: 9999px;
-  font-family: var(--font-hero); font-size: calc(var(--u) * 20); line-height: 1; white-space: nowrap; color: #f8e9cf; text-decoration: none;
+  font-family: var(--font-base); font-size: calc(var(--u) * 20); font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; color: #f8e9cf; text-decoration: none;
   background: linear-gradient(180deg, #5f3a1c, #3d240f); border: calc(var(--u) * 2) solid #c59a62;
   box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 14) rgba(60, 38, 20, 0.35);
   transition: filter 0.2s;
