@@ -18190,7 +18190,7 @@ button.subnav__tab {
   --hof-d300: #969da8;
   --hof-primary: #4a92ff;
   position: relative;
-  overflow: hidden;
+  overflow: clip; /* hidden 이면 탭 띠 sticky 가 화면에 붙지 않음 */
   background: var(--hof-bg100);
   color: var(--hof-strong);
 }
@@ -18211,40 +18211,10 @@ button.subnav__tab {
   --u: calc(100cqw / 1660);
   position: absolute; top: 0; left: 50%; width: var(--kvw); aspect-ratio: 1660 / 837; transform: translateX(-50%);
   container-type: inline-size;
-  background:
-    radial-gradient(42% 58% at 50% 36%, #fbf1e0 0%, #f0dcbc 30%, rgba(222, 192, 150, 0) 70%),
-    linear-gradient(180deg, #c9a57a 0%, #b48c60 55%, #8b6640 100%);
+  /* 배경 그림(겨울 창가 · 커튼 · 탁자 · 책 · 항아리) — Figma AI 로 새로 만든 그림(시안 68930:64236 분위기) */
+  background: #e9dcc6 url("assets/v2/hof/kv-bg.webp") center 62% / cover no-repeat;
 }
 .hof-kv__stage > * { position: absolute; display: block; margin: 0; }
-/* 창 — 밝은 유리 + 창살 + 나무 틀 */
-.hof-kv__window {
-  left: calc(var(--u) * 520); top: calc(var(--u) * -30); width: calc(var(--u) * 620); height: calc(var(--u) * 640);
-  border: calc(var(--u) * 14) solid rgba(122, 86, 52, 0.55); border-top: 0; border-radius: 0 0 calc(var(--u) * 8) calc(var(--u) * 8);
-  background:
-    linear-gradient(90deg, transparent calc(50% - var(--u) * 5), rgba(122, 86, 52, 0.45) calc(50% - var(--u) * 5) calc(50% + var(--u) * 5), transparent calc(50% + var(--u) * 5)),
-    linear-gradient(180deg, transparent 47%, rgba(122, 86, 52, 0.4) 47% calc(47% + var(--u) * 10), transparent calc(47% + var(--u) * 10)),
-    linear-gradient(180deg, rgba(255, 250, 240, 0.55), rgba(238, 220, 190, 0.25));
-  box-shadow: 0 0 calc(var(--u) * 120) rgba(255, 244, 222, 0.7);
-}
-/* 비치는 커튼 — 세로 주름 + 바깥으로 갈수록 진하게 */
-.hof-kv__curtain {
-  top: calc(var(--u) * -20); width: calc(var(--u) * 420); height: calc(var(--u) * 800);
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 calc(var(--u) * 14), rgba(255, 255, 255, 0.08) calc(var(--u) * 14) calc(var(--u) * 34), rgba(255, 255, 255, 0.24) calc(var(--u) * 34) calc(var(--u) * 46)),
-    linear-gradient(90deg, rgba(110, 78, 48, 0.45), rgba(255, 245, 230, 0.12));
-  -webkit-mask: linear-gradient(180deg, #000 70%, transparent);
-          mask: linear-gradient(180deg, #000 70%, transparent);
-}
-.hof-kv__curtain--l { left: calc(var(--u) * -40); border-radius: 0 0 60% 0; transform: skewX(4deg); }
-.hof-kv__curtain--r { right: calc(var(--u) * -40); border-radius: 0 0 0 60%; transform: skewX(-4deg) scaleX(-1); }
-/* 탁자 — 아래 나무 판 */
-.hof-kv__table {
-  left: 0; right: 0; top: calc(var(--u) * 600); bottom: 0;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 calc(var(--u) * 46), rgba(70, 46, 26, 0.18) calc(var(--u) * 46) calc(var(--u) * 48)),
-    linear-gradient(180deg, #d6b386 0%, #b58b5c 40%, #7b5634 100%);
-  box-shadow: 0 calc(var(--u) * -6) calc(var(--u) * 20) rgba(70, 46, 26, 0.25);
-}
 /* 반짝이 — 금빛 점이 천천히 깜빡 */
 .hof-kv__sparks { inset: 0; }
 .hof-kv__spark {
@@ -18271,52 +18241,92 @@ button.subnav__tab {
 .hof-kv__photo--2 { left: calc(var(--u) * 150); top: calc(var(--u) * 96); transform: rotate(-12deg); }
 .hof-kv__photo--3 { left: calc(var(--u) * 1170); top: calc(var(--u) * 220); width: calc(var(--u) * 236); transform: rotate(9deg); }
 /* 가운데 글 묶음 */
-.hof-kv__copy { left: 50%; top: calc(var(--u) * 52); transform: translateX(-50%); display: flex !important; flex-direction: column; align-items: center; text-align: center; }
+.hof-kv__copy { left: 50%; top: calc(var(--u) * 36); transform: translateX(-50%); display: flex !important; flex-direction: column; align-items: center; text-align: center; }
 .hof-kv__copy > * { margin: 0; }
 .hof-kv__lead { font-size: calc(var(--u) * 18); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #7a5a3a; }
-.hof-kv__eng { margin-top: calc(var(--u) * 22); font-size: calc(var(--u) * 15); font-weight: 500; letter-spacing: 0.6em; padding-left: 0.6em; color: #6b4b2e; }
-.hof-kv__title {
-  margin-top: calc(var(--u) * 10); padding: 0.12em 0.06em;
-  font-family: var(--font-hero); font-size: calc(var(--u) * 120); font-weight: 400; line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
-  background: linear-gradient(180deg, #8a5a32 0%, #5a3519 55%, #3b210e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 calc(var(--u) * 3) 0 rgba(255, 244, 222, 0.8)) drop-shadow(0 calc(var(--u) * 8) calc(var(--u) * 14) rgba(90, 55, 25, 0.3));
-}
-.hof-kv__ribbon {
-  margin-top: calc(var(--u) * 6); padding: 0 calc(var(--u) * 56); height: calc(var(--u) * 56); display: flex; align-items: center;
-  font-family: var(--font-hero); font-size: calc(var(--u) * 26); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; color: #f8e9cf;
-  background: linear-gradient(180deg, #7a5232, #553419);
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--u) * 22) 50%, 100% 100%, 0 100%, calc(var(--u) * 22) 50%);
-  filter: drop-shadow(0 calc(var(--u) * 6) calc(var(--u) * 10) rgba(60, 38, 20, 0.35));
-}
-/* 남은 시간 원 */
+.hof-kv__eng { margin-top: calc(var(--u) * 14); font-size: calc(var(--u) * 15); font-weight: 500; letter-spacing: 0.6em; padding-left: 0.6em; color: #6b4b2e; }
+/* 제목 · 리본은 그림(2026-12-15 사용자 요청 — 시안 배너처럼 끝이 퍼지는 세리프, Figma AI 로 만든 레터링. 그림 안 글자라 4서체 규칙 밖) */
+.hof-kv__title { margin-top: calc(var(--u) * 6); line-height: 0; }
+.hof-kv__title img { display: block; width: calc(var(--u) * 580); height: auto; }
+.hof-kv__ribbon { margin-top: calc(var(--u) * -6); line-height: 0; }
+.hof-kv__ribbon img { display: block; width: calc(var(--u) * 580); height: auto; }
+/* 남은 시간 게이지 — 시안 배너처럼: 빛나는 크림 원 + 바깥 나침반 고리(별 · 마름모 · 점선 살) + 아래에 걸친 버튼 */
+.hof-kv__gauge { position: relative; margin-top: calc(var(--u) * 6); width: calc(var(--u) * 300); height: calc(var(--u) * 300); display: flex; align-items: center; justify-content: center; }
+.hof-kv__compass { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 1px rgba(110, 72, 36, 0.55)) drop-shadow(0 0 calc(var(--u) * 4) rgba(255, 244, 222, 0.8)); }
 .hof-kv__clock {
-  margin-top: calc(var(--u) * 22); width: calc(var(--u) * 214); height: calc(var(--u) * 214); border-radius: 50%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 6);
-  background: radial-gradient(circle, rgba(255, 250, 240, 0.85) 0%, rgba(250, 238, 216, 0.6) 70%);
-  border: calc(var(--u) * 2) solid rgba(140, 100, 62, 0.55);
-  box-shadow: 0 0 0 calc(var(--u) * 10) rgba(255, 248, 235, 0.35), 0 0 0 calc(var(--u) * 11) rgba(140, 100, 62, 0.35), 0 0 calc(var(--u) * 50) rgba(255, 240, 210, 0.8);
+  position: relative; width: calc(var(--u) * 200); height: calc(var(--u) * 200); border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: calc(var(--u) * 10);
+  background: radial-gradient(circle, #fffdf8 0%, rgba(255, 250, 240, 0.96) 52%, rgba(252, 243, 226, 0.75) 78%, rgba(250, 238, 216, 0) 100%);
+  box-shadow: 0 0 calc(var(--u) * 50) calc(var(--u) * 16) rgba(255, 248, 232, 0.75);
 }
-.hof-kv__clock-label { font-size: calc(var(--u) * 14); font-weight: 700; line-height: 1.35; color: #6b4b2e; }
-.hof-kv__dday { font-family: var(--font-base); font-size: calc(var(--u) * 56); font-weight: 700; letter-spacing: -0.01em; line-height: 1; color: #4a2c14; }
+.hof-kv__clock-label, .hof-kv__clock-sub { font-family: var(--font-base); font-size: calc(var(--u) * 16); font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: #7a5434; }
+.hof-kv__clock-sub { display: flex; align-items: center; gap: calc(var(--u) * 8); }
+.hof-kv__clock-sub::before, .hof-kv__clock-sub::after { content: ""; width: calc(var(--u) * 44); height: calc(var(--u) * 8); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 8'%3E%3Cpath d='M4 0l4 4-4 4-4-4z' fill='%23a07a50'/%3E%3Cpath d='M9 4h35' stroke='%23a07a50' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.hof-kv__clock-sub::after { transform: scaleX(-1); }
+.hof-kv__dday { margin-top: calc(var(--u) * 10); display: flex; align-items: baseline; font-family: var(--font-base); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.hof-kv__dday-d, .hof-kv__dday-n { -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hof-kv__dday-d { font-size: calc(var(--u) * 46); margin-right: calc(var(--u) * 4); background-image: linear-gradient(180deg, #8a6038, #b8895a); }
+.hof-kv__dday-n { font-size: calc(var(--u) * 70); background-image: linear-gradient(180deg, #3c220e, #6e4726); }
 .hof-kv__time {
-  padding: calc(var(--u) * 5) calc(var(--u) * 14); border-radius: 9999px; background: #fff; border: 1px solid rgba(140, 100, 62, 0.4);
-  font-size: calc(var(--u) * 14); font-weight: 700; line-height: 1; letter-spacing: 0.04em; color: #4a2c14; font-variant-numeric: tabular-nums; white-space: nowrap;
+  margin-top: calc(var(--u) * 10); padding: calc(var(--u) * 6) calc(var(--u) * 18); border-radius: 9999px; background: #fff;
+  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 8) rgba(150, 110, 70, 0.18);
+  font-family: var(--font-base); font-size: calc(var(--u) * 16); font-weight: 700; line-height: 1; letter-spacing: 0.02em; color: #6d5643; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
+/* TOP 3 보러 가기 — 시안 배너 버튼처럼 짙은 갈색 띠 · 양끝 뾰족 + 안쪽 1px 밝은 선, 원 아래에 걸침 */
 .hof-kv__cta {
-  margin-top: calc(var(--u) * 26); height: calc(var(--u) * 52); padding: 0 calc(var(--u) * 34); display: flex; align-items: center; border-radius: 9999px;
-  font-family: var(--font-base); font-size: calc(var(--u) * 20); font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; color: #f8e9cf; text-decoration: none;
-  background: linear-gradient(180deg, #5f3a1c, #3d240f); border: calc(var(--u) * 2) solid #c59a62;
-  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 14) rgba(60, 38, 20, 0.35);
+  --c: calc(var(--u) * 16);
+  position: absolute; left: 50%; bottom: calc(var(--u) * 8); transform: translateX(-50%); isolation: isolate; z-index: 1;
+  width: calc(var(--u) * 260); height: calc(var(--u) * 54); display: grid; place-items: center;
+  font-family: var(--font-base); font-size: calc(var(--u) * 19); font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; color: #f6e6c9;
+  text-shadow: 0 1px 0 rgba(30, 14, 4, 0.5);
+  background: linear-gradient(180deg, #6a4224 0%, #4b2a12 50%, #3a1f0b 100%);
+  clip-path: polygon(0 50%, var(--c) 0, calc(100% - var(--c)) 0, 100% 50%, calc(100% - var(--c)) 100%, var(--c) 100%);
   transition: filter 0.2s;
 }
+.hof-kv__cta::before, .hof-kv__cta::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(0 50%, var(--c) 0, calc(100% - var(--c)) 0, 100% 50%, calc(100% - var(--c)) 100%, var(--c) 100%); }
+.hof-kv__cta::before { inset: calc(var(--u) * 4); background: rgba(232, 200, 150, 0.75); }
+.hof-kv__cta::after { inset: calc(var(--u) * 4 + 1px) calc(var(--u) * 4 + 1.5px); background: linear-gradient(180deg, #62391c 0%, #4b2a12 50%, #3a1f0b 100%); }
+.hof-kv__cta span { position: relative; top: 0.04em; }
 .hof-kv__cta:hover { filter: brightness(1.15); }
+.hof-kv__cta:active { filter: brightness(0.92); }
 .hof-kv__cta:focus-visible { outline: 2px solid #81b3ff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .hof-kv__spark { animation: none; } }
 /* 좌우 10% 는 바깥으로 갈수록 어두워짐(사용자 요청) */
 .hof-kv::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0e0e14 0%, rgba(14, 14, 20, 0) 10%, rgba(14, 14, 20, 0) 90%, #0e0e14 100%); }
+/* 페이지 틀(.page)의 overflow: hidden 은 sticky 를 막아서 명예의 전당만 clip(잘라내기는 같고 스크롤 상자를 만들지 않음) */
+.page--hof { overflow: clip; }
+/* TOP 3 보러 가기로 내려가면 고정된 탭 띠(80)에 제목이 가리지 않게 */
+#hof-top3 { scroll-margin-top: 80px; }
+/* 오른쪽 가운데 점 (풀페이지 스크롤 내비) [구현 제안] — 점 8 · 선택 12 흰색, 누르는 칸 24, 사이 6.
+   베이지 키비주얼 위에서도 보이게 점 둘레 어두운 테두리. 마우스를 올리면 왼쪽에 섹션 이름. PC 만 */
+.hof-dots {
+  position: fixed; z-index: 25; right: 24px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.hof-dots__btn {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.hof-dots__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4); box-shadow: 0 0 0 1px rgba(14, 14, 20, 0.35);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+.hof-dots__btn:hover .hof-dots__dot { background: rgba(255, 255, 255, 0.75); }
+.hof-dots__btn.is-active .hof-dots__dot { width: 12px; height: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(14, 14, 20, 0.35), 0 0 8px rgba(255, 255, 255, 0.5); }
+.hof-dots__btn:focus-visible { outline: none; }
+.hof-dots__btn:focus-visible .hof-dots__dot { outline: 2px solid #81b3ff; outline-offset: 3px; }
+.hof-dots__label {
+  position: absolute; right: 30px; top: 50%; transform: translateY(-50%);
+  padding: 4px 8px; border-radius: 4px; background: #1f212e; border: 1px solid #31354f;
+  font-size: 12px; font-weight: 500; line-height: 16px; color: #dfe5ed; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s;
+}
+.hof-dots__btn:hover .hof-dots__label, .hof-dots__btn:focus-visible .hof-dots__label { opacity: 1; }
+@media (max-width: 767px) { .hof-dots { display: none; } }
 /* 키비주얼 아래 탭 띠 (시안 68930:63055 참고 — 그림 아래쪽에 걸친 어두운 띠 + 가운데 탭, 선택 탭은 아래에서 올라오는 빛 + 밑줄) [구현 제안] */
 .hof-kv__tabs {
-  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 80px;
+  position: sticky; top: 0; z-index: 20; height: 80px; margin-top: -80px;
   display: flex; justify-content: center;
   background: linear-gradient(90deg, #3a2a1e, #4b3828 50%, #3a2a1e); box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.12);
 }
@@ -18338,8 +18348,8 @@ button.subnav__tab {
 @media (max-width: 767px)  { .hof-kv { --kvw: max(100cqw, 820px); } }
 @media (max-width: 767px) {
   /* 모바일은 띠가 제목 그림을 가려 그림 아래에 붙임(키비주얼 높이 + 52) */
-  .hof-kv { height: calc(var(--kvw) * 837 / 1660 + 52px); }
-  .hof-kv__tabs { height: 52px; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  /* 모바일은 띠가 제목 그림을 가려 그림 아래에 붙이고, 2뎁스 메뉴가 이미 고정이라 띠는 고정하지 않음 */
+  .hof-kv__tabs { position: relative; margin-top: 0; height: 52px; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
   .hof-kv__tabs::-webkit-scrollbar { display: none; }
   .hof-kv__tab { flex: 0 0 auto; padding: 0 16px; font-size: 14px; }
 }
@@ -18458,6 +18468,50 @@ button.subnav__tab {
 
 /* --- TOP 4~10 (68856:64686) — 카드 220 × 345, 사이 16 · 줄 23 --- */
 .hof-top10 { padding: 100px 0 157px; }
+/* TOP 4~10 배경 (2026-12-15 시안 68937:64238 참고 — 참고 그림은 쓰지 않고 CSS 로) [구현 제안]
+   어두운 청록 바탕 + 안개처럼 번진 청록 구름 + 별가루. 위아래 140 은 페이지 바탕(BG 100)으로 이어짐 */
+.hof-top10 {
+  isolation: isolate;
+  background:
+    radial-gradient(30% 22% at 16% 28%, rgba(86, 150, 138, 0.38), transparent 70%),
+    radial-gradient(38% 30% at 22% 34%, rgba(52, 112, 102, 0.5), transparent 72%),
+    radial-gradient(26% 20% at 84% 20%, rgba(80, 140, 130, 0.34), transparent 70%),
+    radial-gradient(36% 28% at 80% 26%, rgba(44, 98, 92, 0.46), transparent 72%),
+    radial-gradient(44% 30% at 72% 74%, rgba(46, 104, 96, 0.48), transparent 72%),
+    radial-gradient(28% 20% at 66% 70%, rgba(90, 156, 144, 0.3), transparent 70%),
+    radial-gradient(40% 30% at 10% 84%, rgba(38, 86, 80, 0.44), transparent 70%),
+    radial-gradient(60% 40% at 50% 50%, rgba(24, 58, 56, 0.6), transparent 78%),
+    linear-gradient(180deg, #0e0e14 0, #08110f 140px, #08110f calc(100% - 140px), #0e0e14 100%);
+}
+.hof-top10::before, .hof-top10::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* 별가루 — 크기 · 밝기가 다른 점 두 겹을 엇갈려 반복, 천천히 깜빡 */
+.hof-top10::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(200, 255, 240, 0.9), transparent),
+    radial-gradient(1px 1px at 34% 62%, rgba(200, 255, 240, 0.7), transparent),
+    radial-gradient(2px 2px at 58% 28%, rgba(170, 240, 225, 0.8), transparent),
+    radial-gradient(1px 1px at 76% 74%, rgba(200, 255, 240, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 88% 42%, rgba(200, 255, 240, 0.85), transparent),
+    radial-gradient(1px 1px at 46% 88%, rgba(170, 240, 225, 0.6), transparent);
+  background-size: 420px 380px;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+          mask: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+  animation: hof-dust 4s ease-in-out infinite;
+}
+.hof-top10::after {
+  background-image:
+    radial-gradient(2.5px 2.5px at 22% 40%, rgba(150, 230, 210, 0.75), transparent),
+    radial-gradient(1px 1px at 64% 12%, rgba(220, 255, 245, 0.8), transparent),
+    radial-gradient(2px 2px at 82% 66%, rgba(150, 230, 210, 0.6), transparent),
+    radial-gradient(1px 1px at 8% 76%, rgba(220, 255, 245, 0.7), transparent);
+  background-size: 640px 520px;
+  background-position: 180px 90px;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+          mask: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+  animation: hof-dust 5.5s ease-in-out 1.5s infinite;
+}
+@keyframes hof-dust { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hof-top10::before, .hof-top10::after { animation: none; } }
 .hof-cards {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 23px 16px;
   width: 928px; max-width: 100%; margin: 84px 0 0; padding: 0; list-style: none;
@@ -18512,11 +18566,13 @@ button.subnav__tab {
 }
 .hof-more {
   display: flex; align-items: center; justify-content: center; gap: 8px; width: 170px; height: 55px;
-  border: 0; border-radius: 12px; background: var(--hof-bg300);
-  font-size: 22px; font-weight: 700; line-height: 28px; color: var(--hof-normal); cursor: pointer;
+  border: 0; border-radius: 12px; background: var(--hof-primary); /* 2026-12-15 사용자 요청 — 파란색(Primary) */
+  font-size: 22px; font-weight: 700; line-height: 28px; color: #fff; cursor: pointer;
+  transition: background-color 0.15s;
 }
-.hof-more span { font-size: 14px; font-weight: 700; line-height: 14px; color: var(--hof-d300); }
-.hof-more:hover { background: var(--hof-bg400); }
+.hof-more span { font-size: 14px; font-weight: 700; line-height: 14px; color: rgba(255, 255, 255, 0.7); } /* Overlay White 70 */
+.hof-more:hover { background: #3569d1; }  /* Interaction Hovered */
+.hof-more:active { background: #2c5dbb; } /* Interaction Pressed */
 .hof-more[hidden] { display: none; }
 
 /* [구현 제안 · 모바일 시안 없음] 무대 · 시상대 · 카드는 줄여서 보여 줌 */

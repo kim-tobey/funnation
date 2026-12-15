@@ -5172,9 +5172,133 @@ void main() {
   function tick() {
     var left = Math.max(0, Math.floor((END - Date.now()) / 1000));
     var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
-    dday.textContent = "D-" + d;
+    dday.textContent = d; /* 앞 "D-" 는 따로 작게 */
     time.textContent = pad(h) + " : " + pad(m) + " : " + pad(s);
   }
   tick();
   setInterval(tick, 1000);
+})();
+
+/* 명예의 전당 — 풀페이지 스크롤(fullPage.js 처럼, 2026-12-15 사용자 요청 [구현 제안]).
+   PC(≥768)에서 휠 한 번 · ↑ ↓ · PageUp/Down · 스페이스 = 다음/이전 화면으로 0.7초 이동.
+   멈추는 자리: 맨 위(키비주얼) → 각 섹션 시작(고정 탭 띠 80 아래) → … → 맨 아래(푸터).
+   화면보다 긴 섹션(TOP 4~10 · 전체 랭킹)은 그 안에서 한 화면(창 높이 - 80)씩 넘김.
+   트랙패드 관성은 한 동작으로 보고(휠이 0.2초 이상 멈춰야 다음 동작), LNB · 팝업 위 휠은 건드리지 않음.
+   모바일(터치)은 기본 스크롤, 움직임 줄이기면 애니메이션 없이 바로 이동 */
+(function () {
+  var page = document.querySelector(".page--hof");
+  if (!page) return;
+  var main = page.querySelector(".main");
+  var BAND = 80, DUR = 700;
+  var mq = window.matchMedia("(min-width: 768px)");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var animating = false, lastWheel = 0, lastAbs = 0, lockUntil = 0;
+
+  function maxY() { return document.documentElement.scrollHeight - window.innerHeight; }
+  function stops() {
+    var y0 = window.scrollY, max = maxY(), step = Math.max(200, window.innerHeight - BAND), out = [0];
+    var starts = Array.prototype.map.call(page.querySelectorAll(".hof-sec"), function (el) {
+      return Math.round(el.getBoundingClientRect().top + y0 - BAND);
+    });
+    var foot = page.querySelector(".footer");
+    var ends = starts.slice(1).concat([foot ? Math.round(foot.getBoundingClientRect().top + y0) : max]);
+    starts.forEach(function (s, i) {
+      /* 섹션 끝까지 한 화면씩 — 마지막 조각은 섹션 끝이 화면 아래에 맞게 */
+      for (var y = s; y < ends[i] - window.innerHeight + 40; y += step) out.push(y);
+      out.push(Math.max(s, ends[i] - window.innerHeight + BAND));
+    });
+    out.push(max);
+    return out.map(function (y) { return Math.max(0, Math.min(max, y)); })
+      .sort(function (a, b) { return a - b; })
+      /* 화면 높이 25% 보다 짧게만 움직이는 자리는 건너뜀(맨 아래는 늘 남김) */
+      .reduce(function (acc, y, i, a) {
+        if (!acc.length || y - acc[acc.length - 1] >= window.innerHeight * 0.25 || (i === a.length - 1 && y > acc[acc.length - 1])) acc.push(y);
+        return acc;
+      }, []);
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function go(dir) {
+    var y = window.scrollY, list = stops(), target = null;
+    if (dir > 0) { for (var i = 0; i < list.length; i++) if (list[i] > y + 4) { target = list[i]; break; } }
+    else { for (var j = list.length - 1; j >= 0; j--) if (list[j] < y - 4) { target = list[j]; break; } }
+    if (target === null) return;
+    animateTo(target);
+  }
+  function animateTo(target) {
+    var y = window.scrollY;
+    if (Math.abs(target - y) < 2) return;
+    if (reduce.matches) { window.scrollTo(0, target); lockUntil = Date.now() + 300; return; }
+    animating = true;
+    var from = y, t0 = performance.now();
+    (function frame(now) {
+      var p = Math.min(1, (now - t0) / DUR);
+      window.scrollTo(0, from + (target - from) * ease(p));
+      if (p < 1) requestAnimationFrame(frame);
+      else { animating = false; lockUntil = Date.now() + 250; }
+    })(t0);
+  }
+  function active() {
+    return mq.matches && !document.querySelector(".modal.is-open, .lnb.is-open, [aria-modal='true']:not([hidden])");
+  }
+
+  main.addEventListener("wheel", function (e) {
+    if (!active() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    var now = Date.now(), abs = Math.abs(e.deltaY);
+    var fresh = now - lastWheel > 200 || abs > lastAbs * 1.6 + 8; /* 새 동작(멈췄다 다시 · 더 세게) */
+    lastWheel = now; lastAbs = abs;
+    if (animating || now < lockUntil || !fresh || abs < 2) return;
+    go(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+
+  document.addEventListener("keydown", function (e) {
+    if (!active() || e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+    var dir = 0;
+    if (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) dir = 1;
+    else if (e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) dir = -1;
+    if (!dir || (e.key === " " && tag === "button")) return;
+    e.preventDefault();
+    if (!animating) go(dir);
+  });
+
+  /* 오른쪽 가운데 점 (fullPage.js 내비 점처럼) — 섹션마다 하나, 지금 보이는 섹션 표시, 누르면 그 섹션 시작으로 이동. PC 만 */
+  var SECS = [{ label: "명예의 전당", el: null }].concat(
+    Array.prototype.map.call(page.querySelectorAll(".hof-sec"), function (el) {
+      return { label: (el.getAttribute("aria-label") || "").replace(/^.*?(TOP [\d~]+|전체 랭킹).*$/, "$1"), el: el };
+    })
+  );
+  function secTop(s) { return s.el ? Math.max(0, Math.round(s.el.getBoundingClientRect().top + window.scrollY - BAND)) : 0; }
+  var nav = document.createElement("nav");
+  nav.className = "hof-dots";
+  nav.setAttribute("aria-label", "섹션 이동");
+  nav.innerHTML = SECS.map(function (s, i) {
+    return '<button class="hof-dots__btn" type="button" data-i="' + i + '" aria-label="' + s.label + '">' +
+      '<span class="hof-dots__label" aria-hidden="true">' + s.label + '</span><span class="hof-dots__dot" aria-hidden="true"></span></button>';
+  }).join("");
+  page.appendChild(nav);
+  var dots = Array.prototype.slice.call(nav.querySelectorAll(".hof-dots__btn"));
+  nav.addEventListener("click", function (e) {
+    var b = e.target.closest(".hof-dots__btn");
+    if (!b || animating) return;
+    animateTo(Math.min(maxY(), secTop(SECS[+b.dataset.i])));
+  });
+  function mark() {
+    var y = window.scrollY + window.innerHeight * 0.4, cur = 0;
+    SECS.forEach(function (s, i) { if (secTop(s) <= y) cur = i; });
+    if (window.scrollY >= maxY() - 2) cur = SECS.length - 1; /* 맨 아래(푸터)는 마지막 점 */
+    dots.forEach(function (d, i) {
+      d.classList.toggle("is-active", i === cur);
+      if (i === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+    });
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; mark(); });
+  }, { passive: true });
+  window.addEventListener("resize", mark);
+  mark();
 })();
