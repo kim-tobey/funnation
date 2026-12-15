@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.5146" height="4.69686" viewBox="0 0 10.5146 4.69686" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Stem">
+<path id="Stem-Base" d="M1.86807 0H8.59313L10.5146 4.69686H0L1.86807 0Z" fill="url(#paint0_linear_0_18)"/>
+<path id="Stem-Reflective-Face" d="M2.4005 0.801078H6.56362L7.73784 4.00349H0.532424L2.4005 0.801078Z" fill="url(#paint1_linear_0_18)"/>
+<path id="Stem-Top-Shadow" d="M1.86668 0H8.59174L9.01872 0.960722H1.49307L1.86668 0Z" fill="#FFA000"/>
+<path id="Stem-Bottom-Bevel" d="M0.266867 4.00214H10.2477L10.5146 4.69599H0L0.266867 4.00214Z" fill="#FF9F32" fill-opacity="0.57"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_18" x1="0" y1="0" x2="0.254665" y2="4.75085" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFB838"/>
+<stop offset="1" stop-color="#FFA540"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_18" x1="0.532424" y1="0.801078" x2="7.34496" y2="2.64046" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFB548" stop-opacity="0.25"/>
+<stop offset="0.31" stop-color="#FFD16C" stop-opacity="0.85"/>
+<stop offset="0.78" stop-color="#FFBC4C" stop-opacity="0.58"/>
+<stop offset="1" stop-color="#FFAA2E" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>

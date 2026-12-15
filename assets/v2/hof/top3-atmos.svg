@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="755" height="680" viewBox="0 0 755 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Wide red atmosphere" cx="377.5" cy="340" rx="377.5" ry="340" fill="url(#paint0_radial_0_32)"/>
+<defs>
+<radialGradient id="paint0_radial_0_32" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(377.5 340) scale(377.5 340)">
+<stop stop-color="#CF1736" stop-opacity="0.239216"/>
+<stop offset="0.45" stop-color="#A91025" stop-opacity="0.14902"/>
+<stop offset="1" stop-color="#A91025" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

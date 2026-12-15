@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="12.8873" height="1.76614" viewBox="0 0 12.8873 1.76614" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rim">
+<path id="Rim-Outer" d="M12.0043 0H0.883072C0.395365 0 0 0.395365 0 0.883072C0 1.37078 0.395365 1.76614 0.883072 1.76614H12.0043C12.492 1.76614 12.8873 1.37078 12.8873 0.883072C12.8873 0.395365 12.492 0 12.0043 0Z" fill="url(#paint0_linear_0_462)"/>
+<path id="Rim-Front-Face" d="M0.883072 0H11.7559C12.0595 0 12.2526 0.358748 12.2526 0.772688C12.2526 1.21422 11.9767 1.46259 11.5903 1.46259H0.883072C0.386344 1.46259 0 1.21422 0 0.883072C0 0.386344 0.386344 0 0.883072 0Z" fill="url(#paint1_linear_0_462)"/>
+<path id="Rim-Highlight" d="M1.07505 0.302135C2.04091 0.246943 4.49696 0.274539 6.04234 0.302135C6.84262 0.329731 7.14618 0.412519 6.81502 0.522903C5.73878 0.854055 2.53764 0.909247 1.21303 0.660883C0.771497 0.578095 0.633517 0.384923 1.07505 0.302135Z" fill="url(#paint2_linear_0_462)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_462" x1="0" y1="0" x2="0" y2="1.76614" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD340"/>
+<stop offset="0.54" stop-color="#FFC132"/>
+<stop offset="1" stop-color="#FFA72D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_462" x1="0" y1="0" x2="0" y2="1.46259" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD440"/>
+<stop offset="0.42" stop-color="#FFCB3D"/>
+<stop offset="1" stop-color="#FFB638"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_462" x1="0.804934" y1="0.27027" x2="6.94716" y2="0.27027" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEC88" stop-opacity="0.84"/>
+<stop offset="0.68" stop-color="#FFE46C" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFDE52" stop-opacity="0.1"/>
+</linearGradient>
+</defs>
+</svg>

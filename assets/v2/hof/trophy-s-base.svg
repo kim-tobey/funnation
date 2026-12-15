@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="7.92005" height="1.3798" viewBox="0 0 7.92005 1.3798" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Base">
+<path id="Base-Outer" d="M7.23015 0H0.6899C0.308879 0 0 0.308879 0 0.6899C0 1.07092 0.308879 1.3798 0.6899 1.3798H7.23015C7.61118 1.3798 7.92005 1.07092 7.92005 0.6899C7.92005 0.308879 7.61118 0 7.23015 0Z" fill="url(#paint0_linear_0_443)"/>
+<path id="Base-Front-Face" d="M0.6899 0H6.95419C7.25775 0 7.45092 0.27596 7.45092 0.607112C7.45092 0.883072 7.23015 1.10384 6.899 1.10384H0.6899C0.303556 1.10384 0 0.883072 0 0.6899C0 0.303556 0.303556 0 0.6899 0Z" fill="url(#paint1_linear_0_443)"/>
+<path id="Base-Highlight" d="M0.744035 0.24788C1.35115 0.220284 2.73095 0.220284 3.91758 0.24788C4.63507 0.24788 4.85584 0.303072 4.4695 0.38586C3.61402 0.634224 1.48913 0.689416 0.744035 0.468648C0.49567 0.38586 0.523266 0.303072 0.744035 0.24788Z" fill="url(#paint2_linear_0_443)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_443" x1="0" y1="0" x2="0" y2="1.3798" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD340"/>
+<stop offset="0.54" stop-color="#FFC132"/>
+<stop offset="1" stop-color="#FFA72D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_443" x1="0" y1="0" x2="0" y2="1.10384" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD440"/>
+<stop offset="0.42" stop-color="#FFCB3D"/>
+<stop offset="1" stop-color="#FFB638"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_443" x1="0.567958" y1="0.227183" x2="4.65761" y2="0.227183" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEC88" stop-opacity="0.84"/>
+<stop offset="0.68" stop-color="#FFE46C" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFDE52" stop-opacity="0.1"/>
+</linearGradient>
+</defs>
+</svg>

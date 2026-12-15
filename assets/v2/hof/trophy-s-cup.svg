@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.8728" height="10.2657" viewBox="0 0 10.8728 10.2657" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cup">
+<path id="Cup-Base" d="M0 0H10.8728V6.67823C10.8728 8.69274 9.24466 10.2657 7.25775 10.2657H3.61508C1.60057 10.2657 0 8.69274 0 6.67823V0Z" fill="url(#paint0_linear_0_438)"/>
+<path id="Cup-Front-Face" d="M0 0.579709H9.05149V4.22238C9.05149 7.36833 6.56785 9.6312 3.25633 9.6312C1.65576 9.6312 0.717496 8.83092 0.331152 7.58909C0.110384 6.8716 0 6.29208 0 5.27103V0.579709Z" fill="url(#paint1_linear_0_438)"/>
+<path id="Cup-Soft-Reflection" d="M0 0.579709H9.05149V4.22238C9.05149 7.36833 6.56785 9.6312 3.25633 9.6312C1.65576 9.6312 0.717496 8.83092 0.331152 7.58909C0.110384 6.8716 0 6.29208 0 5.27103V0.579709Z" fill="url(#paint2_radial_0_438)"/>
+<path id="Cup-Top-Shadow" d="M10.8728 0H0V0.579516H10.8728V0Z" fill="#FFA200"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_438" x1="0" y1="0" x2="0" y2="10.2657" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC51D"/>
+<stop offset="0.48" stop-color="#FFB91A"/>
+<stop offset="1" stop-color="#FFA810"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_438" x1="0" y1="0.579709" x2="0.905149" y2="9.6312" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD33F"/>
+<stop offset="0.48" stop-color="#FFC93D"/>
+<stop offset="1" stop-color="#FFAF35"/>
+</linearGradient>
+<radialGradient id="paint2_radial_0_438" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2.53442 3.35984) scale(5.70244 5.41732)">
+<stop stop-color="#FFEC89" stop-opacity="0.63"/>
+<stop offset="0.44" stop-color="#FFE46C" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#FFDD54" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

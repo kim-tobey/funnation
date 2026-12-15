@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="369.373" height="254.373" viewBox="0 0 369.373 254.373" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Red beam &#194;&#183; rising from light bar" opacity="0.2" filter="url(#filter0_f_0_33)">
+<path d="M12.1864 14.8866L357.186 12.1864L319.415 242.186H51.0022L12.1864 14.8866Z" fill="url(#paint0_linear_0_33)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_33" x="0" y="0" width="369.373" height="254.373" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="6.09321" result="effect1_foregroundBlur_0_33"/>
+</filter>
+<linearGradient id="paint0_linear_0_33" x1="184.686" y1="12.1864" x2="184.686" y2="242.186" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EC2142" stop-opacity="0"/>
+<stop offset="0.32" stop-color="#EC2142" stop-opacity="0.0941176"/>
+<stop offset="0.68" stop-color="#F32E4D" stop-opacity="0.439216"/>
+<stop offset="0.9" stop-color="#FF4668" stop-opacity="0.701961"/>
+<stop offset="1" stop-color="#FF7189" stop-opacity="0.839216"/>
+</linearGradient>
+</defs>
+</svg>

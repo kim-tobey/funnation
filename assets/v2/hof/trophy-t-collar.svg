@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="11.0483" height="2.66867" viewBox="0 0 11.0483 2.66867" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Collar">
+<path id="Collar-Outer" d="M9.71397 0H1.33434C0.597403 0 0 0.597403 0 1.33434C0 2.07127 0.597403 2.66867 1.33434 2.66867H9.71397C10.4509 2.66867 11.0483 2.07127 11.0483 1.33434C11.0483 0.597403 10.4509 0 9.71397 0Z" fill="url(#paint0_linear_0_28)"/>
+<path id="Collar-Front-Face" d="M1.33434 0H9.34036C9.92746 0 10.1943 0.533735 10.1943 1.17422C10.1943 1.76132 9.6606 2.13494 9.12686 2.13494H1.33434C0.587108 2.13494 0 1.76132 0 1.33434C0 0.587108 0.587108 0 1.33434 0Z" fill="url(#paint1_linear_0_28)"/>
+<path id="Collar-Highlight" d="M1.54656 0.533811C2.40053 0.427064 4.05511 0.480437 5.54957 0.533811C6.45692 0.533811 6.56366 0.640558 5.97656 0.800678C4.90909 1.17429 2.50728 1.22767 1.54656 0.907425C1.01282 0.747305 1.01282 0.640558 1.54656 0.533811Z" fill="url(#paint2_linear_0_28)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_28" x1="0" y1="0" x2="0" y2="2.66867" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD340"/>
+<stop offset="0.54" stop-color="#FFC132"/>
+<stop offset="1" stop-color="#FFA72D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_28" x1="0" y1="0" x2="0" y2="2.13494" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD440"/>
+<stop offset="0.42" stop-color="#FFCB3D"/>
+<stop offset="1" stop-color="#FFB638"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_28" x1="1.14626" y1="0.47218" x2="6.34143" y2="0.47218" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEC88" stop-opacity="0.84"/>
+<stop offset="0.68" stop-color="#FFE46C" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFDE52" stop-opacity="0.1"/>
+</linearGradient>
+</defs>
+</svg>

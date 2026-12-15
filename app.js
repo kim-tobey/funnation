@@ -5042,3 +5042,139 @@ void main() {
     setTimeout(close, 150);
   });
 })();
+
+/* ============================================================
+   명예의 전당 · 리더 보드 (2026-12-15, Figma 68856:64456) — hall-of-fame.html
+   - 기간 칩(누적 · 이번 달 · 이번 주): 세 섹션이 함께 바뀜, 선택 표시만 옮김 [서버 연동 전 — 순위는 그대로]
+   - 전체 랭킹 더 보기: 10명씩 100위까지 샘플 줄을 붙임
+   ============================================================ */
+(function () {
+  var page = document.querySelector(".page--hof");
+  if (!page) return;
+
+  page.addEventListener("click", function (e) {
+    var btn = e.target.closest(".hof-period__btn");
+    if (!btn) return;
+    /* 세 섹션(TOP 3 · TOP 4~10 · 전체 랭킹) 칩은 하나처럼 — 같은 순서(누적 · 이번 달 · 이번 주)의 칩을 모두 함께 선택 */
+    var idx = Array.prototype.indexOf.call(btn.parentNode.children, btn);
+    page.querySelectorAll(".hof-period").forEach(function (group) {
+      Array.prototype.forEach.call(group.children, function (b, i) {
+        var on = i === idx;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    });
+  });
+
+  var rows = document.getElementById("hof-rows");
+  var more = document.getElementById("hof-more");
+  var count = document.getElementById("hof-more-count");
+  if (!rows || !more) return;
+  var MAX = 100;
+  var A = ["푸른", "고요한", "별빛", "새벽", "맑은", "포근한", "날랜", "하얀", "붉은", "깊은", "은빛", "작은"];
+  var B = ["올빼미", "고래", "여우", "토끼", "기린", "사슴", "다람쥐", "판다", "펭귄", "수달", "불사조", "호랑이"];
+  var first = rows.querySelector(".hof-row");
+  var trophy = rows.getAttribute("data-trophy");
+
+  function rowHTML(rank) {
+    var name = A[(rank * 7) % A.length] + B[(rank * 5) % B.length];
+    var xp = Math.max(0.5, 7.2 - (rank - 20) * 0.07).toFixed(2);
+    return '<li class="hof-row"><span class="hof-row__rank">' + rank + '</span>' +
+      '<span class="hof-row__who"><img class="hof-row__av" src="' + rows.getAttribute("data-av") + '" width="34" height="34" alt="">' +
+      '<span class="hof-row__name">' + name + '</span>' +
+      '<img class="hof-row__title" src="' + rows.getAttribute("data-title") + '" width="32" height="23" alt="마스터"></span>' +
+      '<span class="hof-row__xp">' + trophy + xp + '억 XP</span></li>';
+  }
+
+  function shown() { return 10 + rows.children.length; }
+  more.addEventListener("click", function () {
+    var from = shown() + 1;
+    var html = "";
+    for (var r = from; r < from + 10 && r <= MAX; r++) html += rowHTML(r);
+    rows.insertAdjacentHTML("beforeend", html);
+    count.textContent = shown() + " / " + MAX;
+    if (shown() >= MAX) more.hidden = true;
+  });
+  if (first) count.textContent = shown() + " / " + MAX;
+})();
+
+/* 명예의 전당 TOP 3 회전 (2026-12-15 사용자 요청 [구현 제안]) — 4초마다 왼쪽 → 가운데 → 오른쪽 → 왼쪽으로 한 칸씩.
+   가운데 사람의 이름 · 칭호 · XP · 뒤 큰 글자(1st)가 바뀜. 옆 사람을 누르면 바로 가운데로.
+   마우스 · 포커스가 시상대에 있거나 화면 밖 · 다른 탭이면 멈춤, 움직임 줄이기 설정이면 자동으로 돌지 않음 */
+(function () {
+  var box = document.querySelector(".page--hof .hof-podium__box");
+  if (!box) return;
+  var people = Array.prototype.slice.call(box.querySelectorAll(".hof-podium__p"));
+  var info = document.getElementById("hof-podium-info");
+  var nameEl = document.getElementById("hof-podium-name");
+  var titleEl = document.getElementById("hof-podium-title");
+  var xpEl = document.getElementById("hof-podium-xp");
+  var ghost = document.getElementById("hof-podium-ghost");
+  var trophy = document.getElementById("hof-podium-trophy");
+  var LABEL = { 1: "1st", 2: "2nd", 3: "3rd" };
+  var NEXT = { left: "center", center: "right", right: "left" };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timer = null, hover = false, visible = true, swapT = null;
+
+  function center() { return people.filter(function (p) { return p.dataset.slot === "center"; })[0]; }
+  function showInfo(p) {
+    clearTimeout(swapT);
+    var apply = function () {
+      nameEl.textContent = p.dataset.name;
+      titleEl.textContent = p.dataset.title;
+      xpEl.textContent = p.dataset.xp;
+      ghost.textContent = LABEL[p.dataset.rank];
+      trophy.hidden = p.dataset.rank !== "1";
+      info.classList.remove("is-swap");
+    };
+    if (reduce) { apply(); return; }
+    info.classList.add("is-swap");
+    swapT = setTimeout(apply, 300);
+  }
+  function step(times) {
+    for (var i = 0; i < times; i++) people.forEach(function (p) { p.dataset.slot = NEXT[p.dataset.slot]; });
+    people.forEach(function (p) { p.setAttribute("aria-pressed", p.dataset.slot === "center" ? "true" : "false"); });
+    showInfo(center());
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  function start() {
+    stop();
+    if (reduce || hover || !visible || document.hidden) return;
+    timer = setInterval(function () { step(1); }, 4000);
+  }
+
+  people.forEach(function (p) {
+    p.setAttribute("aria-pressed", p.dataset.slot === "center" ? "true" : "false");
+    p.addEventListener("click", function () {
+      if (p.dataset.slot === "left") step(1);
+      else if (p.dataset.slot === "right") step(2);
+      start();
+    });
+  });
+  box.addEventListener("mouseenter", function () { hover = true; stop(); });
+  box.addEventListener("mouseleave", function () { hover = false; start(); });
+  box.addEventListener("focusin", function () { hover = true; stop(); });
+  box.addEventListener("focusout", function () { hover = false; start(); });
+  document.addEventListener("visibilitychange", start);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }).observe(box);
+  }
+  start();
+})();
+
+/* 명예의 전당 키비주얼 — 시즌 마감(2026-12-31 23:59:59 KST)까지 남은 시간 [샘플 · 서버 연동 전] */
+(function () {
+  var dday = document.getElementById("hof-kv-dday");
+  var time = document.getElementById("hof-kv-time");
+  if (!dday || !time) return;
+  var END = new Date("2026-12-31T23:59:59+09:00").getTime();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var left = Math.max(0, Math.floor((END - Date.now()) / 1000));
+    var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    dday.textContent = "D-" + d;
+    time.textContent = pad(h) + " : " + pad(m) + " : " + pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
