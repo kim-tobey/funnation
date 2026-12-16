@@ -255,7 +255,7 @@ function newState(){
     ui:{rkTab:'don',rkPer:'all',bigPer:'all',bigPage:1,shIdx:0,cal:{y:2026,m:10,sel:'2026.11.06'},sigPrice:'전체',rkSub:'donate',rkN:10,introOpen:false,sigSort:'rec',shSort:'new',rank:'all',vidSort:'new',vidCat:'전체',vidMore:false,sigCat:'전체',repCat:'전체',subSort:'dur',subTier:'전체',crewF:'all',hotQ:'',board:{},mbi:0}};
 }
 let S=newState();
-const TABS=[['home','홈','T-01'],['crew','크루원','T-02'],['replay','다시보기','T-06'],['signature','시그니처','T-04'],['ranker','랭커','T-05']];
+const TABS=[['home','홈','T-01'],['replay','다시보기','T-06'],['crew','크루원','T-02'],['signature','시그니처','T-04'],['ranker','랭커','T-05']];
 const MENU=[];
 const bui=id=>S.ui.board[id]||(S.ui.board[id]={q:'',sort:'new',detail:null});
 /* actor & permission */
