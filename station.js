@@ -4060,17 +4060,19 @@ const rpCard=r=>`<div class="rpc"><button class="rpc__th" type="button" data-act
   <div class="rpc__m"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="rpc__sr">조회 </span>${fmt(r.views)}<i aria-hidden="true">·</i>${r.date}</div>
   <div class="rpc__tags">${[r.cat,'한국어','펀레이블'].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`;
 /* 콘텐츠 칩 — 실서비스 방송국(store/{id}?tab=videos · shorts)처럼 다시보기 · 쇼츠 · 내 클립 · 내가 딴 클립. 내 클립 두 개는 준비 중 [서버 연동 전] */
-const vodChips=cur=>`<div class="vodc" role="group" aria-label="콘텐츠 종류">${[['replay','다시보기'],['shorts','쇼츠']].map(c=>`<button class="chip${cur===c[0]?' act':''}" type="button" aria-pressed="${cur===c[0]}" data-act="nav" data-arg="${c[0]}">${c[1]}</button>`).join('')}${['내 클립','내가 딴 클립'].map(n=>`<button class="chip" type="button" data-act="vodSoon">${n}</button>`).join('')}</div>`;
+/* 다시보기 · 쇼츠 위 한 줄 — 방송국 기존 정렬 줄 양식(sortChip → 구분선 → 필터 칩, 팔로워 · 시그니처와 같음).
+   칩 다시보기 N · 쇼츠 N · 내 클립 · 내가 딴 클립(준비 중), 제목 줄은 없앰 (2026-12-16 사용자 요청) */
+const vodBar=(cur,sortItems,sortKey,sortAct)=>`<div class="sort-bar vodbar">${sortChip(sortItems,sortKey,sortAct)}<div class="sort-bar__chips" role="group" aria-label="콘텐츠 종류">${[['replay','다시보기',REPLAYS.length],['shorts','쇼츠',SHORTS.length]].map(c=>`<button class="chip${cur===c[0]?' act':''}" type="button" aria-pressed="${cur===c[0]}" data-act="nav" data-arg="${c[0]}">${c[1]} ${c[2]}</button>`).join('')}${['내 클립','내가 딴 클립'].map(n=>`<button class="chip" type="button" data-act="vodSoon">${n}</button>`).join('')}</div></div>`;
 A.vodSoon=()=>toast('서비스 준비 중입니다.');
 const SH_SORT=[['new','최신순'],['pop','인기순']];
 shortsView=function(){
   const srt=S.ui.shSort||'new';const l=SHORTS.slice().sort((a,b)=>srt==='new'?(a.date<b.date?1:-1):b.v-a.v);
-  return `<div class="rpv" data-qa="L-09">${vodChips('shorts')}<div class="rpv__h"><h2>쇼츠 <span class="rpv__n">(${SHORTS.length}개)</span></h2><div class="sort-bar rpv__sort">${sortChip(SH_SORT,srt,'shSort')}</div></div><div class="shgrid">${l.map(shCard).join('')}</div></div>`;
+  return `<div class="rpv" data-qa="L-09">${vodBar('shorts',SH_SORT,srt,'shSort')}<div class="shgrid">${l.map(shCard).join('')}</div></div>`;
 };
 replayView=function(){
   const srt=S.ui.repSort||'new';
   const l=REPLAYS.slice().sort((a,b)=>srt==='pop'?b.views-a.views:(a.date===b.date?a.id-b.id:(a.date<b.date?1:-1)));
-  return `<div class="rpv" data-qa="L-03">${vodChips('replay')}<div class="rpv__h"><h2>다시보기 <span class="rpv__n">(${REPLAYS.length}개)</span></h2><div class="sort-bar rpv__sort">${sortChip(REP_SORT,srt,'repSort')}</div></div>
+  return `<div class="rpv" data-qa="L-03">${vodBar('replay',REP_SORT,srt,'repSort')}
    ${l.length?`<div class="rpv__grid">${l.map(rpCard).join('')}</div>`:'<div class="empty">아직 다시보기가 없어요</div>'}</div>`;
 };
 A.repSort=(el,a)=>{S.ui.repSort=a;renderView()};

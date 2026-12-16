@@ -2416,9 +2416,6 @@ html.is-sdon{overflow:hidden}
 .stn .rpv__h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
 .stn .rpv__h h2{margin:0;font-family:var(--font-score);font-size:19px;font-weight:700;line-height:1;letter-spacing:-0.01em;color:var(--text-heading)}
 .stn .rpv__n{font-family:var(--font-base);font-size:14px;font-weight:400;letter-spacing:0;color:var(--color-text-depth-300,#969da8)}
-.stn .rpv__sort{margin:0;flex:none}
-.stn .rpv__sort .chip-bar__divider{display:none}
-.stn .rpv__sort .sort__pop{left:auto;right:0}
 .stn .rpv__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 20px}
 @media (max-width:1279px){.stn .rpv__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stn .rpc{min-width:0}
@@ -2443,11 +2440,7 @@ html.is-sdon{overflow:hidden}
 @media (max-width:767px){
   .stn .rpv__h{margin-bottom:16px}
   .stn .rpv__h h2{font-size:16px}
-  /* 제목 옆 정렬 칩은 칩 줄이 아니라 하나뿐이라 터치용 44(방송국 모바일 칩 규칙) 대신 PC 와 같은 Filter 28 — 누르는 범위만 위아래 8 넓힘 */
-  .stn .rpv__sort .sort__btn{position:relative;height:28px;padding:6px 12px 6px 10px}
-  .stn .rpv__sort .sort__btn::before{content:"";position:absolute;inset:-8px -4px}
-  .stn .rpv__sort .sort__pop{top:36px;left:auto;right:0}
-  .stn .rpv__grid{grid-template-columns:minmax(0,1fr);gap:16px}
+        .stn .rpv__grid{grid-template-columns:minmax(0,1fr);gap:16px}
   .stn .rpc{display:grid;grid-template-columns:164px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;align-items:start}
   .stn .rpc__th{grid-row:1 / span 3;border-radius:8px}
   .stn .rpc__bd,.stn .rpc__dur{height:18px;padding:0 5px;font-size:11px;line-height:18px}
@@ -2460,13 +2453,6 @@ html.is-sdon{overflow:hidden}
   .stn .rpc__tags{display:none}
 }
 
-/* 콘텐츠 칩(다시보기 · 쇼츠 · 내 클립 · 내가 딴 클립) — 실서비스 방송국 구조, DS Filter 28 · 사이 8 → 20 → 제목 (2026-12-16).
-   방송국 모바일 칩 44 규칙 대신 PC 와 같은 28, 누르는 범위만 위아래 8 넓힘 */
-.stn .vodc{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
-.stn .vodc::-webkit-scrollbar{display:none}
-.stn .vodc .chip{position:relative;flex:none;height:28px;padding:0 12px;border-radius:24px;font-size:12px;line-height:16px;white-space:nowrap}
-.stn .vodc .chip::after{display:block;content:"";position:absolute;inset:-8px -2px}
-@media (max-width:767px){.stn .vodc{margin:0 -16px 16px;padding:8px 16px;margin-top:-8px}}
 
 /* 이미지 게시판 (2026-12-16 사용자 요청, 실서비스 방송국 커뮤니티 목록 참고) — 제목 앞 썸네일 72×48 · 모서리 10 · BG 400,
    오른쪽 아래 장수 배지 18 원(Overlay Black 65 · 흰 Bold 11). 썸네일 있는 줄은 높이 64.
@@ -2513,3 +2499,15 @@ html.is-sdon{overflow:hidden}
 /* 접힌 LNB 게시판 아이콘(2026-12-16) — 펼친 LNB 에서는 숨기고(게시판 이름 줄이 있음), 접힌 LNB 에서만 보임. 누르면 첫 게시판 */
 .stn .gside .mi.bdrail{display:none}
 .stn .gside.rail .mi.bdrail{display:flex}
+
+/* 다시보기 · 쇼츠 위 한 줄(2026-12-16) — 방송국 정렬 줄 양식(정렬 칩 → 구분선 → 필터 칩) 그대로, 아래 카드까지 20.
+   모바일도 정렬 · 칩 모두 Filter 28(방송국 모바일 44 규칙 대신 — 앞서 제목 옆 정렬 칩이 크다는 피드백), 누르는 범위만 위아래 8 넓힘, 칩은 가로 스크롤 */
+.stn .sort-bar.vodbar{align-items:center;margin-bottom:20px}
+@media (max-width:767px){
+  .stn .sort-bar.vodbar{margin:0 -16px 16px;padding:8px 16px;margin-top:-8px}
+  .stn .sort-bar.vodbar .sort__btn{position:relative;flex:none;height:28px;padding:6px 12px 6px 10px}
+  .stn .sort-bar.vodbar .sort__btn::before{content:"";position:absolute;inset:-8px -2px}
+  .stn .sort-bar.vodbar .sort__pop{top:36px;left:0}
+  .stn .sort-bar.vodbar .chip{position:relative;height:28px;padding:0 12px;font-size:12px}
+  .stn .sort-bar.vodbar .chip::after{display:block;content:"";position:absolute;inset:-8px -2px}
+}
