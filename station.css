@@ -2409,3 +2409,99 @@ html.is-sdon{overflow:hidden}
 .stn .hflr{position:absolute;top:0;left:-8px;width:44px;height:33px;max-width:none;pointer-events:none}
 .stn .hfr.r1,.stn .hfr.r2{gap:8px}
 .stn .hfr.r3{gap:8px}
+
+/* ===== 다시보기 탭 (2026-12-16 사용자 요청) — SOOP 방송국 VOD > 다시보기 구성, 위 칩 줄은 뺌 [구현 제안 · 시안 없음]
+   제목 H6(S-Core Dream 19) + 개수 14 Depth 300 · 오른쪽 정렬 → 20 → 카드 3열(가로 20 · 줄 40, 1280 미만 2열 · 모바일 1열)
+   썸네일 16:9 · 모서리 12 · 다시보기 배지 Primary 20 · 길이 Overlay Gray 70 → 12 → 제목 Medium 16/22 두 줄 → 6 → ▷ 조회 · 방송일 13 Depth 300 → 8 → 태그(DS Tag 20) */
+.stn .rpv__h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.stn .rpv__h h2{margin:0;font-family:var(--font-score);font-size:19px;font-weight:700;line-height:1;letter-spacing:-0.01em;color:var(--text-heading)}
+.stn .rpv__n{font-family:var(--font-base);font-size:14px;font-weight:400;letter-spacing:0;color:var(--color-text-depth-300,#969da8)}
+.stn .rpv__sort{margin:0;flex:none}
+.stn .rpv__sort .chip-bar__divider{display:none}
+.stn .rpv__sort .sort__pop{left:auto;right:0}
+.stn .rpv__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 20px}
+@media (max-width:1279px){.stn .rpv__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stn .rpc{min-width:0}
+.stn .rpc__th{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--thumb,#191b24);cursor:pointer}
+.stn .rpc__th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.stn .rpc__th:hover img,.stn .rpc__th:focus-visible img{transform:scale(1.04)}
+.stn .rpc__th:focus-visible{outline:2px solid var(--color-brand-primary,#4a92ff);outline-offset:2px}
+.stn .rpc__bd{position:absolute;left:8px;top:8px;height:20px;padding:0 6px;border-radius:4px;background:var(--color-brand-primary,#4a92ff);color:#fff;font-size:12px;font-weight:500;line-height:20px}
+.stn .rpc__dur{position:absolute;right:8px;bottom:8px;height:20px;padding:0 6px;border-radius:4px;background:rgba(18,18,18,.7);color:#fff;font-size:12px;font-weight:500;line-height:20px}
+.stn .rpc__t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;margin-top:12px;padding:0;border:0;background:none;text-align:left;font-size:16px;font-weight:500;line-height:22px;color:var(--text-heading);cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+.stn .rpc__t:hover{text-decoration:underline;text-underline-offset:3px}
+.stn .rpc__m{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:13px;line-height:18px;color:var(--color-text-depth-300,#969da8)}
+.stn .rpc__m svg{flex:none}
+.stn .rpc__m i{font-style:normal;padding:0 2px}
+.stn .rpc__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stn .rpc__tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.stn .rpc__tags span{height:20px;padding:0 8px;border-radius:20px;background:var(--color-border-400,#31354f);color:var(--color-text-normal,#dfe5ed);font-size:12px;line-height:20px}
+
+/* 다시보기 모바일(<768) — 썸네일 왼쪽 · 글 오른쪽 한 줄 목록 (2026-12-16 사용자 요청, SOOP 모바일 다시보기 목록 구성 · DS 값으로) [구현 제안 · 시안 없음]
+   썸네일 164(DS 모바일 2열 칸 폭) × 16:9 · 모서리 8 → 12 → 제목 Medium 14/20 Strong 두 줄 → 4 → ▷ 조회 · 방송일 12/16 Depth 300. 줄 사이 16, 태그는 숨김.
+   배지 · 길이는 작은 썸네일에 맞춰 18 · 11 · 안쪽 6 */
+@media (max-width:767px){
+  .stn .rpv__h{margin-bottom:16px}
+  .stn .rpv__h h2{font-size:16px}
+  /* 제목 옆 정렬 칩은 칩 줄이 아니라 하나뿐이라 터치용 44(방송국 모바일 칩 규칙) 대신 PC 와 같은 Filter 28 — 누르는 범위만 위아래 8 넓힘 */
+  .stn .rpv__sort .sort__btn{position:relative;height:28px;padding:6px 12px 6px 10px}
+  .stn .rpv__sort .sort__btn::before{content:"";position:absolute;inset:-8px -4px}
+  .stn .rpv__sort .sort__pop{top:36px;left:auto;right:0}
+  .stn .rpv__grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .stn .rpc{display:grid;grid-template-columns:164px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;align-items:start}
+  .stn .rpc__th{grid-row:1 / span 3;border-radius:8px}
+  .stn .rpc__bd,.stn .rpc__dur{height:18px;padding:0 5px;font-size:11px;line-height:18px}
+  .stn .rpc__bd{left:6px;top:6px}
+  .stn .rpc__dur{right:6px;bottom:6px}
+  .stn .rpc__t{margin-top:0;font-size:14px;line-height:20px}
+  .stn .rpc__t:hover{text-decoration:none}
+  .stn .rpc__m{margin-top:4px;font-size:12px;line-height:16px;gap:3px;flex-wrap:wrap}
+  .stn .rpc__m i{padding:0 1px}
+  .stn .rpc__tags{display:none}
+}
+
+/* 콘텐츠 칩(다시보기 · 쇼츠 · 내 클립 · 내가 딴 클립) — 실서비스 방송국 구조, DS Filter 28 · 사이 8 → 20 → 제목 (2026-12-16).
+   방송국 모바일 칩 44 규칙 대신 PC 와 같은 28, 누르는 범위만 위아래 8 넓힘 */
+.stn .vodc{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.stn .vodc::-webkit-scrollbar{display:none}
+.stn .vodc .chip{position:relative;flex:none;height:28px;padding:0 12px;border-radius:24px;font-size:12px;line-height:16px;white-space:nowrap}
+.stn .vodc .chip::after{display:block;content:"";position:absolute;inset:-8px -2px}
+@media (max-width:767px){.stn .vodc{margin:0 -16px 16px;padding:8px 16px;margin-top:-8px}}
+
+/* 이미지 게시판 (2026-12-16 사용자 요청, 실서비스 방송국 커뮤니티 목록 참고) — 제목 앞 썸네일 72×48 · 모서리 10 · BG 400,
+   오른쪽 아래 장수 배지 18 원(Overlay Black 65 · 흰 Bold 11). 썸네일 있는 줄은 높이 64.
+   모바일(<768)은 글자 줄이 길어 썸네일을 줄 오른쪽(가운데 맞춤)으로 [구현 제안] */
+.stn .bthumb{position:relative;flex:none;width:72px;height:48px;border-radius:10px;overflow:hidden;background:var(--color-bg-400,#1f212e);margin-right:6px}
+.stn .bthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.stn .bthumb i{position:absolute;right:4px;bottom:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;font-style:normal;line-height:18px;text-align:center}
+.stn .brow:has(.bthumb){min-height:64px}
+@media (max-width:767px){
+  .stn .brow:has(.bthumb){position:relative;padding-right:94px;min-height:68px}
+  .stn .brow .bthumb{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0}
+}
+
+/* 소개 화면 (2026-12-16) — 섹션 제목 H6 → 16 → 카드(BG 300 · Border 100 · 모서리 12 · 안 20/24), 섹션 사이 40.
+   정보 = 외부 링크 줄(로고 20 → 12 → SemiBold 14 · 오른쪽 › , 줄 52 · 사이 선 Border 200) — 실서비스 ?tab=about 구성 [구현 제안] */
+.stn .abv{display:flex;flex-direction:column;gap:40px}
+.stn .abv__h{margin:0 0 16px;font-family:var(--font-score);font-size:19px;font-weight:700;line-height:1;letter-spacing:-0.01em;color:var(--text-heading)}
+.stn .abv__card{padding:20px 24px;border:1px solid var(--color-border-100,#1f212e);border-radius:12px;background:var(--color-bg-300,#191b24)}
+.stn .abv__txt p{margin:0;font-size:14px;line-height:1.6;color:var(--color-text-normal,#dfe5ed)}
+.stn .abv__txt p+p{margin-top:12px}
+.stn .abv__kv{margin:0;display:flex;flex-direction:column;gap:12px}
+.stn .abv__kv>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;font-size:14px;line-height:1.5}
+.stn .abv__kv dt{color:var(--color-text-depth-300,#969da8)}
+.stn .abv__kv dd{margin:0;color:var(--color-text-normal,#dfe5ed)}
+.stn .abv__rules{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;color:var(--color-text-normal,#dfe5ed)}
+.stn .abv__links{padding:4px 24px}
+.stn .abv__lk{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0;border:0;background:none;text-align:left;font-size:14px;font-weight:600;color:var(--text-heading);cursor:pointer}
+.stn .abv__lk+.abv__lk{border-top:1px solid var(--color-border-200,#262838)}
+.stn .abv__lk span{flex:1;min-width:0}
+.stn .abv__lk .ic{color:var(--color-text-depth-300,#969da8)}
+.stn .abv__lk:hover span{color:var(--color-brand-primary,#4a92ff)}
+@media (max-width:767px){
+  .stn .abv{gap:32px}
+  .stn .abv__h{font-size:16px;margin-bottom:12px}
+  .stn .abv__card{padding:16px}
+  .stn .abv__links{padding:0 16px}
+  .stn .abv__kv>div{grid-template-columns:80px minmax(0,1fr)}
+}

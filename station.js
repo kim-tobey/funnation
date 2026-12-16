@@ -73,6 +73,12 @@ history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',sidebarR:'<re
 eyeoff:'<path d="M3 3l18 18M10.6 6.2A9 9 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.5 6.8C4 8.5 3 12 3 12s4 6 9 6c1.4 0 2.7-.4 3.8-1M10 10a3 3 0 0 0 4 4"/>',grip:'<circle cx="9" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="17" r="1.2" fill="currentColor"/><circle cx="15" cy="17" r="1.2" fill="currentColor"/>'
 };
 /* 아이콘은 펀네이션 홈페이지와 같은 선 아이콘(벡터). 비트맵은 배너 · 등급 · 엠블럼에만 (2026-11-12 사용자 결정) */
+/* 다시보기 · 쇼츠 LNB 아이콘 — 실서비스 방송국 LNB 와 같은 모양(lucide video · play, 2026-12-16). 선 굵기는 다른 LNB 아이콘과 같은 1.8 */
+P.lvideo='<path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/>';
+P.lplay='<polygon points="5 3 19 12 5 21 5 3"/>';
+/* 스케줄 · 소개 LNB 아이콘 — 실서비스 방송국 LNB 와 같은 모양(lucide calendar-days · info, 2026-12-16) */
+P.lcal='<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>';
+P.linfo='<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>';
 const ic=(n,s=20)=>icV(n,s);
 const icV=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
 const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h};
@@ -122,7 +128,8 @@ const BOARDS={
  board3:{name:'건의함',desc:'이름과 설명은 관리에서 바꿀 수 있어요',qa:'L-06'},
  board4:{name:'VIP 라운지',desc:'VIP(팬 랭킹 20위 이내) 전용 이야기 공간이에요',qa:'L-07'},
  board5:{name:'VVIP 라운지',desc:'VVIP(팬 랭킹 10위 이내) 전용 이야기 공간이에요',qa:'L-08'},
- board6:{name:'이벤트',desc:'방송국 이벤트 · 당첨자 발표를 올려요',qa:'L-10'}
+ board6:{name:'이벤트',desc:'방송국 이벤트 · 당첨자 발표를 올려요',qa:'L-10'},
+ board7:{name:'이미지 게시판',desc:'스트리머와 팬이 함께 이야기를 나누는 곳이에요',qa:'L-11'}
 };
 const RAW={
 board1:[['[공지] 펀레이블 시즌1 직급전 일정 및 직급표 안내','펀상사','2026.11.03',1820,14,'np',0,'',32],['[공지] 방송 규칙 및 후원 매너 안내 (필독)','펀상사','2026.10.05',2410,9,'np',0,'',27],['오늘 출근 도장 찍고 갑니다','월요병환자','2026.11.04',154,12,'N',0,'',12],['탕비실 간식 추천 받습니다','믹스커피장인','2026.11.03',201,5,'',0,'',4],['엑셀표 처음 보는데 보는 법 알려주세요','신입팬','2026.11.02',97,4,'',0,'',7],['직급전 결과 예상해 봅니다','예측왕','2026.10.30',388,21,'i',0,'',15],['어제 퇴근전쟁 진짜 소름','새벽출근러','2026.10.29',420,3,'i',0,'',3],['야근하면서 다시보기 틀어놨어요','야근메이트','2026.10.27',76,2,'',0,'',1]],
@@ -130,6 +137,8 @@ board2:[['시즌1 9화 후기 (역전 명장면 정리)','후기담당','2026.11
 board3:[['직급전 일정 사전 공지 부탁드립니다','일정러','2026.11.03',210,7,'',5,'',11],['다시보기 시즌별 묶어 주세요','정주행러','2026.10.30',302,12,'',4,'',8],['시그니처 영상 길이 조금 줄여도 될까요','시그팬','2026.10.27',95,3,'',1,'',3],['엑셀표 글자 크기 키워 주세요','모바일시청','2026.10.21',140,5,'',2,'',5],['쇼츠 업로드 주기 궁금합니다','쇼츠애청자','2026.10.16',188,8,'',1,'',2],['후원 순위 갱신 간격 질문','순위궁금','2026.10.10',61,1,'',0,'',1]],
 board4:[['VIP 전용 사옥 투어 후기','팬랭킹7위','2026.11.03',64,10,'',0,'',14],['시즌1 종료 기념 응원 영상 제작 모집','편집담당','2026.10.29',58,14,'',0,'',9],['VIP 정모 장소 투표','총무','2026.10.25',41,8,'',0,'',6],['직급전 날 응원 방식 의견 받습니다','응원단장','2026.10.20',39,6,'',0,'',4],['사옥 굿즈 시안 평가','굿즈연구원','2026.10.10',30,4,'',0,'',10],['VIP 이용 매너 다시 확인해요','질서지킴이','2026.10.03',52,7,'',0,'',2]],
 board6:[['[이벤트] 시즌1 직급전 승부 예측 이벤트','펀상사','2026.11.04',980,41,'N',0,'',36],['[발표] 10월 출근 도장 이벤트 당첨자','펀상사','2026.11.01',620,22,'',0,'',18],['[이벤트] 사옥 굿즈 이름 짓기','펀상사','2026.10.22',410,57,'i',0,'',24]],
+/* 이미지 게시판 — 실서비스 방송국 커뮤니티(store/chunnyangtv?tab=community, 2026-12-16) 글 목록 그대로, 작성자는 데모 방송국 스트리머 · 그림은 방송국 샘플 쇼츠 그림 */
+board7:[['춘냥이 자신있는 시그 ❤️','펀상사','2026.11.26',36,0,'ni',0,'',0,'assets/v2/station/shorts/short-01.webp'],['춘냥이 엑셀 당일공약이에요 ❤️','펀상사','2026.11.25',50,0,'ni',0,'',0,'assets/v2/station/shorts/short-02.webp'],['방앗간 10회차를 마치며 🖤','펀상사','2026.12.16',2,0,'i',0,'',0,'assets/v2/station/shorts/short-03.webp'],['방앗간 9회차 감사공지 🤍','펀상사','2026.12.16',2,0,'i',0,'',0,'assets/v2/station/shorts/short-04.webp'],['방앗간 9회차를 마치며 🖤','펀상사','2026.12.14',4,0,'i',0,'',0,'assets/v2/station/shorts/short-05.webp'],['방앗간 9회차 감사공지 🤍','펀상사','2026.12.14',5,0,'i',0,'',0,'assets/v2/station/shorts/short-06.webp'],['오늘 방송시간 공지','펀상사','2026.12.13',2,0,'',0,'',0,''],['식대전 이겼어요 너무 행복해','펀상사','2026.12.11',5,0,'i',0,'',0,'assets/v2/station/shorts/short-07.webp'],['방앗간 8회차를 마치며 🖤','펀상사','2026.12.09',3,0,'i',0,'',0,'assets/v2/station/shorts/short-08.webp'],['방앗간 8회차 감사공지 🤍','펀상사','2026.12.09',3,0,'i',0,'',0,'assets/v2/station/shorts/short-09.webp'],['방앗간 7회차를 마치며 🖤','펀상사','2026.12.06',6,0,'i',0,'',0,'assets/v2/station/shorts/short-10.webp'],['방앗간 7회차 감사공지 🤍','펀상사','2026.12.06',7,0,'i',0,'',0,'assets/v2/station/shorts/short-11.webp'],['지금 방앗간 하고있어요','펀상사','2026.12.04',7,0,'',0,'',0,''],['오늘 방송 공지 !','펀상사','2026.12.02',15,0,'',0,'',0,''],['방앗간 6회차를 마치며 🖤','펀상사','2026.12.01',12,0,'i',0,'',0,'assets/v2/station/shorts/short-12.webp'],['방앗간 6회차 감사공지 🤍','펀상사','2026.12.01',13,0,'i',0,'',0,'assets/v2/station/shorts/short-01.webp'],['오늘 방앗간 4시','펀상사','2026.11.30',7,0,'',0,'',0,''],['개인방송 감사공지 ♥','펀상사','2026.11.30',10,0,'i',0,'',0,'assets/v2/station/shorts/short-02.webp'],['방앗간 5회차를 마치며 🖤','펀상사','2026.11.29',16,0,'i',0,'',0,'assets/v2/station/shorts/short-03.webp'],['방앗간 5회차 감사공지 🤍','펀상사','2026.11.29',16,0,'i',0,'',0,'assets/v2/station/shorts/short-04.webp'],['펀네이션 톡 짜증나 !!!!!!! 😡','펀상사','2026.11.28',28,0,'i',0,'',0,'assets/v2/station/shorts/short-05.webp'],['오늘 방송 !','펀상사','2026.11.26',17,0,'',0,'',0,''],['오라버니들 오늘 저 병원들 싹 가는날이라','펀상사','2026.11.26',16,2,'',0,'',0,''],['방앗간 4회차를 마치며 🖤','펀상사','2026.11.25',26,0,'i',0,'',0,'assets/v2/station/shorts/short-06.webp'],['방앗간 4회차 감사공지 🤍','펀상사','2026.11.25',19,0,'i',0,'',0,'assets/v2/station/shorts/short-07.webp'],['아니 펀네이션톡','펀상사','2026.11.24',27,0,'i',0,'',0,'assets/v2/station/shorts/short-08.webp'],['오늘 퇴방은 힘들어서','펀상사','2026.11.24',18,0,'',0,'',0,''],['펀톡으로 연락하시는 오라버니들','펀상사','2026.11.23',24,0,'i',0,'',0,'assets/v2/station/shorts/short-09.webp'],['방앗간 3회차를 마치며 🖤','펀상사','2026.11.22',34,0,'i',0,'',0,'assets/v2/station/shorts/short-10.webp'],['방앗간 3회차 감사공지 🤍','펀상사','2026.11.22',28,0,'i',0,'',0,'assets/v2/station/shorts/short-11.webp'],['방앗간 3회차 컨텐츠 ❤️','펀상사','2026.11.19',22,0,'',0,'',0,''],['방앗간 2회차를 마치며 🖤','펀상사','2026.11.17',33,0,'i',0,'',0,'assets/v2/station/shorts/short-12.webp'],['방앗간 2회차 감사공지 🤍','펀상사','2026.11.17',28,0,'i',0,'',0,'assets/v2/station/shorts/short-01.webp'],['방앗간 1회차를 마치며 🖤','펀상사','2026.11.15',35,2,'i',0,'',1,'assets/v2/station/shorts/short-02.webp'],['방앗간 1회차 첫 감사공지 🤍','펀상사','2026.11.15',35,0,'i',0,'',0,'assets/v2/station/shorts/short-03.webp']],
 board5:[['VVIP 시즌 결산 모임 안건','팬랭킹1위','2026.11.02',12,2,'',0,'',18],['대표님께 드리는 연말 선물 논의','선물담당','2026.10.30',10,3,'',0,'',12],['VVIP 전용 질문 시간 아이디어','질문러','2026.10.24',11,2,'',0,'',7],['시즌2 요청사항 모음','건의대장','2026.10.18',8,1,'',0,'',8],['직급전 응원 일정 조율','조율러','2026.10.12',9,2,'',0,'',3],['VVIP 공유 메모','기록담당','2026.10.05',12,2,'',0,'',2]]
 };
 const CMT=['저도 그렇게 생각해요!','좋은 글 감사합니다 :)','오늘도 방송 잘 봤어요','다음에도 기대할게요','공감 백 퍼센트예요','이런 거 너무 좋아요'];
@@ -140,10 +149,11 @@ function buildPosts(){
     out[b]=list.map((r,i)=>{
       const f=r[5];const notice=f.indexOf('n')>=0;
       const p={id:b+'-'+i,title:r[0],author:r[1],date:r[2],views:r[3],comments:r[4],notice,img:f.indexOf('i')>=0,isNew:f.indexOf('N')>=0,
-        no:notice?0:no--,pin:(notice&&f.indexOf('p')>=0),t:0,likes:(r[8]!==undefined?r[8]:r[4]*2+3),liked:false,rec:r[6]||0,recd:false,link:r[7]||'',
+        no:notice?0:no--,pin:(notice&&f.indexOf('p')>=0),t:0,likes:(r[8]!==undefined?r[8]:r[4]*2+3),liked:false,rec:r[6]||0,recd:false,link:r[7]||'',thumb:r[9]||'',
         body:`${r[0].replace(/^\[공지\]\s*/,'')}에 대해 이야기하고 싶어서 글을 남겨요.\n\n함께 보고 느낀 점을 편하게 나눠 주세요. 서로 존중하면서 즐거운 공간을 만들어 가요.`,
         cl:[0,1,2].map(k=>({n:FANS[(i*3+k+2)%FANS.length].n,t:(k+1)+'시간 전',x:CMT[(i+k)%CMT.length]}))};
-      if(notice)p.body='시즌1 직급전 일정과 직급표를 안내드립니다. 11월 18일 2차 직급전, 12월 14일 최종 직급전이 예정되어 있어요. 규칙을 지켜 즐겁게 이용해 주세요.';
+      if(p.thumb)p.html=`<p>${esc(p.body).replace(/\n/g,'<br>')}</p><p><img src="${p.thumb}" alt=""></p>`;
+      if(notice&&b!=='board7')p.body='시즌1 직급전 일정과 직급표를 안내드립니다. 11월 18일 2차 직급전, 12월 14일 최종 직급전이 예정되어 있어요. 규칙을 지켜 즐겁게 이용해 주세요.';
       return p;
     });
   });
@@ -205,6 +215,7 @@ function initStation(){
     seq:100,
     crew:{name:'펀레이블',list:CREW.map(c=>({id:({'펀상사':'funsangsa','새벽결재':'saebyeokgyeoljae','야근요정하루':'haru_overtime','탕비실지킴이':'tangbisil','칼퇴희망':'kaltoe_hope','복사기고장':'copier_down','신입은말해요':'newbie_talk','수습의여왕':'suseup_queen'})[c.n],n:c.n,role:c.role,live:c.live,fav:c.fav,intro:c.intro,lt:c.lt,rank:c.rank}))},
     boardList:[
+      {id:'board7',type:'board',name:'이미지 게시판',desc:'스트리머와 팬이 함께 이야기를 나누는 곳이에요',read:'all',write:'all',vip:null,gallery:true},
       {id:'board1',type:'board',name:'공지사항',desc:'스트리머가 이름을 바꿀 수 있는 기본 게시판이에요',read:'all',write:'all',vip:null},
       {id:'board6',type:'board',name:'이벤트',desc:'방송국 이벤트 · 당첨자 발표를 올려요',read:'all',write:'all',vip:null},
       {id:'board2',type:'board',name:'방송 후기',desc:'누구나 글을 쓸 수 있는 기본 게시판이에요',read:'all',write:'all',vip:null},
@@ -242,7 +253,7 @@ function newState(){
     ui:{rkTab:'don',rkPer:'all',bigPer:'all',bigPage:1,shIdx:0,cal:{y:2026,m:10,sel:'2026.11.06'},sigPrice:'전체',rkSub:'donate',rkN:10,introOpen:false,sigSort:'rec',shSort:'new',rank:'all',vidSort:'new',vidCat:'전체',vidMore:false,sigCat:'전체',repCat:'전체',subSort:'dur',subTier:'전체',crewF:'all',hotQ:'',board:{},mbi:0}};
 }
 let S=newState();
-const TABS=[['home','홈','T-01'],['crew','크루원','T-02'],['signature','시그니처','T-04'],['ranker','랭커','T-05']];
+const TABS=[['home','홈','T-01'],['crew','크루원','T-02'],['replay','다시보기','T-06'],['signature','시그니처','T-04'],['ranker','랭커','T-05']];
 const MENU=[];
 const bui=id=>S.ui.board[id]||(S.ui.board[id]={q:'',sort:'new',detail:null});
 /* actor & permission */
@@ -393,6 +404,8 @@ function renderBnav(){
 function alarmLabel(){const l=S.alarm.level;return l==='all'?['bellRing','전체 알림',1]:l==='live'?['bell','알림 켜짐',1]:['bellOff','알림',0]}
 /* ---------- nav ---------- */
 const isTab=v=>TABS.some(t=>t[0]===v);
+/* 다시보기 탭은 다시보기 · 쇼츠 화면 모두에서 선택 (2026-12-16) */
+const tabSel=id=>S.view===id||(id==='replay'&&S.view==='shorts');
 /* 탭 선택 칸 — 고른 탭 자리로. from 이 있으면 거기서 시작해 이동(트랜지션), 고른 탭이 없으면(게시판 등) 숨김 */
 function moveTabInd(from){
   const bar=$('#tabsw .tabbar'),ind=bar&&$('.tab-ind',bar);if(!ind)return;
@@ -418,7 +431,7 @@ function renderNav(){
   const ob=$('#chipbar'),sl=ob?ob.scrollLeft:0;
   // 탭 메뉴 (Figma 67582:43631 · 2026-11-19) — 선택 칸(Primary)이 탭 사이를 미끄러져 이동. 다시 그리기 전 위치에서 새 위치로
   const oldInd=$('#tabsw .tab-ind'),from=oldInd?{l:oldInd.style.left,w:oldInd.style.width}:null;
-  $('#tabsw').innerHTML=`<div class="tabs tabbar" role="tablist"><span class="tab-ind" aria-hidden="true"></span>${tabsNow().map(t=>`<button class="tab" role="tab" aria-selected="${S.view===t[0]}" data-act="tab" data-arg="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  $('#tabsw').innerHTML=`<div class="tabs tabbar" role="tablist"><span class="tab-ind" aria-hidden="true"></span>${tabsNow().map(t=>`<button class="tab" role="tab" aria-selected="${tabSel(t[0])}" data-act="tab" data-arg="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   placeTabs();
   moveTabInd(from);
   renderSide();
@@ -1853,7 +1866,7 @@ renderView=function(){
 panelHTML=function(){
   const mi=(id,name,icn,qa,rt,cls,pen)=>`<div class="mi${S.view===id?' act':''}${cls||''}" role="button" tabindex="0" data-act="nav" data-arg="${id}" data-qa-nav="${qa}" title="${esc(name)}">${icn?ic(icn,20):''}<span class="nm">${esc(name)}</span>${pen||''}<span class="rt">${rt||''}</span></div>`;
   const hot=hfanHTML();
-  let h='<div class="pg pg--more"><span>열혈팬</span><button class="link" data-act="nav" data-arg="ranker" data-qa-nav="L-01">전체보기 ›</button></div>'+hot+mi('subfans','팔로워','heart','L-02',fmt(S.favCount))+'<hr><div class="pg">콘텐츠</div>'+mi('replay','다시보기','video','L-03','8')+mi('shorts','쇼츠','play','L-09','12')+'<hr><div class="pg">게시판</div>';
+  let h='<div class="pg pg--more"><span>열혈팬</span><button class="link" data-act="nav" data-arg="ranker" data-qa-nav="L-01">전체보기 ›</button></div>'+hot+mi('subfans','팔로워','heart','L-02',fmt(S.favCount))+mi('schedule','스케줄','lcal','L-12')+mi('about','소개','linfo','L-13')+'<hr><div class="pg">콘텐츠</div>'+mi('replay','다시보기','lvideo','L-03','8')+mi('shorts','쇼츠','lplay','L-09','12')+'<hr><div class="pg">게시판</div>';
   S.station.boardList.forEach(b=>{
     if(b.type==='divider'){h+='<hr>'+(b.label?`<div class="pg">${esc(b.label)}</div>`:'');return}
     if(b.read==='private'&&!canRead(b))return;
@@ -2706,7 +2719,7 @@ function boardView(id){
   const badge=b.read==='private'?'<span class="gbadge" style="border-color:var(--text-meta);color:var(--text-meta)">비공개</span>':(b.read==='vip'||b.write==='vip')?vipBadgeHTML(b):'';
   const pen=canSt()?`<button class="pencil" data-act="rename" data-arg="${id}" aria-label="게시판 이름 변경">${ic('pencil',16)}</button>`:'';
   const row=p=>`<div class="brow${p.notice?' notice':''}${p.pin?' pinned':''}" role="button" tabindex="0" data-act="post" data-arg="${id}|${p.id}"><span class="c-num">${p.notice?`<span class="nb">공지</span>`:p.no}</span>
-    <span class="c-tit">${p.pin?`<span class="pinic" title="상단 고정">${ic('pin',14)}고정</span>`:''}<span class="tt">${esc(p.title)}</span>${p.img?ic('image',14):''}${p.files&&p.files.length?ic('link',13):''}${p.comments?`<em class="cm">[${p.comments}]</em>`:''}${p.isNew?'<i class="nbadge">N</i>':''}${likeN(p)>=10?`<span class="recn">${ic('heart',12)} ${likeN(p)}</span>`:''}<span class="m-meta">${esc(p.author)} · ${p.date.slice(5)} · 조회 ${fmt(p.views)}</span></span>
+    <span class="c-tit">${p.pin?`<span class="pinic" title="상단 고정">${ic('pin',14)}고정</span>`:''}${p.thumb?`<span class="bthumb"><img src="${p.thumb}" alt="" loading="lazy"><i aria-label="그림 1장">1</i></span>`:''}<span class="tt">${esc(p.title)}</span>${p.img&&!p.thumb?ic('image',14):''}${p.files&&p.files.length?ic('link',13):''}${p.comments?`<em class="cm">[${p.comments}]</em>`:''}${p.isNew?'<i class="nbadge">N</i>':''}${likeN(p)>=10?`<span class="recn">${ic('heart',12)} ${likeN(p)}</span>`:''}<span class="m-meta">${esc(p.author)} · ${p.date.slice(5)} · 조회 ${fmt(p.views)}</span></span>
     <span class="c-au">${esc(p.author)}</span><span class="c-dt">${p.date.slice(5)}</span><span class="c-vw">${fmt(p.views)}</span></div>`;
   let body;
   if(!raw.length)body=`<div class="empty">아직 올라온 글이 없습니다.${b.write==='none'&&!isStreamer()?'':`<button class="btn pri" data-act="write" data-arg="${id}">첫 글 쓰기</button>`}</div>`;
@@ -4032,6 +4045,53 @@ function alAnimRun(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.toggle('no-al',d==='out')));
 }
 
+
+/* ===== 다시보기 탭 (2026-12-16 사용자 요청) =====
+   탭 메뉴 세 번째 "다시보기"(크루원 다음) = LNB 콘텐츠 > 다시보기와 같은 화면(view 'replay').
+   SOOP 방송국 VOD > 다시보기(/vod/review) 구성을 펀네이션 DS 로 — 위 전체 · 다시보기 · 클립 칩은 뺌 [구현 제안 · 시안 없음].
+   제목 + 개수 · 오른쪽 정렬(최신순 · 조회순) → 3열 카드(썸네일 16:9 · 다시보기 배지 · 길이 → 제목 두 줄 → ▷ 조회 · 방송일 → 태그) */
+const REP_SORT=[['new','최신순'],['pop','조회순']];
+const rpCard=r=>`<div class="rpc"><button class="rpc__th" type="button" data-act="replay" data-arg="${r.id}" aria-label="${esc(r.title)} 다시보기 보기"><img src="${PLTHUMB}" alt="" loading="lazy"><span class="rpc__bd">다시보기</span><span class="rpc__dur">${r.len}</span></button>
+  <button class="rpc__t" type="button" data-act="replay" data-arg="${r.id}">${esc(r.title)}</button>
+  <div class="rpc__m"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="rpc__sr">조회 </span>${fmt(r.views)}<i aria-hidden="true">·</i>${r.date}</div>
+  <div class="rpc__tags">${[r.cat,'한국어','펀레이블'].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`;
+/* 콘텐츠 칩 — 실서비스 방송국(store/{id}?tab=videos · shorts)처럼 다시보기 · 쇼츠 · 내 클립 · 내가 딴 클립. 내 클립 두 개는 준비 중 [서버 연동 전] */
+const vodChips=cur=>`<div class="vodc" role="group" aria-label="콘텐츠 종류">${[['replay','다시보기'],['shorts','쇼츠']].map(c=>`<button class="chip${cur===c[0]?' act':''}" type="button" aria-pressed="${cur===c[0]}" data-act="nav" data-arg="${c[0]}">${c[1]}</button>`).join('')}${['내 클립','내가 딴 클립'].map(n=>`<button class="chip" type="button" data-act="vodSoon">${n}</button>`).join('')}</div>`;
+A.vodSoon=()=>toast('서비스 준비 중입니다.');
+const SH_SORT=[['new','최신순'],['pop','인기순']];
+shortsView=function(){
+  const srt=S.ui.shSort||'new';const l=SHORTS.slice().sort((a,b)=>srt==='new'?(a.date<b.date?1:-1):b.v-a.v);
+  return `<div class="rpv" data-qa="L-09">${vodChips('shorts')}<div class="rpv__h"><h2>쇼츠 <span class="rpv__n">(${SHORTS.length}개)</span></h2><div class="sort-bar rpv__sort">${sortChip(SH_SORT,srt,'shSort')}</div></div><div class="shgrid">${l.map(shCard).join('')}</div></div>`;
+};
+replayView=function(){
+  const srt=S.ui.repSort||'new';
+  const l=REPLAYS.slice().sort((a,b)=>srt==='pop'?b.views-a.views:(a.date===b.date?a.id-b.id:(a.date<b.date?1:-1)));
+  return `<div class="rpv" data-qa="L-03">${vodChips('replay')}<div class="rpv__h"><h2>다시보기 <span class="rpv__n">(${REPLAYS.length}개)</span></h2><div class="sort-bar rpv__sort">${sortChip(REP_SORT,srt,'repSort')}</div></div>
+   ${l.length?`<div class="rpv__grid">${l.map(rpCard).join('')}</div>`:'<div class="empty">아직 다시보기가 없어요</div>'}</div>`;
+};
+A.repSort=(el,a)=>{S.ui.repSort=a;renderView()};
+
+/* ===== 스케줄 · 소개 화면 (2026-12-16 사용자 요청) — LNB 팔로워 아래. 실서비스 방송국 ?tab=schedule · ?tab=about 구성을 우리 부품으로 [구현 제안 · 시안 없음]
+   스케줄 = 제목 + 다음 방송 → 홈 스케줄과 같은 달력(calHTML). 소개 = 방송국 소개 카드 → 방송 정보 → 정보(외부 링크 줄) */
+KNOWNV.push('schedule','about');
+function scheduleView(){
+  return `<div class="rpv" data-qa="L-12"><div class="rpv__h"><h2>스케줄</h2><span class="cal-next">다음 방송 <b>${nextShow()}</b></span></div><div id="calHome">${calHTML()}</div></div>`;
+}
+function aboutView(){
+  const st=S.station;
+  const paras=String(st.introText||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  const body=paras.length?paras.map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join(''):`<p>${esc(st.intro||'아직 방송국 소개가 없어요')}</p>`;
+  const info=D.info.map((r,i)=>i===0?['방송 시간',schTxt(st.schedule)]:r);
+  const rules=String(st.rulesText||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const links=(st.links||[]).filter(l=>LTYPE[l.type]);
+  return `<div class="abv" data-qa="L-13">
+   <section><h2 class="abv__h">방송국 소개</h2><div class="abv__card abv__txt">${body}</div></section>
+   <section><h2 class="abv__h">방송 정보</h2><div class="abv__card"><dl class="abv__kv">${info.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div></section>
+   ${rules.length?`<section><h2 class="abv__h">방송 규칙</h2><div class="abv__card"><ol class="abv__rules">${rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div></section>`:''}
+   ${links.length?`<section><h2 class="abv__h">정보</h2><div class="abv__card abv__links">${links.map(l=>`<button class="abv__lk" type="button" data-act="sns" data-arg="${esc(l.url)}">${snsImg(l.type,20)}<span>${esc(LTYPE[l.type][0])}</span>${ic('chevR',16)}</button>`).join('')}</div></section>`:''}
+  </div>`;
+}
+{const __rvSA=renderView;renderView=function(){if(S.view==='schedule'){$('#view').innerHTML=scheduleView();return}if(S.view==='about'){$('#view').innerHTML=aboutView();return}__rvSA()};}
 
 renderAll();
 applyHash();
