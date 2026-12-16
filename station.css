@@ -2505,3 +2505,11 @@ html.is-sdon{overflow:hidden}
   .stn .abv__links{padding:0 16px}
   .stn .abv__kv>div{grid-template-columns:80px minmax(0,1fr)}
 }
+
+/* 게시판 머리 줄 — 번호 · 작성자 · 날짜 · 조회는 본문 칸과 같은 클래스(c-num 등)라 13 · text-meta 가 덮여 제목만 12 로 보이던 것.
+   머리 줄 칸은 모두 같은 12 SemiBold · text-inactive (2026-12-16 사용자 지적) */
+.stn .brow.bhead>span{font-size:12px;font-weight:600;color:var(--text-inactive)}
+
+/* 접힌 LNB 게시판 아이콘(2026-12-16) — 펼친 LNB 에서는 숨기고(게시판 이름 줄이 있음), 접힌 LNB 에서만 보임. 누르면 첫 게시판 */
+.stn .gside .mi.bdrail{display:none}
+.stn .gside.rail .mi.bdrail{display:flex}

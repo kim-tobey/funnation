@@ -79,6 +79,8 @@ P.lplay='<polygon points="5 3 19 12 5 21 5 3"/>';
 /* 스케줄 · 소개 LNB 아이콘 — 실서비스 방송국 LNB 와 같은 모양(lucide calendar-days · info, 2026-12-16) */
 P.lcal='<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>';
 P.linfo='<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>';
+/* 접힌 LNB 게시판 아이콘 — 실서비스 방송국 LNB '커뮤니티'와 같은 모양(lucide messages-square, 2026-12-16) */
+P.lmsg='<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>';
 const ic=(n,s=20)=>icV(n,s);
 const icV=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
 const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h};
@@ -1867,6 +1869,8 @@ panelHTML=function(){
   const mi=(id,name,icn,qa,rt,cls,pen)=>`<div class="mi${S.view===id?' act':''}${cls||''}" role="button" tabindex="0" data-act="nav" data-arg="${id}" data-qa-nav="${qa}" title="${esc(name)}">${icn?ic(icn,20):''}<span class="nm">${esc(name)}</span>${pen||''}<span class="rt">${rt||''}</span></div>`;
   const hot=hfanHTML();
   let h='<div class="pg pg--more"><span>열혈팬</span><button class="link" data-act="nav" data-arg="ranker" data-qa-nav="L-01">전체보기 ›</button></div>'+hot+mi('subfans','팔로워','heart','L-02',fmt(S.favCount))+mi('schedule','스케줄','lcal','L-12')+mi('about','소개','linfo','L-13')+'<hr><div class="pg">콘텐츠</div>'+mi('replay','다시보기','lvideo','L-03','8')+mi('shorts','쇼츠','lplay','L-09','12')+'<hr><div class="pg">게시판</div>';
+  /* 접힌 LNB(72) 전용 게시판 아이콘 — 게시판 줄은 아이콘이 없어 숨기므로 하나로 모아 첫 게시판(맨 위 = 이미지 게시판)으로 (2026-12-16) */
+  {const fb=S.station.boardList.find(b=>b.type==='board'&&canRead(b));if(fb)h+=`<div class="mi bdrail${isBoardView(S.view)?' act':''}" role="button" tabindex="0" data-act="nav" data-arg="${fb.id}" title="게시판" aria-label="게시판">${ic('lmsg',20)}<span class="nm">게시판</span></div>`;}
   S.station.boardList.forEach(b=>{
     if(b.type==='divider'){h+='<hr>'+(b.label?`<div class="pg">${esc(b.label)}</div>`:'');return}
     if(b.read==='private'&&!canRead(b))return;
