@@ -5080,7 +5080,7 @@ void main() {
     var name = A[(rank * 7) % A.length] + B[(rank * 5) % B.length];
     var xp = Math.max(0.5, 7.2 - (rank - 20) * 0.07).toFixed(2);
     return '<li class="hof-row"><span class="hof-row__rank">' + rank + '</span>' +
-      '<span class="hof-row__who"><img class="hof-row__av" src="' + rows.getAttribute("data-av") + '" width="34" height="34" alt="">' +
+      '<span class="hof-row__who"><img class="hof-row__av" src="' + rows.getAttribute("data-av") + (11 + (rank - 11) % 10) + '.webp" width="34" height="34" alt="">' +
       '<span class="hof-row__name">' + name + '</span>' +
       '<img class="hof-row__title" src="' + rows.getAttribute("data-title") + '" width="32" height="23" alt="마스터"></span>' +
       '<span class="hof-row__xp">' + trophy + xp + '억 XP</span></li>';
@@ -5110,7 +5110,6 @@ void main() {
   var titleEl = document.getElementById("hof-podium-title");
   var xpEl = document.getElementById("hof-podium-xp");
   var ghost = document.getElementById("hof-podium-ghost");
-  var trophy = document.getElementById("hof-podium-trophy");
   var LABEL = { 1: "1st", 2: "2nd", 3: "3rd" };
   var NEXT = { left: "center", center: "right", right: "left" };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -5124,7 +5123,6 @@ void main() {
       titleEl.textContent = p.dataset.title;
       xpEl.textContent = p.dataset.xp;
       ghost.textContent = LABEL[p.dataset.rank];
-      trophy.hidden = p.dataset.rank !== "1";
       info.classList.remove("is-swap");
     };
     if (reduce) { apply(); return; }
@@ -5162,26 +5160,9 @@ void main() {
   start();
 })();
 
-/* 명예의 전당 키비주얼 — 시즌 마감(2026-12-31 23:59:59 KST)까지 남은 시간 [샘플 · 서버 연동 전] */
-(function () {
-  var dday = document.getElementById("hof-kv-dday");
-  var time = document.getElementById("hof-kv-time");
-  if (!dday || !time) return;
-  var END = new Date("2026-12-31T23:59:59+09:00").getTime();
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function tick() {
-    var left = Math.max(0, Math.floor((END - Date.now()) / 1000));
-    var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
-    dday.textContent = d; /* 앞 "D-" 는 따로 작게 */
-    time.textContent = pad(h) + " : " + pad(m) + " : " + pad(s);
-  }
-  tick();
-  setInterval(tick, 1000);
-})();
-
 /* 명예의 전당 — 풀페이지 스크롤(fullPage.js 처럼, 2026-12-15 사용자 요청 [구현 제안]).
    PC(≥768)에서 휠 한 번 · ↑ ↓ · PageUp/Down · 스페이스 = 다음/이전 화면으로 0.7초 이동.
-   멈추는 자리: 맨 위(키비주얼) → 각 섹션 시작(고정 탭 띠 80 아래) → … → 맨 아래(푸터).
+   멈추는 자리: 맨 위(키비주얼) → 각 섹션 시작(고정 탭 띠 69 아래) → … → 맨 아래(푸터).
    화면보다 긴 섹션(TOP 4~10 · 전체 랭킹)은 그 안에서 한 화면(창 높이 - 80)씩 넘김.
    트랙패드 관성은 한 동작으로 보고(휠이 0.2초 이상 멈춰야 다음 동작), LNB · 팝업 위 휠은 건드리지 않음.
    모바일(터치)은 기본 스크롤, 움직임 줄이기면 애니메이션 없이 바로 이동 */
@@ -5189,7 +5170,7 @@ void main() {
   var page = document.querySelector(".page--hof");
   if (!page) return;
   var main = page.querySelector(".main");
-  var BAND = 80, DUR = 700;
+  var BAND = 54, DUR = 700; /* 고정 탭 띠 높이(2026-12-18 새 시안 69045:95590 — 54) */
   var mq = window.matchMedia("(min-width: 768px)");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var animating = false, lastWheel = 0, lastAbs = 0, lockUntil = 0;
@@ -5301,4 +5282,38 @@ void main() {
   }, { passive: true });
   window.addEventListener("resize", mark);
   mark();
+})();
+
+/* 명예의 전당 차례로 등장 (2026-12-18 사용자 요청 [구현 제안]) — TOP 4~10 카드 · 전체 랭킹 줄.
+   오른쪽 점과 같은 기준: 섹션 시작(고정 탭 띠 54 아래)이 화면 위에서 40% 선까지 올라오면 = 그 섹션 점이 켜질 때 등장
+   (4~10위 = 3번째 점, 11위~ = 4번째 점, 맨 아래는 마지막 섹션). 스크롤을 올려 그 선 아래로 내려가면 다시 숨김.
+   더 보기로 늘어난 줄은 바로 보임 */
+(function () {
+  if (!document.querySelector(".page--hof")) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var BAND = 54;
+  var groups = [
+    { sec: document.querySelector(".hof-top10"), items: ".hof-card" },
+    { sec: document.querySelector(".hof-all"), items: ".hof-row" }
+  ].filter(function (g) { return g.sec; });
+  groups.forEach(function (g) {
+    Array.prototype.forEach.call(g.sec.querySelectorAll(g.items), function (el, i) { el.style.setProperty("--hof-i", i); });
+    g.sec.classList.add("hof-reveal");
+  });
+  function update() {
+    var line = window.innerHeight * 0.4;
+    var bottom = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 2;
+    groups.forEach(function (g, i) {
+      var on = g.sec.getBoundingClientRect().top - BAND <= line || (bottom && i === groups.length - 1);
+      g.sec.classList.toggle("is-in", on);
+    });
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 })();

@@ -1,27 +1,27 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="194.714" height="193.155" viewBox="0 0 194.714 193.155" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Placeholder Surface" filter="url(#filter0_dd_0_13)">
-<mask id="stroke0_0_13" fill="white">
-<path d="M169.857 100.72C169.857 140.331 137.398 172.441 97.3571 172.441C57.3165 172.441 24.8571 140.331 24.8571 100.72C24.8571 61.1103 57.3165 29 97.3571 29C137.398 29 169.857 61.1103 169.857 100.72Z"/>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="149.81" height="148.611" viewBox="0 0 149.81 148.611" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Placeholder Surface" filter="url(#filter0_dd_0_4)">
+<mask id="stroke0_0_4" fill="white">
+<path d="M130.685 77.4927C130.685 107.968 105.712 132.673 74.9051 132.673C44.0984 132.673 19.1247 107.968 19.1247 77.4927C19.1247 47.0173 44.0984 22.3121 74.9051 22.3121C105.712 22.3121 130.685 47.0173 130.685 77.4927Z"/>
 </mask>
-<ellipse cx="97.3571" cy="100.72" rx="72.5" ry="71.7204" stroke-width="8.28571" stroke="url(#paint0_linear_0_13)" mask="url(#stroke0_0_13)"/>
+<ellipse cx="74.9051" cy="77.4927" rx="55.7804" ry="55.1806" stroke-width="6.3749" stroke="url(#paint0_linear_0_4)" mask="url(#stroke0_0_4)"/>
 </g>
 <defs>
-<filter id="filter0_dd_0_13" x="9.53674e-07" y="4.76837e-07" width="194.714" height="193.155" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_dd_0_4" x="-9.53674e-07" y="-2.38419e-07" width="149.81" height="148.611" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feMorphology radius="2.7619" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_0_13"/>
-<feOffset dy="-4.14286"/>
-<feGaussianBlur stdDeviation="11.0476"/>
+<feMorphology radius="2.12497" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_0_4"/>
+<feOffset dy="-3.18745"/>
+<feGaussianBlur stdDeviation="8.49987"/>
 <feColorMatrix type="matrix" values="0 0 0 0 0.447059 0 0 0 0 0.894118 0 0 0 0 0.709804 0 0 0 0.54902 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_13"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
-<feGaussianBlur stdDeviation="2.7619"/>
+<feGaussianBlur stdDeviation="2.12497"/>
 <feColorMatrix type="matrix" values="0 0 0 0 0.447059 0 0 0 0 0.894118 0 0 0 0 0.709804 0 0 0 0.6 0"/>
-<feBlend mode="normal" in2="effect1_dropShadow_0_13" result="effect2_dropShadow_0_13"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_13" result="shape"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_4" result="effect2_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_4" result="shape"/>
 </filter>
-<linearGradient id="paint0_linear_0_13" x1="24.8571" y1="100.72" x2="169.857" y2="100.72" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_0_4" x1="19.1247" y1="77.4927" x2="130.685" y2="77.4927" gradientUnits="userSpaceOnUse">
 <stop stop-color="white" stop-opacity="0.34902"/>
 <stop offset="0.15" stop-color="white" stop-opacity="0.8"/>
 <stop offset="0.5" stop-color="white"/>
