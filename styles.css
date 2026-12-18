@@ -18258,9 +18258,10 @@ button.subnav__tab {
 .hof-kv__tab {
   position: relative; flex: none; display: flex; align-items: center; justify-content: center; padding: 0 22px;
   font-family: var(--font-base); font-size: 18px; font-weight: 500; line-height: 24px; white-space: nowrap;
-  color: #515e71; text-decoration: none; transition: color 0.2s;
+  color: #8c7a63; text-decoration: none; transition: color 0.2s;
 }
-.hof-kv__tab:hover { color: #969da8; }
+/* 2026-12-18 사용자 요청: 비선택 글자를 쿨그레이(Depth 500) 대신 띠 바탕(#8B7456 20% · 갈색)에 맞는 따뜻한 회갈색 #8C7A63, hover #BFA98A [구현 제안] */
+.hof-kv__tab:hover { color: #bfa98a; }
 .hof-kv__tab:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
 .hof-kv__tab.is-active {
   font-weight: 700; color: transparent;
