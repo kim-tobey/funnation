@@ -18516,12 +18516,139 @@ button.subnav__tab {
    배너는 높이가 600 보다 커지면 비율 그대로 키워 가운데 기준으로 좌우를 자름(그림 4배 9200×2400).
    섹션 위아래 여백은 같은 값(60)으로 맞춰 가운데가 되게 — 시안의 위 51 / 아래 104 같은 비대칭 여백은 이걸로 바뀜 */
 @media (min-width: 768px) {
-  /* 2026-12-18 사용자 요청: 배너 = 화면 높이의 50%(75% → 50%). 그림은 칸을 꽉 채우고(cover) 가운데 기준으로 자름 */
-  .hof-kv { height: 50vh; }
+  /* 2026-12-18 사용자 요청: 배너 + 탭 띠 54 = 화면 높이의 50%(75% → 50% → 40% → 띠 포함 50%). 그림은 칸을 꽉 채우고(cover) 가운데 기준으로 자름 */
+  .hof-kv { height: calc(50vh - 54px); }
   .hof-kv__stage { background-size: cover; background-position: center; }
   .hof-sec { box-sizing: border-box; min-height: calc(100vh - 54px); justify-content: center; }
   .hof-top3 { height: auto; padding: 60px 0; }
   .hof-podium { height: 520px; } /* 시상대 상자 619 중 눈에 보이는 끝(월계수 그림자 아래 477 · 빛 막대 444) 기준 */
   .hof-top10 { padding: 60px 0; }
   .hof-all { padding: 60px 0; }
+}
+
+/* ===== 명예의 전당 · 크루랭킹 (2026-12-18 시안 69045:100419 — 리더 보드와 같은 틀, 파란 톤) =====
+   TOP 1(69045:102193): 섹션 바탕 #5FA2FF 20% 세로 그라데이션 · 파란 빛 · 1위만(2 · 3위 · 왕관 없음 · 회전 없음),
+   링 · 빛줄기 · 바닥 빛 막대 · 1st 배지 #5FA2FF. TOP 4~10 카드 · 전체 랭킹 줄은 리더 보드와 같음 */
+.hof--crew .hof-top3 { background: linear-gradient(180deg, rgba(95, 162, 255, 0) 0%, rgba(95, 162, 255, 0.2) 50%, rgba(95, 162, 255, 0) 100%); }
+.hof--crew .hof-podium__atmos { filter: blur(8px); }
+.hof--crew .hof-podium__bar {
+  background: linear-gradient(90deg, rgba(95, 162, 255, 0.349) 0%, rgba(95, 162, 255, 0.8) 15%, #bad7ff 49.038%, rgba(95, 162, 255, 0.8) 85%, rgba(95, 162, 255, 0.349) 100%);
+  box-shadow: 0 0 3.482px rgba(95, 162, 255, 0.6), 0 -2.611px 13.927px 1.741px rgba(95, 162, 255, 0.55);
+}
+.hof--crew .hof-podium__p[data-rank="1"] .hof-podium__badge { background: #5fa2ff; box-shadow: 0 0 10.895px rgba(95, 162, 255, 0.6), 0 -8.171px 43.581px 5.448px rgba(95, 162, 255, 0.55); }
+
+
+/* ===== 명예의 전당 · 칭호 갤러리 (2026-12-18 시안 69045:65853 — 2560 판, 본문 2300) =====
+   섹션 5개(마스터 프라임 · 프라임 · 노블레스 · 다이아 · 파운데이션). 배경(스모그 · 반짝임 · 큰 영문 글자 · 바닥 선)은 섹션마다 시안 그림 한 장
+   (assets/v2/hof/tg/bg-*.webp 2300 폭)을 가운데 기준으로 두고 좁으면 좌우를 자름. 엠블럼(2배) · 리본(3배) · 등급 이름(3배) · 제목(4배)은
+   시안 그림(그림 안 글자 SD Psyche · 전주 공예 명조는 4서체 규칙 밖). 나머지 글자는 코드 — 시안 SD Psyche 인 XP 는 S-Core Dream.
+   위치는 시안 좌표(본문 가운데 1150 기준 --x · 섹션 위 기준 --y). 본문 1144 미만은 위치 대신 세로로 쌓음 [구현 제안] */
+.hof-sec.hof-tg {
+  display: block; min-height: 0; height: auto; padding: 0; background: #0e0e14;
+  overflow: hidden; scroll-margin-top: 54px; container-type: inline-size;
+  --tc: #dfe5ed; --cc: #969da8; --dc: #dfe5ed;
+}
+.hof-tg--master { --tc: #efbfd1; --cc: #904059; }
+.hof-tg--prime { --tc: #f5c5f8; --cc: #886593; --dc: #d08fe3; }
+.hof-tg--noblesse { --tc: #b2efdf; --cc: #87aea5; --dc: #38d3b9; }
+.hof-tg--diamond { --tc: #b8e4ff; --cc: #6aa1c3; --dc: #07a8ee; }
+.hof-tg--foundation { --dc: #ffffff; }
+.hof-tg__card--gold { --tc: #ffe4a5; --cc: #c2b596; }
+.hof-tg__card--silver { --tc: #edf4ff; --cc: #9aa6b8; }
+.hof-tg__card--bronze { --tc: #ffd6bc; --cc: #b78667; }
+.hof-tg__card--iron { --tc: #d3dfed; --uc: #ffd6bc; --cc: #b78667; } /* 시안 값 그대로(등업 글자만 브론즈 색) */
+.hof-tg__in { position: relative; height: var(--h); background: var(--bg) center top / 2300px auto no-repeat; }
+.hof-tg__in > * { position: absolute; }
+
+/* 제목 · 바로 가기 칩 (69162:67246) — 제목 그림은 리더 보드처럼 시안(327×121)보다 키워 높이 150 */
+.hof-tg__head { top: 60px; left: 50%; transform: translateX(-50%); }
+.hof-tg__headimg { width: 405px; height: 150px; }
+.hof-tg__chips { display: flex; gap: 8px; margin-top: 36px; }
+.hof-tg__chip {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1); /* Overlay White 10 */
+  font-family: var(--font-score); font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--hof-normal);
+  white-space: nowrap; text-decoration: none; transition: background-color 0.15s;
+}
+.hof-tg__chip:hover { background: rgba(255, 255, 255, 0.16); }
+.hof-tg__chip.is-active { background: #ffc640; color: #483617; }
+.hof-tg__chip:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
+
+/* 등급 소개 (266 폭) — 이름 그림(281×84, 왼쪽 -15 띠 포함) → 24 → 기준 18 Medium/24 · 줄 사이 5 → 17 → 안내 12 Depth 400 */
+.hof-tg__intro { left: calc(50% + var(--x)); top: var(--y); width: 266px; }
+.hof-tg__name { margin: 0 0 24px -15px; line-height: 0; }
+.hof-tg__name img { width: 281px; height: 84px; }
+.hof-tg__crit { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.hof-tg__crit li { display: flex; align-items: center; gap: 7px; font-size: 18px; font-weight: 500; line-height: 24px; color: var(--hof-normal); }
+.hof-tg__crit i { width: 2px; height: 2px; border-radius: 50%; background: currentColor; }
+.hof-tg__note { margin: 17px 0 0; font-size: 12px; font-weight: 500; line-height: 16px; color: #7c8594; }
+
+/* 칭호 카드 — 엠블럼 가운데 = 카드 가운데. 엠블럼 → (섹션별 --gap) → 수식어 16 → 5 → 리본 37 → 16 → XP → 10 → 등업 → 4 → 보유 인원 */
+.hof-tg__list { position: static; margin: 0; padding: 0; list-style: none; }
+.hof-tg__card {
+  position: absolute; left: calc(50% + var(--x)); top: var(--y); width: var(--cw); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.hof-tg__card p { margin: 0; }
+.hof-tg__em { display: block; width: var(--ew); max-width: none; height: var(--eh); margin-bottom: var(--gap); }
+.hof-tg__mod { font-size: 16px; font-weight: 500; line-height: 20px; color: var(--tc); }
+.hof-tg__rb { margin: 5px 0 0; line-height: 0; }
+.hof-tg__rb img { width: auto; height: 37px; }
+.hof-tg__xp {
+  margin-top: 16px !important; font-family: var(--font-score); font-size: 18px; font-weight: 700; line-height: 26.667px;
+  color: #fff; text-shadow: 0 1px 4px var(--tc); white-space: nowrap;
+}
+.hof-tg__xp small { font-size: 12px; }
+.hof-tg__up { margin-top: 10px !important; font-size: 16px; line-height: 1.5; color: var(--uc, var(--tc)); }
+.hof-tg__cnt {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 57px; height: 26px; margin-top: 4px !important; padding: 0 10px; box-sizing: border-box;
+  border-radius: 9999px; background: rgba(0, 0, 0, 0.38); font-size: 16px; line-height: 24px; color: var(--cc);
+}
+.hof-tg__ic { width: 9.31px; height: 11px; flex: none; }
+.hof-tg--master .hof-tg__xp { font-size: 22px; line-height: 24px; }
+.hof-tg--master .hof-tg__up { margin-top: 6px !important; }
+/* 엠블럼 사이 세로 선 — 위아래 투명 → 가운데(51%) 섹션 색 */
+.hof-tg__div { left: calc(50% + var(--x)); top: var(--y); width: 1px; height: var(--dh); background: linear-gradient(180deg, transparent 0%, var(--dc) 51.44%, transparent 100%); }
+.hof-tg--foundation .hof-tg__div { background: linear-gradient(180deg, rgba(128, 90, 25, 0) 0%, #fff 51.44%, rgba(128, 90, 25, 0) 100%); }
+
+/* 2026-12-18 사용자 요청: 리더 보드 · 크루랭킹처럼 섹션마다 화면 높이(창 − 고정 탭 띠 54)를 꽉 채우고 내용은 세로 가운데.
+   배경 그림은 섹션 전체를 덮음(cover · 가운데) — 시안 크기 상자(--h)는 그대로 가운데에 둠. PC 만 */
+@media (min-width: 768px) {
+  .hof-sec.hof-tg {
+    display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 54px);
+    background: #0e0e14 var(--bg) center / cover no-repeat;
+  }
+  .hof-tg__in { width: 100%; background: none; }
+}
+/* 본문 1144 미만(시안 내용 폭 1144 — 소개 왼쪽 끝 ~ 카드 오른쪽 끝) · 모바일 — 시안 좌표 대신 세로로 쌓음 [구현 제안 · 시안 없음] */
+@container (max-width: 1143px) {
+  .hof-tg__in {
+    height: auto; display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 56px 20px 72px;
+    background-size: cover; background-position: center bottom;
+  }
+  .hof-tg__in > *, .hof-tg__card { position: static; transform: none; }
+  .hof-tg__head { order: -1; }
+  .hof-tg__chips { flex-wrap: wrap; justify-content: center; }
+  .hof-tg__intro { width: auto; text-align: center; }
+  .hof-tg__name { margin: 0 auto 20px; width: 281px; transform: translateX(-7px); }
+  .hof-tg__crit li { justify-content: center; }
+  .hof-tg__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 20px; max-width: 1000px; }
+  .hof-tg__em { max-width: 100%; height: auto; }
+  .hof-tg__div { display: none; }
+}
+@media (max-width: 767px) {
+  .hof-sec.hof-tg { scroll-margin-top: calc(var(--mo-top) + 52px); }
+  .hof-tg__headimg { width: 270px; height: 100px; }
+  .hof-tg__chips { margin-top: 24px; }
+  .hof-tg__chip { height: 32px; padding: 0 12px; font-size: 13px; }
+  .hof-tg__in { padding: 40px 16px 56px; gap: 28px; }
+  .hof-tg__crit li { font-size: 15px; line-height: 22px; }
+  .hof-tg__list { gap: 28px 8px; }
+  .hof-tg__card { width: calc(50% - 4px); }
+  .hof-tg--master .hof-tg__card { width: 100%; }
+  .hof-tg__xp { font-size: 15px; line-height: 22px; white-space: normal; }
+  .hof-tg--master .hof-tg__xp { font-size: 18px; }
+  .hof-tg__mod, .hof-tg__up { font-size: 14px; }
+  .hof-tg__rb img { height: 32px; }
 }

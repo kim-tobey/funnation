@@ -5076,6 +5076,10 @@ void main() {
   var first = rows.querySelector(".hof-row");
   var trophy = rows.getAttribute("data-trophy");
 
+  if (rows.getAttribute("data-kind") === "crew") { /* 크루랭킹 페이지 — 크루 이름 샘플 */
+    A = ["골든", "루나", "스타", "드림", "오로라", "네온", "레드문", "썬데이", "플레이", "미드나잇", "블루", "하이퍼"];
+    B = ["레이블", "크루", "상사", "엔터", "스튜디오", "컴퍼니"];
+  }
   function rowHTML(rank) {
     var name = A[(rank * 7) % A.length] + B[(rank * 5) % B.length];
     var xp = Math.max(0.5, 7.2 - (rank - 20) * 0.07).toFixed(2);
@@ -5105,6 +5109,7 @@ void main() {
   var box = document.querySelector(".page--hof .hof-podium__box");
   if (!box) return;
   var people = Array.prototype.slice.call(box.querySelectorAll(".hof-podium__p"));
+  if (people.length < 2) return; /* 크루랭킹은 1위만 — 회전 없음 */
   var info = document.getElementById("hof-podium-info");
   var nameEl = document.getElementById("hof-podium-name");
   var titleEl = document.getElementById("hof-podium-title");
@@ -5316,4 +5321,38 @@ void main() {
   }, { passive: true });
   window.addEventListener("resize", update);
   update();
+})();
+
+/* 명예의 전당 · 칭호 갤러리 바로 가기 칩 (2026-12-18 시안 69045:65853) — 누르면 그 등급 섹션으로 부드럽게 이동,
+   스크롤 위치에 따라 지금 보이는 등급 칩을 노랗게 */
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".hof-tg__chip"));
+  if (!chips.length) return;
+  var secs = chips.map(function (c) { return document.querySelector(c.getAttribute("href")); });
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function mark(i) {
+    chips.forEach(function (c, j) {
+      c.classList.toggle("is-active", j === i);
+      if (j === i) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
+    });
+  }
+  chips.forEach(function (c, i) {
+    c.addEventListener("click", function (e) {
+      if (!secs[i]) return;
+      e.preventDefault();
+      mark(i);
+      secs[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  });
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var line = window.innerHeight * 0.4, cur = 0;
+      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) cur = i; });
+      mark(cur);
+    });
+  }, { passive: true });
 })();
