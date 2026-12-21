@@ -19013,3 +19013,41 @@ button.subnav__tab {
 @media (min-width: 768px) and (max-width: 899px) {
   .page--hof .nav-search { min-width: 140px; }
 }
+
+/* 역대 명예의 전당 · 집계 예정 — 시안 수정(69045:109828, 2026-12-21): 보드 850 → 945(카드 아래 여백이 늘어남) + 아래 67 에 '보상 미리보기' 패널(1000×470).
+   보드 · 보상 패널 바탕은 시안 그림 1.5배(board-pc 1710×1628 · reward-pc 1710×915, 그림자 여백 70), 제목(산돌 고든부리) · ? 메달은 3배 그림, 안내 문구는 Bold 18/21 #735F4B.
+   모바일 시안은 없음(사용자 지시: PC 기준으로 모바일에도) — 패널 폭 358 에 맞춰 바탕은 9칸 늘이기(border-image), 제목 · 메달 · 글자 줄임 [구현 제안] */
+.hof-arc__panel--board { height: auto; }
+.hof-arc__panel--board::before { inset: -70px -70px auto; height: 1085px; }
+.hof-arc__grid { box-sizing: border-box; height: 945px; align-content: start; }
+.hof-arc__reward { position: relative; box-sizing: border-box; height: 470px; margin-top: 67px; padding-top: 81px; display: flex; flex-direction: column; align-items: center; }
+.hof-arc__reward::before {
+  content: ''; position: absolute; inset: -70px; pointer-events: none;
+  background: url('assets/v2/hof/arc/reward-pc.webp') 0 0 / 100% 100% no-repeat;
+}
+.hof-arc__reward > * { position: relative; }
+.hof-arc__reward-h { margin: 0; line-height: 0; }
+.hof-arc__reward-h img { width: 491px; height: 44px; } /* 왼쪽 투명 53 포함 — 글자 "보상 미리보기"가 그림 가운데 */
+.hof-arc__reward-medal { width: 173px; height: 171px; margin-top: 24px; }
+.hof-arc__reward-txt { margin: 2px 0 0; font-family: var(--font-base); font-size: 18px; font-weight: 700; line-height: 21px; color: #735f4b; text-align: center; }
+@container (max-width: 1059px) {
+  .hof-arc__panel--board::before { inset: -60px -60px auto; height: 1750px; }
+  .hof-arc__grid { height: 1630px; }
+  .hof-arc__reward { height: auto; margin-top: 40px; padding: 44px 0 44px; }
+  .hof-arc__reward::before {
+    inset: -56px; background: none;
+    border: 120px solid transparent; border-image: url('assets/v2/hof/arc/reward-pc.webp') 225 fill / 120px stretch;
+  }
+  .hof-arc__reward-h img { width: 348px; height: auto; } /* 제목 글자 33 → 23(PC 의 0.708배, 위 제목과 같은 비율) */
+  .hof-arc__reward-medal { width: 138px; height: auto; margin-top: 10px; } /* 메달 133 → 106 */
+  .hof-arc__reward-txt { margin-top: 0; font-size: 15px; line-height: 21px; }
+}
+/* 2026-12-21 사용자 요청(나의 랭킹 프사가 작음): 이름 Bold 18/24 옆 사진 24 → 34 — 리더 보드 전체 랭킹 줄(사진 34 + 이름 Bold 18)과 같은 비율.
+   줄 높이가 10 늘어난 만큼 위아래 간격을 5씩 줄여 엠블럼 · 아래 내용 위치는 그대로 */
+.hof-my__user { margin-top: 52px; }
+.hof-my__user img { width: 34px; height: 34px; }
+.hof-my__em.hof-tg__em { margin-top: 8px; }
+@container (max-width: 872px) {
+  .hof-my__user { margin-top: 33px; }
+  .hof-my__em.hof-tg__em { margin-top: 4px; }
+}
