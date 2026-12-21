@@ -5356,3 +5356,40 @@ void main() {
     });
   }, { passive: true });
 })();
+
+/* 명예의 전당 · 칭호 갤러리 — 움직이는 엠블럼(2026-12-21, 개발 서버 title-emblems v13 영상).
+   섹션이 화면에 보이는 동안만 재생 · 벗어나면 멈춤. Safari(webm 투명 미지원) · 움직임 줄이기면 그림 그대로 */
+(function () {
+  var ems = document.querySelectorAll(".hof-tg__em video[data-src]");
+  if (!ems.length || !("IntersectionObserver" in window)) return;
+  var ua = navigator.userAgent;
+  var safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox|FxiOS|CriOS/.test(ua);
+  var probe = document.createElement("video");
+  if (safari || !probe.canPlayType('video/webm; codecs="vp9"')) return;
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function start(v) {
+    if (reduced.matches) return;
+    if (!v.src) {
+      /* 2026-12-21 사용자 요청(전부 똑같이 움직여 어색함): 시작 위치를 엠블럼마다 황금비 간격으로 엇갈리고 재생 속도도 0.9 ~ 1.1배로 조금씩 달리 —
+         처음부터 박자가 다르고, 돌수록 더 흩어져 다시 맞춰지지 않음 */
+      var i = Array.prototype.indexOf.call(v.closest(".hof-tg").querySelectorAll(".hof-tg__em video"), v); /* 섹션 안 순서 — 이웃끼리 박자가 멀게 */
+      v.addEventListener("loadedmetadata", function () {
+        if (isFinite(v.duration)) v.currentTime = v.duration * ((i * 0.618) % 1);
+        v.playbackRate = 0.9 + ((i * 7) % 5) * 0.05;
+      }, { once: true });
+      v.src = v.dataset.src;
+      v.addEventListener("playing", function () { v.parentNode.classList.add("is-playing"); });
+    }
+    v.muted = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (en) {
+      en.target.querySelectorAll(".hof-tg__em video").forEach(function (v) { if (en.isIntersecting) start(v); else if (v.src) v.pause(); });
+    });
+  }, { rootMargin: "200px 0px" });
+  document.querySelectorAll(".hof-tg").forEach(function (s) { io.observe(s); });
+  reduced.addEventListener && reduced.addEventListener("change", function () {
+    if (reduced.matches) ems.forEach(function (v) { if (v.src) { v.pause(); v.parentNode.classList.remove("is-playing"); } });
+  });
+})();

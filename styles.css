@@ -18616,6 +18616,14 @@ button.subnav__tab {
 }
 .hof-tg__card p { margin: 0; }
 .hof-tg__em { display: block; width: var(--ew); max-width: none; height: var(--eh); margin-bottom: var(--gap); }
+/* 2026-12-21 사용자 요청: 개발 서버 명예의 전당(dev.funnation.co.kr/hall-of-fame)의 움직이는 엠블럼 영상(title-emblems v13 h256 webm)을 그대로 —
+   지금 그림과 같은 그림이라 그림 안 엠블럼의 위치 · 크기에 맞춰 영상을 겹침(--vl · --vt · --vw, 칸 기준 %). 영상이 재생되기 시작하면 그림을 가리고,
+   재생 못 하는 브라우저(Safari — webm 투명 미지원) · 움직임 줄이기면 지금 그림 그대로 */
+.hof-tg__em { position: relative; aspect-ratio: var(--ar); }
+.hof-tg__em > img { display: block; width: 100%; height: 100%; }
+.hof-tg__em > video { position: absolute; left: var(--vl); top: var(--vt); width: var(--vw); height: auto; max-width: none; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.hof-tg__em.is-playing > video { opacity: 1; }
+.hof-tg__em.is-playing > img { visibility: hidden; }
 .hof-tg__mod { font-size: 16px; font-weight: 500; line-height: 20px; color: var(--tc); }
 /* 노블레스 · 다이아 · 파운데이션 수식어는 SemiBold · −1% (시안 69240:66561) */
 .hof-tg--noblesse .hof-tg__mod, .hof-tg--diamond .hof-tg__mod, .hof-tg--foundation .hof-tg__mod { font-weight: 600; letter-spacing: -0.01em; }
