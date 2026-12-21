@@ -18206,8 +18206,13 @@ button.subnav__tab {
 /* --- 키비주얼 (2026-12-18 새 시안 69045:95481 1512 · 69045:99324 2560 — "2026 명예의 전당 HALL OF FAME" 배너) ---
    높이 600. 시안 그림(커튼 · 트로피 · 제목 · 부제 · 렌즈 플레어 · 연기, 2300×600)을 본문 가운데에 원래 크기로 두고
    좁으면 좌우를 자름. 좌우 끝 300 은 #220F17 로 어두워짐(시안 "<" ">" 그라데이션). 부제 서체(산돌 격동고딕2)는 그림 안 글자 */
-.hof-kv { position: relative; height: 600px; overflow: hidden; background: #0e0e14; } /* 시안 배너 뒤 = 페이지 바탕 BG 100 */
-.hof-kv__stage { position: absolute; inset: 0; background: url("assets/v2/hof/kv-banner.webp") center top / 2300px 600px no-repeat; }
+.hof-kv { position: relative; height: 600px; overflow: hidden; background: #0e0e14; container-type: size; } /* 시안 배너 뒤 = 페이지 바탕 BG 100 */
+.hof-kv__stage { position: absolute; inset: 0; background: url("assets/v2/hof/kv-award-bg.webp?v=4") center top / 2300px 600px no-repeat; }
+/* 2026-12-21 새 시안 69239:63254 "2026 HALL OF FAME 펀네이션 어워즈" — 배경(커튼 · 트로피 · 연기, 3배 6900×1800)과 글자를 나눔.
+   글자(산돌 고든부리 · 산돌고딕Neo1 — 4서체 밖이라 그림)는 시안에서 3배로 내보낸 그림 한 장(2026-12-21 좌우 선 · 별까지 넣어 다시 — 1배 900×262, 배너 가운데 기준).
+   시안에서 글자 묶음 가운데 = 배너 가운데라 가운데 맞춤, 크기는 배경과 같은 배율(PC 는 cover 배율 — 아래 PC 블록) */
+.hof-kv__text { position: absolute; z-index: 2; inset: 0; margin: auto; width: 900px; height: auto; pointer-events: none; } /* 2026-12-21 반 픽셀 이동(translate -50%)으로 글자가 흐려져 margin auto 가운데로 */
+.hof-kv__mo { display: none; }
 .hof-kv::before, .hof-kv::after {
   content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: 300px; pointer-events: none;
   background: linear-gradient(88.34deg, rgba(34, 15, 23, 0) 3.35%, #220f17 97.89%);
@@ -18253,19 +18258,20 @@ button.subnav__tab {
 .hof-kv__tabs {
   position: sticky; top: 0; z-index: 20; height: 54px;
   display: flex; justify-content: center; gap: 20px;
-  background: linear-gradient(rgba(139, 116, 86, 0.2), rgba(139, 116, 86, 0.2)), #0e0e14;
+  background: #272221; /* 2026-12-21 시안 69240:66538 */
 }
 .hof-kv__tab {
   position: relative; flex: none; display: flex; align-items: center; justify-content: center; padding: 0 22px;
   font-family: var(--font-base); font-size: 18px; font-weight: 500; line-height: 24px; white-space: nowrap;
-  color: #8c7a63; text-decoration: none; transition: color 0.2s;
+  color: #4c4c4c; text-decoration: none; transition: color 0.2s;
 }
-/* 2026-12-18 사용자 요청: 비선택 글자를 쿨그레이(Depth 500) 대신 띠 바탕(#8B7456 20% · 갈색)에 맞는 따뜻한 회갈색 #8C7A63, hover #BFA98A [구현 제안] */
-.hof-kv__tab:hover { color: #bfa98a; }
+/* 2026-12-21 사용자 요청: 비선택 글자 = 시안 69240:66538 값 #4C4C4C 그대로(12-18 의 #8C7A63 대신), hover #8C8C8C [구현 제안] */
+.hof-kv__tab:hover { color: #8c8c8c; }
 .hof-kv__tab:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
 .hof-kv__tab.is-active {
   font-weight: 700; color: transparent;
-  background: linear-gradient(180deg, #fdf9c3 0%, #d27a01 86.058%, #f09f02 100%) center / 100% 24px no-repeat;
+  /* 2026-12-21 시안 69240:66550 — 주황 그라데이션 위에 칩과 같은 금빛 그라데이션이 덮여 있어 보이는 건 금빛 */
+  background: linear-gradient(115deg, #fff0d1 0%, #a28047 10%, #e2c491 50%, #f5deb4 66%, #ffebc7 80%, #fff5dc 100%) center / 100% 24px no-repeat;
   -webkit-background-clip: text; background-clip: text;
 }
 .hof-kv__tab.is-active::before, .hof-kv__tab.is-active::after { content: ""; position: absolute; left: 50%; width: 168px; transform: translateX(-50%); pointer-events: none; }
@@ -18467,6 +18473,14 @@ button.subnav__tab {
   .hof-kv { height: 360px; }
   .hof-kv__stage { background-size: 1380px 360px; }
   .hof-kv::before, .hof-kv::after { width: 60px; }
+  /* 모바일은 가로로 긴 글자 한 장 대신 쪼개서 세로로: 제목(2026 HALL OF FAME · 펀네이션 어워즈) → 12 → 부제 두 줄 [구현 제안 · 모바일 시안 없음].
+     제목 글자 폭 311(화면 375 − 좌우 32), 부제 글자 15 상당(시안 22 의 0.68배) */
+  .hof-kv .hof-kv__text { display: none; } /* .hof img { display: block } 보다 강하게 */
+  .hof-kv__mo { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; pointer-events: none; }
+  /* 2026-12-21 사용자 요청: 375 ~ 767 사이에서 글자가 화면을 더 채우게 — 화면 폭 - 48 로 커지고 640 까지(767 에서 글자 폭 약 584).
+     375 이하는 예전 381(글자 348) 그대로. 부제는 제목의 84% 로 같이 [구현 제안] */
+  .hof-kv__mo-title { width: min(640px, max(381px, calc(100vw - 48px))); max-width: 100%; height: auto; }
+  .hof-kv__mo-sub { width: min(538px, max(320px, calc((100vw - 48px) * 0.84))); max-width: calc(100% - 32px); height: auto; }
   .hof-head__img { width: 270px; height: 120px; }
   .hof-period { margin-top: 24px; }
   .hof-period__btn { width: 72px; height: 32px; font-size: 13px; }
@@ -18519,6 +18533,13 @@ button.subnav__tab {
   /* 2026-12-18 사용자 요청: 배너 + 탭 띠 54 = 화면 높이의 50%(75% → 50% → 40% → 띠 포함 50%). 그림은 칸을 꽉 채우고(cover) 가운데 기준으로 자름 */
   .hof-kv { height: calc(50vh - 54px); }
   .hof-kv__stage { background-size: cover; background-position: center; }
+  /* 글자도 배경과 같은 cover 배율 = max(폭 / 2300, 높이 / 600) */
+  .hof-kv__text { width: max(calc(100cqw * 900 / 2300), calc(100cqh * 900 / 600)); }
+  /* 2026-12-21 시안 69239:63254 다시 확인: 좌우 어둠(시안 300 / 2300)도 같은 배율로 줄이고 배경 그림의 실제 양끝에 붙임 —
+     300 고정이면 좁은 화면에서 트로피까지 덮어 어두워 보였음. 배경 끝이 잘려 나가면 어둠도 같이 화면 밖 */
+  .hof-kv::before, .hof-kv::after { width: max(calc(100cqw * 300 / 2300), calc(100cqh * 300 / 600)); }
+  .hof-kv::before { left: calc(50% - max(50cqw, calc(100cqh * 1150 / 600))); }
+  .hof-kv::after { right: calc(50% - max(50cqw, calc(100cqh * 1150 / 600))); }
   .hof-sec { box-sizing: border-box; min-height: calc(100vh - 54px); justify-content: center; }
   .hof-top3 { height: auto; padding: 60px 0; }
   .hof-podium { height: 520px; } /* 시상대 상자 619 중 눈에 보이는 끝(월계수 그림자 아래 477 · 빛 막대 444) 기준 */
@@ -18541,43 +18562,47 @@ button.subnav__tab {
 /* ===== 명예의 전당 · 칭호 갤러리 (2026-12-18 시안 69045:65853 — 2560 판, 본문 2300) =====
    섹션 5개(마스터 프라임 · 프라임 · 노블레스 · 다이아 · 파운데이션). 배경(스모그 · 반짝임 · 큰 영문 글자 · 바닥 선)은 섹션마다 시안 그림 한 장
    (assets/v2/hof/tg/bg-*.webp 2300 폭)을 가운데 기준으로 두고 좁으면 좌우를 자름. 엠블럼(2배) · 리본(3배) · 등급 이름(3배) · 제목(4배)은
-   시안 그림(그림 안 글자 SD Psyche · 전주 공예 명조는 4서체 규칙 밖). 나머지 글자는 코드 — 시안 SD Psyche 인 XP 는 S-Core Dream.
+   시안 그림(그림 안 글자는 4서체 규칙 밖). 나머지 글자는 코드(2026-12-21 시안 69240:66561 — XP · 칩 모두 기본 서체).
    위치는 시안 좌표(본문 가운데 1150 기준 --x · 섹션 위 기준 --y). 본문 1144 미만은 위치 대신 세로로 쌓음 [구현 제안] */
 .hof-sec.hof-tg {
   display: block; min-height: 0; height: auto; padding: 0; background: #0e0e14;
-  overflow: hidden; scroll-margin-top: 54px; container-type: inline-size;
+  overflow: clip; scroll-margin-top: 54px; container-type: inline-size; /* clip — 넘친 그림 때문에 옆으로 스크롤되지 않게 */
   --tc: #dfe5ed; --cc: #969da8; --dc: #dfe5ed;
 }
-.hof-tg--master { --tc: #efbfd1; --cc: #904059; }
-.hof-tg--prime { --tc: #f5c5f8; --cc: #886593; --dc: #d08fe3; }
-.hof-tg--noblesse { --tc: #b2efdf; --cc: #87aea5; --dc: #38d3b9; }
-.hof-tg--diamond { --tc: #b8e4ff; --cc: #6aa1c3; --dc: #07a8ee; }
-.hof-tg--foundation { --dc: #ffffff; }
+.hof-tg.hof-tg--master { --tc: #efbfd1; --cc: #904059; }
+.hof-tg.hof-tg--prime { --tc: #f5c5f8; --cc: #886593; --dc: #d08fe3; }
+.hof-tg.hof-tg--noblesse { --tc: #b2efdf; --cc: #87aea5; --dc: #38d3b9; }
+.hof-tg.hof-tg--diamond { --tc: #b8e4ff; --cc: #6aa1c3; --dc: #07a8ee; }
+.hof-tg.hof-tg--foundation { --dc: #ffffff; }
 .hof-tg__card--gold { --tc: #ffe4a5; --cc: #c2b596; }
 .hof-tg__card--silver { --tc: #edf4ff; --cc: #9aa6b8; }
 .hof-tg__card--bronze { --tc: #ffd6bc; --cc: #b78667; }
 .hof-tg__card--iron { --tc: #d3dfed; --uc: #ffd6bc; --cc: #b78667; } /* 시안 값 그대로(등업 글자만 브론즈 색) */
-.hof-tg__in { position: relative; height: var(--h); background: var(--bg) center top / 2300px auto no-repeat; }
+.hof-tg__in { position: relative; height: var(--h); background: var(--bg) center top / 2300px auto no-repeat; } /* 배경 그림은 2배(4600 폭) */
 .hof-tg__in > * { position: absolute; }
 
 /* 제목 · 바로 가기 칩 (69162:67246) — 제목 그림은 리더 보드처럼 시안(327×121)보다 키워 높이 150 */
 .hof-tg__head { top: 60px; left: 50%; transform: translateX(-50%); }
-.hof-tg__headimg { width: 405px; height: 150px; }
+/* 2026-12-21 사용자 요청 — 시안 크기 327×114(제목 글자 48, 시안 69240:66797 수정) 이 최대. 배너 글자는 배너를 덮는 배율
+   s = max(폭/2300, 높이/600)로 커지고 줄어('펀네이션 어워즈' 글자 높이 104·s), 제목 글자는 늘 그 75% 이하가 되게 같이 줄임
+   → 폭 = min(327, 531·s) [구현 제안] */
+.hof-tg__headimg { width: min(327px, max(23.09cqw, calc((50vh - 54px) * 0.885))); height: auto; aspect-ratio: 327 / 114; }
 .hof-tg__chips { display: flex; gap: 8px; margin-top: 36px; }
 .hof-tg__chip {
   display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 9999px;
   background: rgba(255, 255, 255, 0.1); /* Overlay White 10 */
-  font-family: var(--font-score); font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--hof-normal);
+  font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--hof-normal); /* 2026-12-21 시안 69240:66561 — 기본 서체 Bold 14 */
   white-space: nowrap; text-decoration: none; transition: background-color 0.15s;
 }
 .hof-tg__chip:hover { background: rgba(255, 255, 255, 0.16); }
-.hof-tg__chip.is-active { background: #ffc640; color: #483617; }
+.hof-tg__chip.is-active { background: linear-gradient(100deg, #b8955a 0%, #e2c491 30%, #f5deb4 55%, #e2c491 80%, #c4a165 100%); color: #573e15; } /* 시안 금빛 그라데이션 색으로, 양끝 밝은 띠는 뺌(2026-12-21 사용자 요청) */
 .hof-tg__chip:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
 
 /* 등급 소개 (266 폭) — 이름 그림(281×84, 왼쪽 -15 띠 포함) → 24 → 기준 18 Medium/24 · 줄 사이 5 → 17 → 안내 12 Depth 400 */
 .hof-tg__intro { left: calc(50% + var(--x)); top: var(--y); width: 266px; }
-.hof-tg__name { margin: 0 0 24px -15px; line-height: 0; }
-.hof-tg__name img { width: 281px; height: 84px; }
+.hof-tg__name { margin: 0 0 23px -15px; line-height: 0; }
+.hof-tg__name img { width: 281px; height: 85px; }
+.hof-tg__name .hof-tg__name-mo { display: none; } /* .hof img { display: block } 보다 강하게 */
 .hof-tg__crit { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }
 .hof-tg__crit li { display: flex; align-items: center; gap: 7px; font-size: 18px; font-weight: 500; line-height: 24px; color: var(--hof-normal); }
 .hof-tg__crit i { width: 2px; height: 2px; border-radius: 50%; background: currentColor; }
@@ -18592,13 +18617,14 @@ button.subnav__tab {
 .hof-tg__card p { margin: 0; }
 .hof-tg__em { display: block; width: var(--ew); max-width: none; height: var(--eh); margin-bottom: var(--gap); }
 .hof-tg__mod { font-size: 16px; font-weight: 500; line-height: 20px; color: var(--tc); }
+/* 노블레스 · 다이아 · 파운데이션 수식어는 SemiBold · −1% (시안 69240:66561) */
+.hof-tg--noblesse .hof-tg__mod, .hof-tg--diamond .hof-tg__mod, .hof-tg--foundation .hof-tg__mod { font-weight: 600; letter-spacing: -0.01em; }
 .hof-tg__rb { margin: 5px 0 0; line-height: 0; }
 .hof-tg__rb img { width: auto; height: 37px; }
 .hof-tg__xp {
-  margin-top: 16px !important; font-family: var(--font-score); font-size: 18px; font-weight: 700; line-height: 26.667px;
-  color: #fff; text-shadow: 0 1px 4px var(--tc); white-space: nowrap;
+  margin-top: 16px !important; font-size: 16px; font-weight: 700; line-height: 24px; /* 2026-12-21 시안 — 기본 서체 Bold 16/24 */
+  color: #fff; text-shadow: 0 1px 4px color-mix(in srgb, var(--tc) 95%, transparent); white-space: nowrap;
 }
-.hof-tg__xp small { font-size: 12px; }
 .hof-tg__up { margin-top: 10px !important; font-size: 16px; line-height: 1.5; color: var(--uc, var(--tc)); }
 .hof-tg__cnt {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -18606,7 +18632,6 @@ button.subnav__tab {
   border-radius: 9999px; background: rgba(0, 0, 0, 0.38); font-size: 16px; line-height: 24px; color: var(--cc);
 }
 .hof-tg__ic { width: 9.31px; height: 11px; flex: none; }
-.hof-tg--master .hof-tg__xp { font-size: 22px; line-height: 24px; }
 .hof-tg--master .hof-tg__up { margin-top: 6px !important; }
 /* 엠블럼 사이 세로 선 — 위아래 투명 → 가운데(51%) 섹션 색 */
 .hof-tg__div { left: calc(50% + var(--x)); top: var(--y); width: 1px; height: var(--dh); background: linear-gradient(180deg, transparent 0%, var(--dc) 51.44%, transparent 100%); }
@@ -18621,6 +18646,30 @@ button.subnav__tab {
   }
   .hof-tg__in { width: 100%; background: none; }
 }
+/* 2026-12-21 사용자 지적(배경의 큰 영문 글자가 잘림): 큰 영문 글자 · 바닥 선을 배경 그림에서 빼고 따로 그림 — 시안(1512 · 2560 판 모두)처럼
+   섹션 오른쪽 끝에서 62 · 바닥 선 위에 붙임. 배경은 cover 로 잘려도 글자 · 선은 늘 보임. 글자는 시안 그림(SD Psyche 143 · 검정 16%/7%/6%, 3배 word-*.webp),
+   선은 섹션 좌우 62 · 아래 34 · 높이 7(가운데 1px 그라데이션 + 양끝 마름모 8×7). 섹션이 좁으면 글자는 좌우 62 안으로 줄어듦. PC 만(모바일은 모바일 시안 배경 그대로) */
+@media (min-width: 768px) {
+  .hof-sec.hof-tg { position: relative; }
+  .hof-tg__in { z-index: 1; }
+  .hof-sec.hof-tg::before, .hof-sec.hof-tg::after { content: ''; position: absolute; pointer-events: none; }
+  .hof-sec.hof-tg::before {
+    right: 62px; bottom: 40px; width: min(calc(var(--ww) * 1px), calc(100% - 124px)); aspect-ratio: var(--ww) / 143;
+    background: var(--word) right bottom / contain no-repeat;
+  }
+  .hof-sec.hof-tg::after {
+    left: 62px; right: 62px; bottom: 34px; height: 7px;
+    background:
+      var(--cap) left center / 8px 7px no-repeat,
+      var(--cap) right center / 8px 7px no-repeat,
+      linear-gradient(90deg, var(--lc) 0%, color-mix(in srgb, var(--lc) 22%, transparent) 38%, transparent 49%, color-mix(in srgb, var(--lc) 22%, transparent) 61%, var(--lc) 100%) center / calc(100% - 14px) 1px no-repeat;
+  }
+  .hof-tg--master { --word: url('assets/v2/hof/tg/word-master.webp'); --ww: 850; --lc: #e25b5b; --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7'%3E%3Cpath d='M4 0 8 3.5 4 7 0 3.5Z' fill='%23e05a5a'/%3E%3C/svg%3E"); }
+  .hof-tg--prime { --word: url('assets/v2/hof/tg/word-prime.webp'); --ww: 375; --lc: #89449a; --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7'%3E%3Cpath d='M4 0 8 3.5 4 7 0 3.5Z' fill='%2389449a'/%3E%3C/svg%3E"); }
+  .hof-tg--noblesse { --word: url('assets/v2/hof/tg/word-noblesse.webp'); --ww: 588; --lc: #38d3b9; --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7'%3E%3Cpath d='M4 0 8 3.5 4 7 0 3.5Z' fill='%2338d3b9'/%3E%3C/svg%3E"); }
+  .hof-tg--diamond { --word: url('assets/v2/hof/tg/word-diamond.webp'); --ww: 590; --lc: #07a8ee; --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7'%3E%3Cpath d='M4 0 8 3.5 4 7 0 3.5Z' fill='%2307a8ee'/%3E%3C/svg%3E"); }
+  .hof-tg--foundation { --word: url('assets/v2/hof/tg/word-foundation.webp'); --ww: 725; --lc: #d5a61c; --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7'%3E%3Cpath d='M4 0 8 3.5 4 7 0 3.5Z' fill='%23d5a61c'/%3E%3C/svg%3E"); }
+}
 /* 본문 1144 미만(시안 내용 폭 1144 — 소개 왼쪽 끝 ~ 카드 오른쪽 끝) · 모바일 — 시안 좌표 대신 세로로 쌓음 [구현 제안 · 시안 없음] */
 @container (max-width: 1143px) {
   .hof-tg__in {
@@ -18631,24 +18680,93 @@ button.subnav__tab {
   .hof-tg__head { order: -1; }
   .hof-tg__chips { flex-wrap: wrap; justify-content: center; }
   .hof-tg__intro { width: auto; text-align: center; }
-  .hof-tg__name { margin: 0 auto 20px; width: 281px; transform: translateX(-7px); }
+  /* 2026-12-21 모바일 시안(69266:63859)의 가운데 정렬 이름 그림(영문 + 띠 + 한글, 358×73) 한 장 */
+  .hof-tg__name { margin: 0 auto 12px; width: auto; display: flex; justify-content: center; }
+  .hof-tg__name .hof-tg__name-pc { display: none; }
+  .hof-tg__name .hof-tg__name-mo { display: block; width: 358px; max-width: 100%; height: auto; }
   .hof-tg__crit li { justify-content: center; }
   .hof-tg__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 20px; max-width: 1000px; }
   .hof-tg__em { max-width: 100%; height: auto; }
   .hof-tg__div { display: none; }
 }
+/* 2026-12-21 모바일 시안 69266:63859(390) — 섹션 배경은 시안 그림(스모그 · 반짝임 · 등급 빛 · 큰 영문 · 바닥 선, 2배) 아래 맞춤.
+   제목 232(글자 34) → 23 → 칩 36 가로 스크롤 → 46 → 등급 소개(이름 그림 → 12 → 기준 15·16·15 / 22 · 사이 4 → 9 → 안내 12/18) → 22 →
+   카드 2열(172 · 사이 14 · 줄 24, 홀수 마지막은 가운데): 엠블럼 높이 116 → 8 → 수식어 14 → 4 → 리본 37 → 11 → XP Bold 14/20 → 8 → 등업 14 → 8 → 보유 인원 */
 @media (max-width: 767px) {
-  .hof-sec.hof-tg { scroll-margin-top: calc(var(--mo-top) + 52px); }
-  .hof-tg__headimg { width: 270px; height: 100px; }
-  .hof-tg__chips { margin-top: 24px; }
-  .hof-tg__chip { height: 32px; padding: 0 12px; font-size: 13px; }
-  .hof-tg__in { padding: 40px 16px 56px; gap: 28px; }
-  .hof-tg__crit li { font-size: 15px; line-height: 22px; }
-  .hof-tg__list { gap: 28px 8px; }
-  .hof-tg__card { width: calc(50% - 4px); }
+  .hof-sec.hof-tg { scroll-margin-top: calc(var(--mo-top) + 46px); background: #0e0e14 var(--mbg) center bottom / 100% auto no-repeat; }
+  .hof-tg--master { --mbg: url('assets/v2/hof/tg/mo-bg-master.webp'); }
+  .hof-tg--prime { --mbg: url('assets/v2/hof/tg/mo-bg-prime.webp'); }
+  .hof-tg--noblesse { --mbg: url('assets/v2/hof/tg/mo-bg-noblesse.webp'); }
+  .hof-tg--diamond { --mbg: url('assets/v2/hof/tg/mo-bg-diamond.webp'); }
+  .hof-tg--foundation { --mbg: url('assets/v2/hof/tg/mo-bg-foundation.webp'); }
+  .hof-tg__in { background: none; gap: 0; padding: 30px 16px max(112px, 28.7vw); }
+  .hof-tg--master .hof-tg__in { padding-top: 42px; padding-bottom: max(100px, 25.6vw); }
+  .hof-tg__head { width: 100%; margin-bottom: 46px; display: flex; flex-direction: column; align-items: center; }
+  .hof-tg__headimg { width: 232px; height: auto; } /* 시안 칭호 갤러리 34 */
+  .hof-tg__chips { align-self: stretch; margin: 23px -16px 0; padding: 0 16px; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .hof-tg__chips::-webkit-scrollbar { display: none; }
+  .hof-tg__chip { flex: none; height: 36px; padding: 0 16px; font-size: 14px; }
+  .hof-tg__crit { gap: 4px; }
+  .hof-tg__crit li { font-size: 15px; line-height: 22px; color: #dfe5ed; }
+  .hof-tg__crit li:nth-child(2) { font-size: 16px; }
+  .hof-tg--master .hof-tg__crit { gap: 2px; }
+  .hof-tg--master .hof-tg__crit li { font-size: 14px; color: #f0e8e8; }
+  .hof-tg__note { margin-top: 9px; line-height: 18px; }
+  .hof-tg--master .hof-tg__note { color: #6c4b5d; }
+  .hof-tg__list { width: 358px; max-width: 100%; margin-top: 22px; gap: 24px 14px; }
+  .hof-tg--master .hof-tg__list { margin-top: 26px; }
+  .hof-tg__card { width: calc(50% - 7px); }
   .hof-tg--master .hof-tg__card { width: 100%; }
-  .hof-tg__xp { font-size: 15px; line-height: 22px; white-space: normal; }
-  .hof-tg--master .hof-tg__xp { font-size: 18px; }
-  .hof-tg__mod, .hof-tg__up { font-size: 14px; }
-  .hof-tg__rb img { height: 32px; }
+  .hof-tg__em { width: auto; height: 116px; max-width: 100%; margin-bottom: 8px; object-fit: contain; }
+  .hof-tg--master .hof-tg__em { width: 302px; height: 179px; margin-bottom: 9px; }
+  .hof-tg__mod { font-size: 14px; line-height: 20px; }
+  .hof-tg__rb { margin-top: 4px; }
+  .hof-tg__rb img { height: 37px; }
+  .hof-tg__xp { margin-top: 11px !important; font-size: 14px; line-height: 20px; text-shadow: none; white-space: normal; }
+  .hof-tg__up, .hof-tg--master .hof-tg__up { margin-top: 8px !important; font-size: 14px; line-height: 20px; }
+  .hof-tg__cnt { margin-top: 8px !important; }
+}
+
+/* 2026-12-21 사용자 요청(시안 69045:97853): 리더보드 제목 = 칭호 갤러리 제목과 같은 글씨(산돌 고든부리 48 · 금빛), 시안 273×114(4배 1092×456).
+   크기 규칙도 칭호 갤러리 제목과 같은 높이로 — 배너 글자의 75% 이하(폭 = 칭호 갤러리 폭 × 273/327) [구현 제안] */
+.hof-top3 { container-type: inline-size; }
+.hof-head__img.hof-head__img--lb { width: min(273px, max(19.28cqw, calc((50vh - 54px) * 0.739))); height: auto; aspect-ratio: 273 / 114; }
+@media (max-width: 767px) {
+  .hof-head__img.hof-head__img--lb { width: 187px; height: auto; } /* 칭호 갤러리 모바일 224 와 같은 높이 */
+}
+/* 2026-12-21 사용자 요청: 리더 보드 TOP 4~10 · 전체 랭킹(11~20위)도 TOP 3 와 같은 배경 — 세로 빨강(가운데 16%) + 반짝임 그림(1660×911, 섹션 가운데) [구현 제안].
+   크루랭킹(파란 톤)은 그대로 */
+.hof:not(.hof--crew) .hof-top10,
+.hof:not(.hof--crew) .hof-all {
+  background:
+    url("assets/v2/hof/lb-spark.webp") center / 1660px 911px no-repeat,
+    linear-gradient(180deg, rgba(203, 19, 41, 0) 0%, rgba(203, 19, 41, 0.16) 47%, rgba(203, 19, 41, 0) 97%);
+}
+
+/* 2026-12-21 사용자 요청: 리더 보드 · 크루랭킹 기간 칩(누적 · 이번 달 · 이번 주)을 칭호 갤러리 바로 가기 칩과 같은 모양으로 —
+   기본 서체 Bold 14, 선택 = 금빛 그라데이션 + #573E15 글자(이전 S-Core Dream · #FFC640 · #483617). 크기 77×36 그대로 */
+.hof-period__btn { font-family: var(--font-base); }
+.hof-period__btn.is-active { background: linear-gradient(100deg, #b8955a 0%, #e2c491 30%, #f5deb4 55%, #e2c491 80%, #c4a165 100%); color: #573e15; }
+/* 2026-12-21 사용자 요청(시안 69242:490): 크루랭킹 제목도 같은 글씨 · 안쪽 선 — 시안 273×121(4배 1092×484), 폭 규칙은 리더보드 제목과 같음 */
+.hof-head__img.hof-head__img--crew { width: min(273px, max(19.28cqw, calc((50vh - 54px) * 0.739))); height: auto; aspect-ratio: 273 / 121; }
+@media (max-width: 767px) {
+  .hof-head__img.hof-head__img--crew { width: 187px; height: auto; }
+}
+/* 2026-12-21 사용자 요청: 크루랭킹도 리더 보드처럼 TOP 4~10 · 전체 랭킹이 TOP 1 과 같은 배경 — 세로 파랑(#5FA2FF 가운데 20%) + 반짝임 그림 [구현 제안] */
+.hof--crew .hof-top10,
+.hof--crew .hof-all {
+  background:
+    url("assets/v2/hof/lb-spark.webp") center / 1660px 911px no-repeat,
+    linear-gradient(180deg, rgba(95, 162, 255, 0) 0%, rgba(95, 162, 255, 0.2) 50%, rgba(95, 162, 255, 0) 100%);
+}
+
+/* 2026-12-21 모바일 시안 69266:63883 탭 띠 크기 — 높이 46 · 앞 12 · 탭 안쪽 9/16 · Medium 15/20 · 비선택 #625957,
+   선택 Bold + 글자 그라데이션(#FDF9C3 → #D27A01 86% → #F09F02) · 아래 금빛 20% · 밑줄. 리더 보드 · 크루랭킹 · 칭호 갤러리 공통 */
+@media (max-width: 767px) {
+  .hof-kv__tabs { height: 46px; padding: 0 0 0 12px; box-sizing: border-box; }
+  .hof-kv__tab { padding: 9px 16px; font-size: 15px; line-height: 20px; color: #625957; }
+  .hof-kv__tab.is-active { background-image: linear-gradient(180deg, #fdf9c3 0%, #d27a01 86%, #f09f02 100%); background-size: 100% 20px; }
+  .hof-kv__tab.is-active::before { height: 46px; }
+  /* 리더 보드 · 크루랭킹 제목도 칭호 갤러리 모바일(글자 34)과 같은 크기 — 273 × 34/48 */
+  .hof-head__img.hof-head__img--lb, .hof-head__img.hof-head__img--crew { width: 193px; }
 }
