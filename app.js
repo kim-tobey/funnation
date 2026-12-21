@@ -5372,7 +5372,7 @@ void main() {
     if (!v.src) {
       /* 2026-12-21 사용자 요청(전부 똑같이 움직여 어색함): 시작 위치를 엠블럼마다 황금비 간격으로 엇갈리고 재생 속도도 0.9 ~ 1.1배로 조금씩 달리 —
          처음부터 박자가 다르고, 돌수록 더 흩어져 다시 맞춰지지 않음 */
-      var i = Array.prototype.indexOf.call(v.closest(".hof-tg").querySelectorAll(".hof-tg__em video"), v); /* 섹션 안 순서 — 이웃끼리 박자가 멀게 */
+      var i = Array.prototype.indexOf.call(v.closest(".hof-tg, .hof-my").querySelectorAll(".hof-tg__em video"), v); /* 섹션 안 순서 — 이웃끼리 박자가 멀게 */
       v.addEventListener("loadedmetadata", function () {
         if (isFinite(v.duration)) v.currentTime = v.duration * ((i * 0.618) % 1);
         v.playbackRate = 0.9 + ((i * 7) % 5) * 0.05;
@@ -5388,8 +5388,46 @@ void main() {
       en.target.querySelectorAll(".hof-tg__em video").forEach(function (v) { if (en.isIntersecting) start(v); else if (v.src) v.pause(); });
     });
   }, { rootMargin: "200px 0px" });
-  document.querySelectorAll(".hof-tg").forEach(function (s) { io.observe(s); });
+  document.querySelectorAll(".hof-tg, .hof-my").forEach(function (s) { io.observe(s); });
   reduced.addEventListener && reduced.addEventListener("change", function () {
     if (reduced.matches) ems.forEach(function (v) { if (v.src) { v.pause(); v.parentNode.classList.remove("is-playing"); } });
+  });
+})();
+
+/* 명예의 전당 · 역대 명예의 전당 — 공개 예정 / 집계 예정 버전 칩 (2026-12-21 시안 69045:107609 · 69045:109828) [샘플 · 서버 연동 전] */
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".hof-arc__chip"));
+  if (!chips.length) return;
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      chips.forEach(function (o) {
+        var on = o === c;
+        o.classList.toggle("is-active", on);
+        o.setAttribute("aria-selected", on ? "true" : "false");
+        var p = document.getElementById(o.getAttribute("aria-controls"));
+        if (p) p.hidden = !on;
+      });
+    });
+  });
+})();
+
+/* 명예의 전당 탭 띠 — 모바일에서 가로 스크롤이라 선택 탭이 화면 밖이면 보이게 가운데로 (2026-12-21, 역대 명예의 전당 탭이 잘려 보여서) */
+(function () {
+  var bar = document.querySelector(".hof-kv__tabs"), on = bar && bar.querySelector(".hof-kv__tab.is-active");
+  if (!on || bar.scrollWidth <= bar.clientWidth) return;
+  bar.scrollLeft = Math.max(0, on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2);
+})();
+
+/* 명예의 전당 · 나의 랭킹 — 칩(월별 지표 · 정렬 · 활동 유형)은 같은 묶음 안에서 선택 표시만 옮김 (2026-12-21 시안 69155:66621) [샘플 · 서버 연동 전] */
+(function () {
+  document.querySelectorAll(".hof-my__chips").forEach(function (g) {
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest(".hof-my__chip");
+      if (!b) return;
+      g.querySelectorAll(".hof-my__chip").forEach(function (o) {
+        o.classList.toggle("is-active", o === b);
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+    });
   });
 })();

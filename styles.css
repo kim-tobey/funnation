@@ -18778,3 +18778,238 @@ button.subnav__tab {
   /* 리더 보드 · 크루랭킹 제목도 칭호 갤러리 모바일(글자 34)과 같은 크기 — 273 × 34/48 */
   .hof-head__img.hof-head__img--lb, .hof-head__img.hof-head__img--crew { width: 193px; }
 }
+
+/* ===== 명예의 전당 · 역대 명예의 전당 (2026-12-21 시안 — PC 1512 공개 예정 69045:107609 · 집계 예정 69045:109828,
+   모바일 390 공개 예정 69276:64125 · 집계 예정 69276:64373). hall-of-fame-archive.html
+   제목(4배) · 패널(테두리 · 모서리 · 2026 연간 최고 후원자 · 반짝이) · Coming Soon 판 · 카드 빛기둥 · 사진 링 · No. 띠는 시안 그림(assets/v2/hof/arc/),
+   카드 이름 · 칭호 · XP · 사진은 코드. 시안 이름 · XP 서체(산돌 고든부리)는 4서체 밖이라 S-Core Dream [구현 제안] ===== */
+.hof-sec.hof-arc {
+  padding: 60px 0 120px; scroll-margin-top: 54px; container-type: inline-size;
+  background: #0e0e14 url('assets/v2/hof/arc/bg-pc.webp') center top / max(100%, 1252px) auto no-repeat;
+}
+.hof-arc__head { display: flex; flex-direction: column; align-items: center; }
+.hof-arc__h { margin: 0; line-height: 0; }
+.hof-arc__h img { width: 465px; height: auto; aspect-ratio: 465 / 114; }
+.hof-arc__chips { display: flex; gap: 8px; margin-top: 36px; }
+.hof-arc__chip {
+  width: 112px; height: 36px; padding: 0; border: 0; border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1); /* Overlay White 10 */
+  font-family: var(--font-base); font-size: 14px; font-weight: 700; line-height: 20px;
+  color: #746b60; /* 시안 값 */ cursor: pointer; transition: background-color 0.15s;
+}
+.hof-arc__chip:hover { background: rgba(255, 255, 255, 0.16); }
+.hof-arc__chip.is-active { background: linear-gradient(100deg, #b8955a 0%, #e2c491 30%, #f5deb4 55%, #e2c491 80%, #c4a165 100%); color: #573e15; }
+.hof-arc__chip:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
+.hof-arc__panel { position: relative; margin-top: 104px; width: 1000px; }
+.hof-arc__panel[hidden] { display: none; }
+.hof-arc__panel--soon { height: 537px; }
+.hof-arc__panel--soon img { position: absolute; left: -70px; top: -70px; width: 1140px; height: auto; max-width: none; }
+.hof-arc__soon-mo { display: none !important; }
+.hof-arc__panel--board { height: 850px; }
+.hof-arc__panel--board::before {
+  content: ''; position: absolute; inset: -70px; pointer-events: none;
+  background: url('assets/v2/hof/arc/board-pc.webp') 0 0 / 100% 100% no-repeat;
+}
+.hof-arc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hof-arc__grid {
+  position: relative; list-style: none; margin: 0; padding: 161px 0 0;
+  display: grid; grid-template-columns: repeat(5, 169px); justify-content: center; column-gap: 8px; row-gap: 52px;
+}
+.hof-arc__card { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.hof-arc__no {
+  position: relative; margin: 0; width: 120px; height: 27px;
+  display: flex; align-items: center; justify-content: center;
+}
+.hof-arc__no::before {
+  content: ''; position: absolute; left: -30px; top: -30px; width: 180px; height: 87px;
+  background: url('assets/v2/hof/arc/ribbon.webp') 0 0 / 100% 100% no-repeat;
+}
+.hof-arc__no span {
+  position: relative; font-family: var(--font-base); font-size: 16px; font-weight: 500; line-height: 16px;
+  background: linear-gradient(90deg, #e2ba81 0%, #ffffff 26%, #e2ba81 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hof-arc__body { position: relative; width: 169px; height: 245px; }
+.hof-arc__body::before {
+  content: ''; position: absolute; left: -20px; top: -10px; width: 209px; height: 275px; pointer-events: none;
+  background: url('assets/v2/hof/arc/card-deco.webp') 0 0 / 100% 100% no-repeat;
+}
+.hof-arc__av {
+  position: absolute; left: -16px; top: -24px; width: 201px; height: 180px;
+  background: url('assets/v2/hof/arc/ring.webp') 0 0 / 100% 100% no-repeat;
+}
+.hof-arc__photo {
+  position: absolute; left: 50px; top: 33px; width: 102px; height: 102px; border-radius: 50%;
+  background: #3e332b center / cover no-repeat;
+  box-shadow: inset 0 -8px 17px #bb8f4e, inset 0 -2px 4px rgba(255, 255, 255, 0.55); /* 시안 안쪽 그림자 2겹 */
+}
+.hof-arc__name, .hof-arc__title, .hof-arc__xp { position: absolute; left: 0; right: 0; margin: 0; text-align: center; white-space: nowrap; }
+.hof-arc__name { top: 141px; font-family: var(--font-score); font-size: 16px; font-weight: 700; line-height: 16px; letter-spacing: -0.01em; color: #fff; }
+.hof-arc__title {
+  top: 169px; left: 50%; right: auto; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; box-sizing: border-box;
+  font-family: var(--font-base); font-size: 12px; font-weight: 700; line-height: 12px; letter-spacing: -0.01em; color: #fff;
+  --ln: linear-gradient(90deg, rgba(138, 97, 36, 0) 0%, rgba(138, 97, 36, 0.8) 15%, rgba(255, 255, 255, 0.6) 49%, rgba(138, 97, 36, 0.8) 85%, rgba(138, 97, 36, 0) 100%);
+  background:
+    var(--ln) top / 100% 1px no-repeat, var(--ln) bottom / 100% 1px no-repeat,
+    linear-gradient(90deg, rgba(138, 97, 36, 0.07) 0%, #8a6124 49%, rgba(138, 97, 36, 0) 100%);
+}
+.hof-arc__title img { width: 26px; height: 18px; }
+.hof-arc__xp { top: 198px; font-family: var(--font-score); font-size: 14px; font-weight: 700; line-height: 24px; color: #d5b48d; text-shadow: 0 1px 14px #c1a381; }
+/* 본문 1060 미만(PC 패널 1000 + 여백) · 모바일 — 모바일 시안 패널(358, 카드 2열)로 [768–1059 는 구현 제안 · 시안 없음] */
+@container (max-width: 1059px) {
+  .hof-arc__panel { width: 358px; margin-top: 44px; }
+  .hof-arc__panel--soon { height: 392px; }
+  .hof-arc__soon-pc { display: none !important; }
+  .hof-arc__soon-mo { display: block !important; left: -60px !important; top: -60px !important; width: 478px !important; }
+  .hof-arc__panel--board { height: 1630px; }
+  .hof-arc__panel--board::before { inset: -60px; background-image: url('assets/v2/hof/arc/board-mo.webp'); }
+  .hof-arc__grid { padding-top: 124px; grid-template-columns: repeat(2, 169px); column-gap: 6px; row-gap: 24px; }
+  .hof-arc__card { gap: 8px; }
+}
+@media (max-width: 767px) {
+  .hof-sec.hof-arc {
+    min-height: 0; justify-content: flex-start; padding: 44px 0 72px; scroll-margin-top: calc(var(--mo-top) + 46px);
+    background: #0e0e14 url('assets/v2/hof/arc/bg-mo.webp') center top / 100% auto no-repeat;
+  }
+  .hof-arc__h img { width: 329px; } /* 시안 제목 글자 34(PC 48 의 0.708배) */
+  .hof-arc__chips { margin-top: 30px; }
+}
+
+/* ===== 명예의 전당 · 나의 랭킹 (2026-12-21 시안 — PC 1512 69155:66621 · 모바일 390 69282:62690). hall-of-fame-my.html
+   제목(4배) · 노블레스 2 리본 · 카드 제목 4장(3배) · 월계수 · 민트 배경은 시안 그림(assets/v2/hof/my/), 엠블럼은 칭호 갤러리 노블레스 2(em-16) 영상.
+   시안 산돌 고든부리 숫자(42위 · 3.62억 · 1,284시간 …)는 4서체 밖이라 S-Core Dream [구현 제안]. 값은 모두 샘플 [서버 연동 전] ===== */
+.hof-sec.hof-my {
+  padding: 60px 0 118px; scroll-margin-top: 54px; container-type: inline-size;
+  background: #0e0c0d url('assets/v2/hof/my/bg-pc.webp') center top / max(100%, 1252px) auto no-repeat;
+}
+.hof-my__hero { display: flex; flex-direction: column; align-items: center; width: 511px; max-width: calc(100% - 32px); }
+.hof-my__h { margin: 0; line-height: 0; }
+.hof-my__h img { width: 273px; height: auto; aspect-ratio: 273 / 112; }
+.hof-my__user { display: flex; align-items: center; gap: 12px; margin: 57px 0 0; font-family: var(--font-base); font-size: 18px; font-weight: 700; line-height: 24px; color: #fff; }
+.hof-my__user img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.hof-my__em.hof-tg__em { width: 265px; height: auto; max-width: none; margin: 13px 0 0; }
+.hof-my__mod { margin: 11px 0 0; font-family: var(--font-base); font-size: 16px; font-weight: 700; line-height: 26px; color: #b2efdf; }
+.hof-my__lv { position: relative; width: 178px; height: 37px; margin: 4px 0 0; }
+.hof-my__lv img { position: absolute; left: -6px; top: -6px; width: 190px; height: 49px; }
+.hof-my__rank { margin: 11px 0 0; font-family: var(--font-score); font-size: 20px; font-weight: 700; line-height: 24px; color: #fff; }
+.hof-my__total { margin: 1px 0 0; font-family: var(--font-base); font-size: 12px; font-weight: 400; line-height: 18px; color: #87aea5; }
+.hof-my__prog { width: 100%; margin-top: 29px; display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 3px; font-family: var(--font-base); font-size: 12px; line-height: 18px; color: #87aea5; }
+.hof-my__track { flex: 0 0 100%; height: 4px; background: rgba(255, 255, 255, 0.2); }
+.hof-my__track i { display: block; height: 100%; background: linear-gradient(90deg, #856128 0%, rgba(242, 192, 111, 0.7) 36%, #fff 62%, #f2c06f 100%); }
+.hof-my__cards { display: flex; flex-direction: column; gap: 24px; width: 813px; margin-top: 73px; }
+.hof-my__card {
+  position: relative; box-sizing: border-box; padding: 18px 38px 26px; border: 1px solid #2c1b10; border-radius: 15px;
+  display: flex; flex-direction: column; align-items: center;
+  background: radial-gradient(70% 90% at 50% 25%, rgba(121, 90, 61, 0.1), rgba(19, 16, 17, 0.1)), #13100f; /* 시안 #1B1818 + #0F0D0B 70% + 갈색 방사 10% */
+  font-family: var(--font-base); color: #f7eee0;
+}
+.hof-my__ct { margin: 0; line-height: 0; }
+.hof-my__ct img { height: 38px; width: auto; }
+.hof-my__sub { margin: -6px 0 0; font-size: 11px; font-weight: 500; line-height: 17px; color: #514940; }
+.hof-my__chips { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+.hof-my__card--month .hof-my__chips { margin-top: 16px; }
+.hof-my__chip {
+  height: 26px; padding: 0 13px; border: 0; border-radius: 16px; background: rgba(245, 216, 172, 0.05);
+  font-family: var(--font-base); font-size: 12px; font-weight: 700; line-height: 18px; color: #d8c6b4; cursor: pointer; transition: background-color 0.15s;
+}
+.hof-my__chip:hover { background: rgba(245, 216, 172, 0.12); }
+.hof-my__chip.is-active { background: #ebd098; color: #302114; }
+.hof-my__chip:focus-visible, .hof-my__more:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
+/* 누적데이터 */
+.hof-my__stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 151px); gap: 23px 17px; }
+.hof-my__stat {
+  height: 104px; display: flex; flex-direction: column; align-items: center; padding-top: 28px; box-sizing: border-box; gap: 3px;
+  background: url('assets/v2/hof/my/laurel.webp') center top / 119px 104px no-repeat;
+}
+.hof-my__stat-k { font-size: 12px; font-weight: 700; line-height: 18px; color: #c9c09d; }
+.hof-my__stat-v { display: flex; align-items: center; gap: 5px; font-family: var(--font-score); font-size: 18px; font-weight: 700; line-height: 24px; color: #fef5ce; white-space: nowrap; }
+.hof-my__dia { width: 4px; height: 4px; background: #c9c09d; transform: rotate(45deg); }
+/* 월별데이터 */
+.hof-my__chartbox { align-self: stretch; margin-top: 16px; border-radius: 8px; background: #1c1816; line-height: 0; }
+.hof-my__chart { width: 100%; height: auto; overflow: visible; }
+.hof-my__chart--mo { display: none; }
+.hof-my__grid line { stroke: rgba(235, 208, 152, 0.13); stroke-width: 1; }
+.hof-my__ax text { font-family: var(--font-base); font-size: 11px; font-weight: 500; fill: #bfaf9e; }
+.hof-my__line { fill: none; stroke: #66d4bf; stroke-width: 2.5; stroke-linejoin: round; }
+.hof-my__dots circle { fill: #28211b; stroke: #66d4bf; stroke-width: 2; }
+.hof-my__dots circle.is-max { fill: #66d4bf; }
+/* 크리에이터별 후원 내역·순위 */
+.hof-my__table { align-self: stretch; margin-top: 14px; border-collapse: collapse; table-layout: fixed; font-size: 13px; line-height: 19px; }
+.hof-my__table th, .hof-my__table td { padding: 0; text-align: left; font-weight: 500; border-bottom: 1px solid rgba(235, 208, 152, 0.1); white-space: nowrap; }
+.hof-my__table thead th { height: 34px; font-size: 12px; line-height: 18px; color: #bfaf9e; }
+.hof-my__table thead th:nth-child(1) { width: 128px; } .hof-my__table thead th:nth-child(2) { width: 136px; }
+.hof-my__table thead th:nth-child(4) { width: 95px; } .hof-my__table thead th:nth-child(5) { width: 106px; }
+.hof-my__table tbody th, .hof-my__table tbody td { height: 36px; }
+.hof-my__table tbody th { font-weight: 700; }
+.hof-my__table td.is-top { font-weight: 700; color: #ebd098; }
+.hof-my__table .hof-my__date { color: #bfaf9e; }
+.hof-my__bar { display: inline-block; vertical-align: middle; width: 198px; height: 6px; border-radius: 3px; background: rgba(235, 208, 152, 0.13); overflow: hidden; }
+.hof-my__bar i { display: block; width: var(--p); height: 100%; border-radius: 3px; background: #66d4bf; }
+.hof-my__pct { display: inline-block; vertical-align: middle; margin-left: 5px; font-size: 12px; line-height: 18px; color: #d4cabf; }
+/* 활동 정보 */
+.hof-my__acts { list-style: none; align-self: stretch; margin: 23px 0 0; padding: 0; display: flex; gap: 10px; }
+.hof-my__act { flex: 1; box-sizing: border-box; height: 71px; padding: 12px 16px; border-radius: 7px; background: #1c1816; display: flex; flex-direction: column; gap: 5px; }
+.hof-my__act-k { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; line-height: 18px; color: #dcd8c8; white-space: nowrap; }
+.hof-my__act-k svg { width: 14px; height: 14px; flex: none; }
+.hof-my__act-v { font-family: var(--font-score); font-size: 16px; font-weight: 700; line-height: 24px; color: #fef5ce; white-space: nowrap; }
+.hof-my__card--act .hof-my__chips { align-self: flex-start; margin-top: 26px; }
+.hof-my__posts { list-style: none; align-self: stretch; margin: 16px 0 0; padding: 0; }
+.hof-my__post { display: grid; grid-template-columns: 58px 1fr 188px; align-items: center; height: 36px; border-bottom: 1px solid rgba(235, 208, 152, 0.1); }
+.hof-my__tag { font-size: 12px; font-weight: 700; line-height: 18px; color: #ebd098; }
+.hof-my__ptitle { font-size: 13px; font-weight: 500; line-height: 19px; color: #f7eee0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hof-my__meta { display: grid; grid-template-columns: 108px 80px; font-size: 12px; font-weight: 500; line-height: 18px; color: #bfaf9e; }
+.hof-my__pcmt { text-align: right; }
+.hof-my__more { width: 148px; height: 36px; margin-top: 24px; border: 0; border-radius: 8px; background: rgba(235, 208, 152, 0.05); font-family: var(--font-base); font-size: 13px; font-weight: 700; color: #ebd098; cursor: pointer; }
+.hof-my__more:hover { background: rgba(235, 208, 152, 0.1); }
+/* 본문 873 미만 · 모바일 — 모바일 시안(390)대로 [768–872 는 구현 제안 · 시안 없음] */
+@container (max-width: 872px) {
+  .hof-my__h img { width: 193px; } /* 시안 제목 글자 34 */
+  .hof-my__user { margin-top: 38px; }
+  .hof-my__em.hof-tg__em { width: 186px; height: auto; margin: 9px 0 0; }
+  .hof-my__mod { margin-top: 9px; }
+  .hof-my__hero { width: 326px; }
+  .hof-my__prog { margin-top: 31px; }
+  .hof-my__cards { width: min(358px, calc(100% - 32px)); margin-top: 77px; }
+  .hof-my__card { padding: 16px 16px 24px; }
+  .hof-my__stats { grid-template-columns: repeat(2, 151px); margin-top: 21px; }
+  .hof-my__card--sum { padding-bottom: 30px; }
+  .hof-my__card--month { padding: 16px 13px 19px; }
+  .hof-my__chartbox { margin-top: 9px; }
+  .hof-my__chart--pc { display: none; }
+  .hof-my__chart--mo { display: block; }
+  .hof-my__table { margin-top: 23px; font-size: 13px; }
+  .hof-my__table thead th { height: 38px; font-size: 11px; line-height: 19px; }
+  .hof-my__table tbody th, .hof-my__table tbody td { height: 38px; }
+  .hof-my__table thead th:nth-child(1) { width: 19.6%; } .hof-my__table thead th:nth-child(2) { width: 21.5%; }
+  .hof-my__table thead th:nth-child(4) { width: 13.2%; } .hof-my__table thead th:nth-child(5) { width: 17.8%; }
+  .hof-my__table tbody td:nth-child(2) { font-size: 12px; }
+  .hof-my__bar { width: calc(100% - 36px); max-width: 49px; }
+  .hof-my__pct { margin-left: 2px; }
+  .hof-my__acts { gap: 7px; margin-top: 22px; }
+  .hof-my__act { padding: 12px 9px; min-width: 0; }
+  .hof-my__act-v { font-size: 14px; }
+  .hof-my__card--act .hof-my__chips { margin-top: 18px; }
+  .hof-my__posts { margin-top: 14px; }
+  .hof-my__post { grid-template-columns: 53px 1fr; height: auto; padding: 8px 0 9px; align-items: start; }
+  .hof-my__ptitle { grid-column: 2; }
+  .hof-my__meta { grid-column: 2; display: flex; gap: 8px; margin-top: 4px; }
+  .hof-my__pcmt { text-align: left; }
+  .hof-my__more { margin-top: 16px; }
+}
+@media (max-width: 767px) {
+  .hof-sec.hof-my {
+    min-height: 0; justify-content: flex-start; padding: 45px 0 9px; scroll-margin-top: calc(var(--mo-top) + 46px);
+    background: #0e0c0d url('assets/v2/hof/my/bg-mo.webp') center top / 100% auto no-repeat;
+  }
+}
+
+/* 2026-12-21 사용자 지적(태블릿에서 글자가 안 줄고 잘림): 사이트 공통 .page 최소 폭 1024 때문에 768–1023 에서 본문이 화면 밖으로 밀려 잘렸음 —
+   명예의 전당 다섯 페이지는 최소 폭을 풀고(GNB 는 820 에서도 한 줄에 들어감), 배너 글자도 화면 폭보다 넓어지지 않게(좌우 20 여백) */
+.page.page--hof { min-width: 0; }
+@media (min-width: 768px) {
+  .hof-kv__text { width: min(max(calc(100cqw * 900 / 2300), calc(100cqh * 900 / 600)), calc(100cqw - 40px)); }
+}
+/* 768–899: GNB 검색칸 최소 폭 200 이면 오른쪽 '스튜디오' 버튼이 화면 밖으로 밀려 잘림 → 140 까지 줄어들게 [구현 제안] */
+@media (min-width: 768px) and (max-width: 899px) {
+  .page--hof .nav-search { min-width: 140px; }
+}
