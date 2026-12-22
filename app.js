@@ -4183,7 +4183,7 @@ document.addEventListener("click", function (e) {
   var canvas = hero && hero.querySelector(".about-hero__fx");
   if (!canvas) return;
   function hex(h) { h = h.replace("#", ""); return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255]; }
-  var C = { bg: hex("#07070D"), line: hex("#4A92FF"), line2: hex("#4962FF"), line3: hex("#A72FC5"), multi: 1,
+  var C = { bg: hex("#191B24"), line: hex("#4A92FF"), line2: hex("#4962FF"), line3: hex("#A72FC5"), multi: 1,
     lines: 35, lineWeight: 10, depth: 6.3, hover: 10, speed: 10, drift: 5, zoom: 100,
     dir: { rotate: "auto", mirror: "none", flow: "forward", sway: "reverse" } };
   var MAX_DPR = 2, POINTER_EASE = 6, REDUCED = 0.25, DEFAULT_LINES = 24;
