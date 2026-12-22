@@ -19239,3 +19239,6 @@ button.subnav__tab {
 .about-value {
   background: linear-gradient(180deg, #000 0, var(--color-bg-100) 215px, var(--color-bg-100) calc(100% - 160px), var(--color-bg-300) 100%);
 }
+
+/* 2026-12-22 사용자 요청: 효과가 뜨기 전(로딩 중 · WebGL 없음) 시안 방사형 그라데이션이 잠깐 보여서 기본 바탕을 HarpCoil 바탕과 같은 #191B24 단색으로 */
+.about-hero { background: #191B24; }
