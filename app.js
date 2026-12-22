@@ -5109,7 +5109,7 @@ void main() {
   var box = document.querySelector(".page--hof .hof-podium__box");
   if (!box) return;
   var people = Array.prototype.slice.call(box.querySelectorAll(".hof-podium__p"));
-  if (people.length < 2) return; /* 크루랭킹은 1위만 — 회전 없음 */
+  if (people.length < 2) return;
   var info = document.getElementById("hof-podium-info");
   var nameEl = document.getElementById("hof-podium-name");
   var titleEl = document.getElementById("hof-podium-title");
@@ -5161,6 +5161,7 @@ void main() {
   var aura = Array.prototype.slice.call(document.querySelectorAll(".hof-sky__aura"));
   function light(rank) {
     box.setAttribute("data-center", rank);
+    if (aura.length < 2) return; /* 크루랭킹은 파랑 빛 하나 그대로 */
     aura.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("data-rank") === String(rank)); });
   }
 

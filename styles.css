@@ -19110,3 +19110,7 @@ button.subnav__tab {
 .hof-podium__box[data-center="2"] :is(.hof-podium__atmos, .hof-podium__beam, .hof-podium__bar) { filter: hue-rotate(-38deg) saturate(0.9); }
 .hof-podium__box[data-center="3"] :is(.hof-podium__atmos, .hof-podium__beam, .hof-podium__bar) { filter: hue-rotate(158deg); }
 .hof--crew .hof-podium__atmos { filter: blur(8px); }
+
+/* 2026-12-22 사용자 요청: 크루랭킹도 2 · 3위가 함께 돎 — 배경 · 시상대 빛은 크루 파랑 그대로(순위별 색 바꿈 없음) */
+.hof--crew .hof-podium__box[data-center] .hof-podium__atmos { filter: blur(8px); }
+.hof--crew .hof-podium__box[data-center] :is(.hof-podium__beam, .hof-podium__bar) { filter: none; }
