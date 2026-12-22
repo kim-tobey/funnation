@@ -18213,6 +18213,11 @@ button.subnav__tab {
    시안에서 글자 묶음 가운데 = 배너 가운데라 가운데 맞춤, 크기는 배경과 같은 배율(PC 는 cover 배율 — 아래 PC 블록) */
 .hof-kv__text { position: absolute; z-index: 2; inset: 0; margin: auto; width: 900px; height: auto; pointer-events: none; } /* 2026-12-21 반 픽셀 이동(translate -50%)으로 글자가 흐려져 margin auto 가운데로 */
 .hof-kv__mo { display: none; }
+/* 2026-12-22 사용자 제공 움직이는 배경(펀네이션_어워드_웹배경 2300×600 · 6초 반복, 글자 없음) — 정지 그림(kv-award-bg.webp)은 그대로 두고 위에 영상을 겹침.
+   재생 전 · 영상을 못 불러올 때 · 움직임 줄이기면 아래 정지 그림이 보임. webm(크롬 · 엣지 · 파이어폭스) → mp4(사파리) 순서.
+   크기 · 위치는 정지 그림과 같게: 기본 2300×600 가운데 위, 모바일 1380×360, PC 는 칸을 꽉 채움(cover · 가운데) */
+.hof-kv__video { position: absolute; z-index: 0; top: 0; left: 50%; width: 2300px; height: 600px; margin-left: -1150px; object-fit: cover; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .hof-kv__video { display: none; } }
 .hof-kv::before, .hof-kv::after {
   content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: 300px; pointer-events: none;
   background: linear-gradient(88.34deg, rgba(34, 15, 23, 0) 3.35%, #220f17 97.89%);
@@ -18472,6 +18477,7 @@ button.subnav__tab {
   /* 배너 0.6배(높이 360) · 좌우 어둠 60 [구현 제안] */
   .hof-kv { height: 360px; }
   .hof-kv__stage { background-size: 1380px 360px; }
+  .hof-kv__video { width: 1380px; height: 360px; margin-left: -690px; }
   .hof-kv::before, .hof-kv::after { width: 60px; }
   /* 모바일은 가로로 긴 글자 한 장 대신 쪼개서 세로로: 제목(2026 HALL OF FAME · 펀네이션 어워즈) → 12 → 부제 두 줄 [구현 제안 · 모바일 시안 없음].
      제목 글자 폭 311(화면 375 − 좌우 32), 부제 글자 15 상당(시안 22 의 0.68배) */
@@ -18533,6 +18539,7 @@ button.subnav__tab {
   /* 2026-12-18 사용자 요청: 배너 + 탭 띠 54 = 화면 높이의 50%(75% → 50% → 40% → 띠 포함 50%). 그림은 칸을 꽉 채우고(cover) 가운데 기준으로 자름 */
   .hof-kv { height: calc(50vh - 54px); }
   .hof-kv__stage { background-size: cover; background-position: center; }
+  .hof-kv__video { left: 0; width: 100%; height: 100%; margin-left: 0; object-position: center; }
   /* 글자도 배경과 같은 cover 배율 = max(폭 / 2300, 높이 / 600) */
   .hof-kv__text { width: max(calc(100cqw * 900 / 2300), calc(100cqh * 900 / 600)); }
   /* 2026-12-21 시안 69239:63254 다시 확인: 좌우 어둠(시안 300 / 2300)도 같은 배율로 줄이고 배경 그림의 실제 양끝에 붙임 —
