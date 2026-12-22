@@ -100,10 +100,10 @@
   function currentDesktopState() {
     return autoMini.matches ? autoState || "mini" : desktopState;
   }
-  // 영상 상세(watch.html · fun-watch.html) · PC 정책안내(terms.html) · PC 서비스 소개(about.html)는 LNB 를 숨겨 두고 햄버거로 본문 위에 겹쳐 엶 (펼침/접힘 저장과 무관)
+  // 영상 상세(watch.html · fun-watch.html) · PC 정책안내(terms.html)는 LNB 를 숨겨 두고 햄버거로 본문 위에 겹쳐 엶 (펼침/접힘 저장과 무관)
   var page = root.getAttribute("data-page");
   function overlay() {
-    return page === "watch" || ((page === "fun-watch" || page === "terms" || page === "about") && !mobile.matches);
+    return page === "watch" || ((page === "fun-watch" || page === "terms") && !mobile.matches);
   }
 
   function render() {
@@ -4174,383 +4174,157 @@ document.addEventListener("click", function (e) {
   input.addEventListener("input", function () { if (!input.value.trim()) run(); });
 })();
 
-/* 서비스 소개 히어로 배경 — Tunnel Square Cross (Originkit) 를 바닐라 WebGL2 로 옮김.
-   네온 패널이 붙은 사각 터널을 앞으로 달려가는 효과. 원본 기본값 그대로:
-   바탕 #030205 · 기본 #12CCEE · 강조 #FF3CE0 · 속도 3(원본 50 의 약 1/17, 콘텐츠 집중용) · 크기 100 · 밀도 30 · 빛 40 + 고급값(ADV).
-   마우스를 올리면 소실점이 살짝 따라감. WebGL2 가 없거나 셰이더가 실패하면 캔버스만 숨기고 기존 그라데이션 그대로 */
+/* 서비스 소개 히어로 배경 — HarpCoil (Originkit Full Frame Abstract) 를 바닐라 WebGL2 로 옮김 (2026-12-22 사용자 요청, 이전 Tunnel Square Cross 대신).
+   빛나는 가는 선 묶음이 고리 · S 자로 휘어 흐르는 효과. 원본 프리셋(선 35 · 굵기 10 · 깊이 6.3 · 흐름 forward · 흔들림 reverse · hover 10 · 속도 10 · drift 5)
+   그대로, 색만 펀네이션 브랜드로 — Gradient: Primary #4A92FF → Secondary #4962FF → Tertial #A72FC5, 바탕 #07070D(PC 홈 배경 끝색).
+   마우스를 올리면 선이 비켜 휘고 밝아짐. WebGL2 가 없거나 셰이더가 실패하면 캔버스만 숨기고 기존 그라데이션 그대로 */
 (function () {
   var hero = document.querySelector(".about-hero");
   var canvas = hero && hero.querySelector(".about-hero__fx");
   if (!canvas) return;
-  var MAX_DPR = 2;
+  function hex(h) { h = h.replace("#", ""); return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255]; }
+  var C = { bg: hex("#07070D"), line: hex("#4A92FF"), line2: hex("#4962FF"), line3: hex("#A72FC5"), multi: 1,
+    lines: 35, lineWeight: 10, depth: 6.3, hover: 10, speed: 10, drift: 5, zoom: 100,
+    dir: { rotate: "auto", mirror: "none", flow: "forward", sway: "reverse" } };
+  var MAX_DPR = 2, POINTER_EASE = 6, REDUCED = 0.25, DEFAULT_LINES = 24;
+  var REF_W = 736, REF_H = 1308, SEGS = 6, BAND_COUNT = 6, MAX_SQUASH = 1.2;
+  var BANDS = [
+    { knots: [-90, -90, 40, 5, 155, 95, 192, 235, 155, 400, 45, 540, -90, 650], lines: 23, pitch: 6.3, fan: 1.1, ramp: [0.5, 0.9], gain: [1, 0.34], echo: false, phase: 0 },
+    { knots: [-90, 100, 40, 195, 155, 285, 192, 425, 150, 575, 40, 695, -90, 800], lines: 20, pitch: 7, fan: 1, ramp: [0, 1], gain: [0.15, 0.1], echo: true, phase: 0 },
+    { knots: [900, -140, 635, 95, 458, 315, 384, 545, 465, 735, 650, 840, 890, 870], lines: 22, pitch: 6, fan: 1.5, ramp: [0.5, 0.85], gain: [0.9, 0.1], echo: false, phase: 2.1 },
+    { knots: [950, -40, 740, 180, 575, 400, 395, 690, 470, 940, 650, 1080, 890, 1140], lines: 20, pitch: 7, fan: 1.45, ramp: [0.4, 0.8], gain: [0.17, 0.03], echo: true, phase: 2.1 },
+    { knots: [-140, 845, 50, 835, 210, 860, 335, 935, 400, 1055, 410, 1200, 400, 1440], lines: 23, pitch: 9.3, fan: 0.73, ramp: [0.3, 0.8], gain: [0.22, 0.03], echo: false, phase: 4.2 },
+    { knots: [-160, 1075, 30, 1065, 190, 1090, 315, 1165, 380, 1285, 390, 1430, 380, 1670], lines: 22, pitch: 9.3, fan: 0.73, ramp: [0.3, 0.8], gain: [0.07, 0.03], echo: true, phase: 4.2 }
+  ];
+  var LOOK = { sigma: 0.13, tone: 2.83, loopS: 12, swayPx: 45, swayStep: 0.35, breathe: 0.06, echoLagS: 0.8,
+    flowRate: 0.25, flowWaves: 3, flowSkew: 0.015, flowPeak: 1.6, flowDip: 0.35, paletteStep: 0.33, hoverRadius: 0.25, hoverPush: 0.37, hoverGlow: 0.3 };
+  var SWAY_ENV = [0, 0.6, 0.9, 1, 0.9, 0.6, 0];
+  var L = { cp: new Float32Array(BAND_COUNT * SEGS * 8), box: new Float32Array(BAND_COUNT * 4), band: new Float32Array(BAND_COUNT * 4), shape: new Float32Array(BAND_COUNT * 4) };
+  var KX = new Float64Array(SEGS + 3), KY = new Float64Array(SEGS + 3);
 
-  function hex(h) {
-    h = h.replace("#", "");
-    return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
+  function layoutBands(W, H, time) {
+    var dir = C.dir, turns = W > H ? 1 : 0, sideways = turns % 2 === 1;
+    var cw = sideways ? REF_H : REF_W, ch = sideways ? REF_W : REF_H;
+    var sx = W / cw, sy = H / ch;
+    if (sx > sy) sy = Math.max(sy, sx / MAX_SQUASH); else sx = Math.max(sx, sy / MAX_SQUASH);
+    var z = C.zoom / 100; sx *= z; sy *= z;
+    var ox = (W - cw * sx) / 2, oy = (H - ch * sy) / 2, unit = Math.sqrt(sx * sy);
+    var w = Math.PI * 2 / LOOK.loopS, amp = C.drift / 10 * LOOK.swayPx, depthK = C.depth / 5, echoMul = Math.max(0, 2 - depthK), lineK = C.lines / DEFAULT_LINES;
+    for (var b = 0; b < BAND_COUNT; b++) {
+      var d = BANDS[b], lag = d.echo ? LOOK.echoLagS : 0, sign = dir.sway === "reverse" ? -1 : 1;
+      var t = sign * (time - lag), t0 = sign * -lag, k, s, p;
+      for (k = 0; k <= SEGS; k++) {
+        var x = d.knots[k * 2], y = d.knots[k * 2 + 1], env = SWAY_ENV[k], ph = d.phase + k * LOOK.swayStep;
+        x += amp * env * (Math.sin(w * t + ph) - Math.sin(w * t0 + ph));
+        y += amp * env * (Math.cos(w * t + ph + 1.3) - Math.cos(w * t0 + ph + 1.3));
+        var uu = x, vv = y;
+        if (turns === 1) { uu = REF_H - y; vv = x; }
+        KX[k + 1] = ox + uu * sx; KY[k + 1] = H - (oy + vv * sy);
+      }
+      KX[0] = 2 * KX[1] - KX[2]; KY[0] = 2 * KY[1] - KY[2];
+      KX[SEGS + 2] = 2 * KX[SEGS + 1] - KX[SEGS]; KY[SEGS + 2] = 2 * KY[SEGS + 1] - KY[SEGS];
+      var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (s = 0; s < SEGS; s++) {
+        var a = s + 1;
+        var pts = [KX[a], KY[a], KX[a] + (KX[a + 1] - KX[a - 1]) / 6, KY[a] + (KY[a + 1] - KY[a - 1]) / 6,
+          KX[a + 1] - (KX[a + 2] - KX[a]) / 6, KY[a + 1] - (KY[a + 2] - KY[a]) / 6, KX[a + 1], KY[a + 1]];
+        for (p = 0; p < 8; p += 2) {
+          L.cp[(b * SEGS + s) * 8 + p] = pts[p]; L.cp[(b * SEGS + s) * 8 + p + 1] = pts[p + 1];
+          minX = Math.min(minX, pts[p]); maxX = Math.max(maxX, pts[p]); minY = Math.min(minY, pts[p + 1]); maxY = Math.max(maxY, pts[p + 1]);
+        }
+      }
+      var n = Math.max(2, Math.round(d.lines * lineK));
+      var breathe = 1 + LOOK.breathe * (Math.sin(w * t + d.phase + Math.PI) - Math.sin(w * t0 + d.phase + Math.PI));
+      var gap = d.pitch * d.lines / n * unit * breathe, reach = W + H;
+      [[1, 2], [SEGS + 1, SEGS]].forEach(function (e) {
+        var dx = KX[e[0]] - KX[e[1]], dy = KY[e[0]] - KY[e[1]], len = Math.hypot(dx, dy) || 1;
+        var ex = KX[e[0]] + dx / len * reach, ey = KY[e[0]] + dy / len * reach;
+        minX = Math.min(minX, ex); maxX = Math.max(maxX, ex); minY = Math.min(minY, ey); maxY = Math.max(maxY, ey);
+      });
+      var pad = (n * 0.5 + 1) * gap * Math.max(1, d.fan);
+      L.box.set([minX - pad, minY - pad, maxX + pad, maxY + pad], b * 4);
+      var lead = d.echo ? echoMul : 1, g0 = d.gain[0] * lead, g1 = d.gain[0] * Math.pow(d.gain[1] / d.gain[0], depthK) * lead;
+      L.band.set([g0, g1, n, gap], b * 4);
+      L.shape.set([d.fan, d.ramp[0], d.ramp[1], 0], b * 4);
+    }
   }
-  var P = { bg: hex("#030205"), base: hex("#12CCEE"), accent: hex("#FF3CE0"), speed: 3 / 50, scale: 100 / 100, density: 30 / 100, glow: 40 / 100 };
-  var ADV = {
-    flySpeed: 320, periodMs: 5100, focal: 100, tunnelAspect: 100, centerX: 500, centerY: 500,
-    relief: 18, cellLength: 220, sliceCells: 8, paneLine: 6, stripChance: 30, panelBright: 130, whiteCore: 30,
-    fogNear: 40, fogFar: 180, wallLight: 10, edgeLight: 8,
-    wallColor: "#1E214E", edgeColor: "#525772",
-    pal: ["#F2E21A", "#20E070", "#2238FF", "#FF6A10", "#9A40FF", "#FF2A4A"],
-    lm: ["#F7A8F5", "#12CCEE", "#F2C21A", "#D8B8FF"],
-    rays: 30, scanlines: 12, seed: 0, grain: 0, vignette: 0, hover: 100
-  };
 
   var VERT = "#version 300 es\nin vec2 aPos;\nvoid main() { gl_Position = vec4(aPos, 0.0, 1.0); }";
-  var FRAG = `#version 300 es
-precision highp float;
-uniform vec2 uRes;
-uniform float uTime;
-uniform vec2 uMouse;
-uniform float uHover;
-uniform vec3 uBg;
-uniform vec3 uBase;
-uniform vec3 uAccent;
-uniform float uScale;
-uniform vec3 uPal[6];
-uniform vec3 uLm[4];
-uniform vec3 uWall;
-uniform vec3 uEdge;
-uniform vec4 uCam;
-uniform vec2 uVp;
-uniform vec4 uLook;
-uniform vec4 uFog;
-uniform vec4 uMisc;
-uniform vec4 uFx;
-uniform vec3 uSeed;
-out vec4 outColor;
+  var FRAG = "#version 300 es\nprecision highp float;\nuniform vec2 uRes;uniform vec2 uMouse;uniform float uHover;uniform vec3 uBg;uniform float uBgAlpha;" +
+    "uniform vec3 uLine;uniform vec3 uLine2;uniform vec3 uLine3;uniform float uMulti;uniform vec2 uFlow;uniform float uSigma;uniform float uTone;uniform vec3 uLens;" +
+    "uniform vec4 uCP[" + (BAND_COUNT * SEGS * 8 / 4) + "];uniform vec4 uBox[" + BAND_COUNT + "];uniform vec4 uBand[" + BAND_COUNT + "];uniform vec4 uShape[" + BAND_COUNT + "];out vec4 outColor;\n" +
+    "const int SEGS = " + SEGS + ";\n" +
+    "vec3 palette(float t){float p=1.0-abs(1.0-mod(t,2.0));return p<0.5?mix(uLine,uLine2,p*2.0):mix(uLine2,uLine3,p*2.0-1.0);}\n" +
+    "vec2 cp(int i){vec4 v=uCP[i>>1];return (i&1)==0?v.xy:v.zw;}\n" +
+    "void curve(int base,float T,out vec2 B,out vec2 D,out vec2 DD){int s=clamp(int(floor(T)),0,SEGS-1);float t=T-float(s);int i=base+s*4;vec2 a=cp(i),b=cp(i+1),c=cp(i+2),d=cp(i+3);float m=1.0-t;" +
+    "B=m*m*m*a+3.0*m*m*t*b+3.0*m*t*t*c+t*t*t*d;D=3.0*m*m*(b-a)+6.0*m*t*(c-b)+3.0*t*t*(d-c);DD=6.0*m*(c-2.0*b+a)+6.0*t*(d-2.0*c+b);}\n" +
+    "void main(){vec2 frag=gl_FragCoord.xy;float mn=max(min(uRes.x,uRes.y),1.0);vec2 dv=frag-uMouse*uRes;float R=uLens.x*mn;float fall=exp(-dot(dv,dv)/max(R*R,1e-4))*uHover;vec2 p=frag-dv*uLens.y*fall;" +
+    "float light=0.0;vec3 tint=vec3(0.0);\n" +
+    "for(int r=0;r<" + BAND_COUNT + ";r++){vec4 bx=uBox[r];if(p.x<bx.x||p.y<bx.y||p.x>bx.z||p.y>bx.w)continue;int base=r*SEGS*4;vec2 B,D,DD;float T=0.0;float best=1e20;" +
+    "for(int k=0;k<=SEGS*4;k++){float tk=float(k)*0.25;curve(base,tk,B,D,DD);vec2 q=B-p;float d2=dot(q,q);if(d2<best){best=d2;T=tk;}}" +
+    "for(int it=0;it<5;it++){curve(base,T,B,D,DD);vec2 q=B-p;float f=dot(q,D);float fp=dot(D,D)+dot(q,DD);fp=fp>1e-6?fp:max(dot(D,D),1e-6);T=clamp(T-clamp(f/fp,-0.5,0.5),0.0,float(SEGS));}" +
+    "curve(base,T,B,D,DD);vec2 q=p-B;float dist=(D.x*q.y-D.y*q.x)/max(length(D),1e-6);vec4 bd=uBand[r];float s=T/float(SEGS);vec4 sh=uShape[r];" +
+    "float gap=max(bd.w*mix(1.0,sh.x,smoothstep(sh.y,sh.z,s)),1e-3);float n=bd.z;float x=dist/gap+(n-1.0)*0.5;if(x<-1.0||x>n)continue;float k=clamp(floor(x+0.5),0.0,n-1.0);float f=(x-k)*gap;" +
+    "float sig0=uSigma*gap;float sig=max(sig0,0.6);float prof=exp(-0.5*f*f/(sig*sig))*(sig0/sig);float g=mix(bd.x,bd.y,s);" +
+    "float wave=0.5+0.5*cos(6.2831853*(s*" + LOOK.flowWaves.toFixed(1) + "-uFlow.y+k*" + LOOK.flowSkew + "));g*=1.0+uFlow.x*(" + LOOK.flowPeak + "*pow(wave,6.0)-" + LOOK.flowDip + ");" +
+    "float l=g*prof;light+=l;tint+=palette(s*1.5-0.2+float(r/2)*" + LOOK.paletteStep + "-uFlow.y/" + LOOK.flowWaves.toFixed(1) + ")*l;}\n" +
+    "light*=1.0+uLens.z*fall;vec3 hue=uMulti>0.5?tint/max(light,1e-5):uLine;vec3 glow=hue*(1.0-exp(-uTone*light))/(1.0-exp(-uTone));" +
+    "float a=clamp(max(uBgAlpha,max(glow.r,max(glow.g,glow.b))),0.0,1.0);vec3 rgb=1.0-(1.0-uBg*uBgAlpha)*(1.0-glow);outColor=vec4(min(rgb,vec3(a)),a);}";
 
-const float LM_WALL[4] = float[4](0.0, 3.0, 1.0, 3.0);
-const vec2 LM_POS[4] = vec2[4](vec2(0.85, 7.0), vec2(0.03, 4.0), vec2(-0.1, 10.8), vec2(0.54, 5.8));
-const vec2 LM_PANES[4] = vec2[4](vec2(1.0, 1.0), vec2(1.0, 3.0), vec2(2.0, 3.0), vec2(3.0, 3.0));
-
-vec2 gLm[4];
-float gHmax;
-float gSeed;
-
-float h3(vec3 p) {
-    p = fract(p * vec3(0.1031, 0.1030, 0.0973));
-    p += dot(p, p.yxz + 33.33);
-    return fract((p.x + p.y) * p.z);
-}
-
-vec3 palC(float k) {
-    if (k < 0.5) return uBase;
-    if (k < 1.5) return uAccent;
-    return uPal[int(clamp(k - 2.0, 0.0, 5.0))];
-}
-
-float cellH(float wall, float ci, float jp) {
-    for (int k = 0; k < 4; k++) {
-        if (wall == LM_WALL[k] && ci == gLm[k].x && jp == gLm[k].y) return gHmax;
-    }
-    float h = h3(vec3(ci, jp, wall * 17.0 + gSeed));
-    return gHmax * floor(h * 3.999) / 3.0;
-}
-
-vec2 panel(vec2 q, vec2 lo, vec2 hi, vec2 panes, float soft) {
-    vec2 c = (lo + hi) * 0.5;
-    vec2 hs = (hi - lo) * 0.5;
-    vec2 dq = abs(q - c) - hs;
-    float outside = length(max(dq, 0.0));
-    float inside = 1.0 - smoothstep(-soft, soft, max(dq.x, dq.y));
-    vec2 g = (q - lo) / max(hi - lo, vec2(1e-3)) * panes;
-    float lw = uMisc.y * 0.5;
-    float m = 1.0;
-    if (panes.x > 1.5) {
-        float dl = abs(g.x - clamp(floor(g.x + 0.5), 1.0, panes.x - 1.0)) / panes.x;
-        m *= smoothstep(lw, lw + soft, dl);
-    }
-    if (panes.y > 1.5) {
-        float dl = abs(g.y - clamp(floor(g.y + 0.5), 1.0, panes.y - 1.0)) / panes.y;
-        m *= smoothstep(lw, lw + soft, dl);
-    }
-    return vec2(inside * m, outside);
-}
-
-void main() {
-    float hov = clamp(uHover, 0.0, 1.0) * uFx.w;
-    vec2 vp = uVp + (uMouse - 0.5) * 0.08 * hov;
-    float resY = max(uRes.y, 1.0);
-    vec2 p = (gl_FragCoord.xy - vp * uRes) / resY;
-    float f = max(uCam.z, 0.05);
-    vec3 d = vec3(p / f, 1.0);
-    float csl = 0.12 * max(uScale, 0.05);
-    vec2 csv = vec2(csl, csl * max(uSeed.z, 0.2));
-    float v = max(uCam.x, 0.01);
-    float Nc = max(4.0, floor(v * uCam.y / csv.y + 0.5));
-    float P = Nc * csv.y;
-    float camZ = uTime * v;
-    float camWrap = mod(camZ, P);
-    float lap = floor(camZ / P);
-    float Rx = 1.0;
-    float Ry = max(uCam.w, 0.2);
-    gHmax = clamp(uLook.z, 0.0, 0.6) * min(Rx, Ry);
-    gSeed = uSeed.x;
-    for (int k = 0; k < 4; k++) {
-        vec2 c = floor(LM_POS[k] / csv);
-        gLm[k] = vec2(c.x, mod(c.y, Nc));
-    }
-
-    float tx = Rx / max(abs(d.x), 1e-4);
-    float ty = Ry / max(abs(d.y), 1e-4);
-    float wall;
-    float R;
-    float a;
-    float b;
-    if (tx < ty) { wall = d.x > 0.0 ? 0.0 : 1.0; R = Rx; a = abs(d.x); b = d.y; }
-    else { wall = d.y > 0.0 ? 2.0 : 3.0; R = Ry; a = abs(d.y); b = d.x; }
-    a = max(a, 1e-4);
-
-    float t0 = max((R - gHmax) / a, 0.05);
-    float t1 = R / a;
-    float sx = b >= 0.0 ? 1.0 : -1.0;
-    float bx = max(abs(b), 1e-5);
-    vec2 pos = vec2(b * t0, camWrap + t0);
-    vec2 cell = floor(pos / csv);
-    vec2 tDelta = vec2(csv.x / bx, csv.y);
-    vec2 tMax = vec2(t0 + ((cell.x + (sx > 0.0 ? 1.0 : 0.0)) * csv.x - pos.x) / (sx * bx), t0 + (cell.y + 1.0) * csv.y - pos.y);
-    float t = t0;
-    float face = 0.0;
-    float hitT = t1;
-    float hitFace = 0.0;
-    float hitH = 0.0;
-    vec2 hitCell = floor(vec2(b * t1, camWrap + t1) / csv);
-    for (int s = 0; s < 40; s++) {
-        float H = cellH(wall, cell.x, mod(cell.y, Nc));
-        if (s > 0 && R - a * t <= H) { hitT = t; hitFace = face; hitCell = cell; hitH = H; break; }
-        float tTop = (R - H) / a;
-        if (tTop <= min(tMax.x, tMax.y)) { hitT = max(tTop, t); hitFace = 0.0; hitCell = cell; hitH = H; break; }
-        if (tMax.x < tMax.y) { cell.x += sx; t = tMax.x; tMax.x += tDelta.x; face = 1.0; }
-        else { cell.y += 1.0; t = tMax.y; tMax.y += tDelta.y; face = 2.0; }
-    }
-
-    float jp = mod(hitCell.y, Nc);
-    float jg = lap * Nc + hitCell.y;
-    vec2 hp = vec2(b * hitT, camWrap + hitT);
-    float soft = clamp(hitT * max(1.0, hitT / R) / (resY * f * csv.x), 0.003, 0.4);
-    vec2 lc = clamp(hp / csv - hitCell, 0.0, 1.0);
-    float hv = hitH > 1e-4 ? clamp((R - a * hitT) / hitH, 0.0, 1.0) : 0.0;
-    vec2 q = hitFace < 0.5 ? lc : (hitFace < 1.5 ? vec2(lc.y, hv) : vec2(lc.x, hv));
-
-    float base3 = wall * 7.0 + gSeed;
-    float r1 = h3(vec3(hitCell.x, jp, base3 + 0.5 + hitFace * 31.0));
-    float r2 = h3(vec3(hitCell.x, jp, base3 + 1.5));
-    float r3 = h3(vec3(hitCell.x, jp, base3 + 2.5 + hitFace * 13.0));
-    float r4 = h3(vec3(hitCell.x, jp, base3 + 3.5 + hitFace * 13.0));
-    float sl = floor(jg / max(uMisc.x, 1.0));
-    float s1 = h3(vec3(sl, 3.0, gSeed + 9.0));
-    float s2 = h3(vec3(sl, 7.0, gSeed + 9.0));
-    float s3 = h3(vec3(sl, 11.0, gSeed + 9.0));
-    float k1 = floor(s1 * 7.999);
-    float k2 = mod(k1 + 1.0 + floor(s2 * 6.999), 8.0);
-    float k3 = floor(s3 * 7.999);
-    vec3 cA = palC(k1);
-    vec3 cB = palC(k2);
-    vec3 c = r2 < 0.47 ? cA : (r2 < 0.9 ? cB : palC(k3));
-    float bright = (0.4 + 0.8 * fract(r1 * 91.7)) * uLook.w;
-
-    float fade = pow(clamp((uFog.y - hitT) / max(uFog.y - uFog.x, 1e-3), 0.0, 1.0), 1.6);
-    float shadeF = hitFace < 0.5 ? 1.0 : (hitFace < 1.5 ? 0.55 : 0.8);
-    float edgeD = min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y));
-    vec3 col = (uWall * uFog.z + uEdge * uFog.w * (1.0 - smoothstep(0.0, 0.04 + soft, edgeD))) * shadeF * exp(-hitT * 0.55);
-
-    vec3 emis = vec3(0.0);
-    float glowW = 0.02 + 0.16 * uLook.y;
-    float glowA = 1.2 * uLook.y;
-    float lm = -1.0;
-    for (int k = 0; k < 4; k++) {
-        if (lm < 0.0 && wall == LM_WALL[k] && hitCell.x == gLm[k].x) {
-            float dj = mod(jp - gLm[k].y, Nc);
-            if (dj < 0.5) lm = float(k);
-            else if (dj < 12.5 && mod(dj, 2.0) < 0.5) lm = float(k) + 10.0;
-        }
-    }
-    if (lm >= 0.0) {
-        if (hitFace < 0.5) {
-            int k = int(mod(lm, 10.0) + 0.5);
-            bool chain = lm > 9.5;
-            vec3 lcCol = uLm[k];
-            vec2 pr = chain ? panel(q, vec2(0.3), vec2(0.7), vec2(1.0), soft) : panel(q, vec2(0.08), vec2(0.92), LM_PANES[k], soft);
-            float lb = (chain ? 0.85 : 1.3) * uLook.w;
-            vec3 core = mix(lcCol, vec3(1.0), uMisc.w * 0.5);
-            emis += core * lb * pr.x + lcCol * lb * glowA * 1.4 * exp(-pr.y / glowW) * (1.0 - pr.x);
-        }
-    } else {
-        float chance = uLook.x * (hitFace < 0.5 ? 1.0 : (hitFace < 1.5 ? 0.35 : 0.6));
-        vec3 tone = mix(c, vec3(1.0), uMisc.w * smoothstep(0.9, 1.5, bright));
-        if (r1 < chance) {
-            vec2 lo = vec2(0.06 + 0.24 * r3, 0.06 + 0.24 * fract(r3 * 7.13));
-            vec2 hi = vec2(0.94 - 0.24 * r4, 0.94 - 0.24 * fract(r4 * 5.71));
-            vec2 panes = vec2(1.0 + floor(fract(r3 * 13.7) * 3.0), 1.0 + floor(fract(r4 * 17.3) * 3.0));
-            vec2 pr = panel(q, lo, hi, panes, soft);
-            emis += tone * bright * pr.x + c * bright * glowA * exp(-pr.y / glowW) * (1.0 - pr.x);
-        }
-        float rs = h3(vec3(hitCell.x, floor(jp / 3.0), wall * 5.0 + gSeed + 50.0 + hitFace * 3.0));
-        if (rs < uMisc.z) {
-            vec3 sc = rs < uMisc.z * 0.5 ? cA : cB;
-            float sd = hitFace < 0.5 ? abs(q.x - 0.06) : abs(q.y - 0.94);
-            float sm = 1.0 - smoothstep(0.04, 0.04 + soft, sd);
-            emis += sc * uLook.w * (sm + glowA * 0.8 * exp(-max(sd - 0.04, 0.0) / glowW) * (1.0 - sm));
-        }
-    }
-    col += emis * fade;
-
-    {
-        float lz = (gLm[0].y + 0.5) * csv.y - camWrap;
-        if (lz < 0.4) lz += P;
-        float lw = (floor(LM_POS[0].x / csv.x) + 0.5) * csv.x;
-        vec2 sp = vec2(Rx - gHmax, lw) * f / lz;
-        float hs = 0.42 * csv.x * f / lz;
-        vec2 qq = p - sp - vec2(hs);
-        float L = 10.0 * hs;
-        float rays = 0.0;
-        for (int k = 0; k < 5; k++) {
-            float ang = radians(26.0 + 9.0 * float(k));
-            vec2 dr = vec2(cos(ang), sin(ang));
-            float al = dot(qq, dr);
-            float cr = abs(qq.x * dr.y - qq.y * dr.x);
-            rays += step(0.0, al) * (1.0 - smoothstep(0.0, L, al)) * (1.0 - smoothstep(0.0, 1.5 / resY, cr));
-        }
-        float lf = pow(clamp((uFog.y - lz) / max(uFog.y - uFog.x, 1e-3), 0.0, 1.0), 1.6);
-        col += uLm[0] * rays * uSeed.y * lf;
-    }
-
-    col = uBg + col;
-    vec2 uv = gl_FragCoord.xy / max(uRes, vec2(1.0));
-    col *= 1.0 - uFx.z * step(mod(gl_FragCoord.x, 7.0), 1.0);
-    float vg = smoothstep(0.3, 0.95, length((uv - 0.5) * vec2(uRes.x / resY, 1.0)));
-    col *= 1.0 - uFx.y * vg;
-    col += (h3(vec3(gl_FragCoord.xy, floor(uTime * 24.0))) - 0.5) * uFx.x * 0.25;
-    outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
-}`;
-
-  var gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
-  function fail(msg, log) {
-    if (msg) console.error("TunnelSquareCross " + msg, log || "");
-    canvas.hidden = true;
+  var gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error("HarpCoil", gl.getShaderInfoLog(s)); return null; } return s; }
+  var prog = null;
+  if (gl) {
+    var vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+    if (vs && fs) { prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null; }
   }
-  if (!gl) return fail();
-  function compile(type, src) {
-    var sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      fail("shader:", gl.getShaderInfoLog(sh));
-      return null;
-    }
-    return sh;
-  }
-  var vs = compile(gl.VERTEX_SHADER, VERT);
-  var fs = compile(gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return;
-  var prog = gl.createProgram();
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return fail("link:", gl.getProgramInfoLog(prog));
+  if (!prog) { canvas.hidden = true; return; }
   gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  var aPos = gl.getAttribLocation(prog, "aPos");
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-  var locs = {};
-  function u(name) {
-    if (!(name in locs)) locs[name] = gl.getUniformLocation(prog, name);
-    return locs[name];
-  }
-
-  // 바뀌지 않는 값은 한 번만 넘김 (원본 effectUniforms 와 같은 환산)
-  var A = ADV;
-  var fogNear = A.fogNear / 10, fogFar = Math.max(fogNear + 1, A.fogFar / 10);
-  gl.uniform3fv(u("uBg"), P.bg);
-  gl.uniform3fv(u("uBase"), P.base);
-  gl.uniform3fv(u("uAccent"), P.accent);
-  gl.uniform1f(u("uScale"), P.scale);
-  gl.uniform4f(u("uCam"), A.flySpeed / 100, A.periodMs / 1000, A.focal / 100, A.tunnelAspect / 100);
-  gl.uniform2f(u("uVp"), A.centerX / 1000, 1 - A.centerY / 1000);
-  gl.uniform4f(u("uLook"), P.density, P.glow, A.relief / 100, A.panelBright / 100);
-  gl.uniform4f(u("uFog"), fogNear, fogFar, A.wallLight / 100, A.edgeLight / 100);
-  gl.uniform4f(u("uMisc"), A.sliceCells, A.paneLine / 100, A.stripChance / 100, A.whiteCore / 100);
-  gl.uniform4f(u("uFx"), A.grain / 100, A.vignette / 100, A.scanlines / 100, A.hover / 50);
-  gl.uniform3f(u("uSeed"), A.seed, A.rays / 100, A.cellLength / 100);
-  gl.uniform3fv(u("uPal"), new Float32Array([].concat.apply([], A.pal.map(hex))));
-  gl.uniform3fv(u("uLm"), new Float32Array([].concat.apply([], A.lm.map(hex))));
-  gl.uniform3fv(u("uWall"), hex(A.wallColor));
-  gl.uniform3fv(u("uEdge"), hex(A.edgeColor));
+  var loc = gl.getAttribLocation(prog, "aPos"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var cache = {}; function u(n) { if (!(n in cache)) cache[n] = gl.getUniformLocation(prog, n); return cache[n]; }
+  gl.uniform3f(u("uLens"), LOOK.hoverRadius, LOOK.hoverPush, LOOK.hoverGlow);
+  gl.uniform1f(u("uTone"), LOOK.tone);
+  gl.uniform3fv(u("uBg"), C.bg); gl.uniform1f(u("uBgAlpha"), 1);
+  gl.uniform3fv(u("uLine"), C.line); gl.uniform3fv(u("uLine2"), C.line2); gl.uniform3fv(u("uLine3"), C.line3);
+  gl.uniform1f(u("uMulti"), C.multi);
+  gl.uniform1f(u("uSigma"), LOOK.sigma * (C.lineWeight / 5));
   hero.classList.add("about-hero--fx");
 
-  // 포인터 — 캔버스는 글자 · 버튼 뒤에 있어 히어로 전체에서 받음 (y 는 아래 기준)
   var mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5, over = 0, hov = 0;
-  function track(e) {
-    var r = canvas.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0) return;
-    tx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    ty = Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height));
-    over = 1;
-  }
-  function leave() { over = 0; }
-  hero.addEventListener("pointermove", track);
-  hero.addEventListener("pointerleave", leave);
-  hero.addEventListener("pointercancel", leave);
+  hero.addEventListener("pointermove", function (e) {
+    var r = canvas.getBoundingClientRect(); if (r.width <= 0 || r.height <= 0) return;
+    tx = (e.clientX - r.left) / r.width; ty = 1 - (e.clientY - r.top) / r.height; over = 1;
+  });
+  hero.addEventListener("pointerleave", function () { over = 0; });
 
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var raf = 0, last = performance.now(), clock = 0, visible = true;
-
+  var wrap = LOOK.loopS * 300, flowWrap = 2 * LOOK.flowWaves, clock = 0, flowPhase = 0, raf = 0, last = -1, visible = true;
   function frame(now) {
-    var dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    clock = (clock + dt * P.speed) % 3600;
-    var k = 1 - Math.exp(-dt * 6);
-    mx += (tx - mx) * k;
-    my += (ty - my) * k;
-    hov += (over - hov) * k;
-
+    var dt = last < 0 ? 0 : Math.min((now - last) / 1000, 1 / 20); last = now;
+    var step = dt * (C.speed / 5) * (reduced ? REDUCED : 1);
+    clock = (clock + step) % wrap;
+    flowPhase = (flowPhase + step * LOOK.flowRate + flowWrap) % flowWrap;
+    var k = 1 - Math.exp(-dt * POINTER_EASE);
+    mx += (tx - mx) * k; my += (ty - my) * k; hov += (over - hov) * k;
     var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    var bw = Math.max(1, Math.round(canvas.clientWidth * dpr));
-    var bh = Math.max(1, Math.round(canvas.clientHeight * dpr));
-    if (canvas.width !== bw || canvas.height !== bh) {
-      canvas.width = bw;
-      canvas.height = bh;
-    }
+    var bw = Math.max(1, Math.round(canvas.clientWidth * dpr)), bh = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+    layoutBands(bw, bh, clock);
     gl.viewport(0, 0, bw, bh);
-    gl.uniform2f(u("uRes"), bw, bh);
-    gl.uniform1f(u("uTime"), clock);
-    gl.uniform2f(u("uMouse"), mx, my);
-    gl.uniform1f(u("uHover"), hov);
+    gl.uniform2f(u("uRes"), bw, bh); gl.uniform2f(u("uMouse"), mx, my);
+    gl.uniform1f(u("uHover"), hov * (C.hover / 5));
+    gl.uniform2f(u("uFlow"), 1, flowPhase);
+    gl.uniform4fv(u("uCP"), L.cp); gl.uniform4fv(u("uBox"), L.box); gl.uniform4fv(u("uBand"), L.band); gl.uniform4fv(u("uShape"), L.shape);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    raf = visible && !reduced && !document.hidden ? requestAnimationFrame(frame) : 0;
+    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
   }
-  // 화면 밖이거나 탭이 숨겨지면 멈춤
-  function resume() {
-    if (raf || !visible || reduced || document.hidden) return;
-    last = performance.now();
-    raf = requestAnimationFrame(frame);
-  }
-  function pause() {
-    cancelAnimationFrame(raf);
-    raf = 0;
-  }
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
-      visible ? resume() : pause();
-    }).observe(hero);
-  }
-  document.addEventListener("visibilitychange", function () {
-    document.hidden ? pause() : resume();
-  });
-  // 움직임 줄이기 설정이면 정지된 한 프레임만
-  if (reduced) {
-    frame(performance.now());
-    window.addEventListener("resize", function () { frame(performance.now()); });
-  } else {
-    resume();
-  }
+  function resume() { if (raf || !visible || document.hidden) return; last = -1; raf = requestAnimationFrame(frame); }
+  function pause() { cancelAnimationFrame(raf); raf = 0; }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? resume() : pause(); }).observe(hero);
+  document.addEventListener("visibilitychange", function () { document.hidden ? pause() : resume(); });
+  resume();
 })();
 
 /* 펀네이션 영상 상세 — 시그니처 전체보기 (67427:82312) · 선택한 시그니처 (67427:80726 · 67427:81516).
