@@ -19162,3 +19162,14 @@ button.subnav__tab {
   .page--hof .hof-sec-title--all { margin-bottom: 12px; }
   .page--hof .hof-cards { row-gap: 28px; }
 }
+
+/* 2026-12-22 사용자 지적(모바일 탭 색이 안 바뀜): 모바일 탭 띠도 PC 와 같은 색 — 선택 금빛 그라데이션(시안 69240:66550),
+   비선택 #4C4C4C · 띠 바탕 #272221. 크기(높이 46 · Medium 15/20)는 모바일 시안 그대로 */
+@media (max-width: 767px) {
+  .page--hof .hof-kv__tab { color: #4c4c4c; }
+  .page--hof .hof-kv__tab.is-active {
+    color: transparent;
+    background-image: linear-gradient(115deg, #fff0d1 0%, #a28047 10%, #e2c491 50%, #f5deb4 66%, #ffebc7 80%, #fff5dc 100%);
+    background-size: 100% 20px;
+  }
+}
