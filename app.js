@@ -5161,7 +5161,7 @@ void main() {
   var aura = Array.prototype.slice.call(document.querySelectorAll(".hof-sky__aura"));
   function light(rank) {
     box.setAttribute("data-center", rank);
-    if (aura.length < 2) return; /* 크루랭킹은 파랑 빛 하나 그대로 */
+    var board = box.closest(".hof-board"); if (board) board.setAttribute("data-center", rank);
     aura.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("data-rank") === String(rank)); });
   }
 

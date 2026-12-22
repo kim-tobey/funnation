@@ -19112,8 +19112,6 @@ button.subnav__tab {
 .hof--crew .hof-podium__atmos { filter: blur(8px); }
 
 /* 2026-12-22 사용자 요청: 크루랭킹도 2 · 3위가 함께 돎 — 배경 · 시상대 빛은 크루 파랑 그대로(순위별 색 바꿈 없음) */
-.hof--crew .hof-podium__box[data-center] .hof-podium__atmos { filter: blur(8px); }
-.hof--crew .hof-podium__box[data-center] :is(.hof-podium__beam, .hof-podium__bar) { filter: none; }
 
 /* 2026-12-22 시안(69045:95481 · 크루 같은 자리): TOP 4~10 · TOP 11~ 섹션 제목 — 고든부리 금빛 글자 + 위아래 장식 선, 그림 273×82(4배 sec-top4 · sec-top11.webp).
    제목 → 카드 40 · 제목 → 목록 상자 12(시안 간격), 리더 보드 · 크루랭킹 공통 */
@@ -19124,3 +19122,33 @@ button.subnav__tab {
   .hof-sec-title { width: 191px; margin-bottom: 24px; }
   .hof-sec-title--all { margin-bottom: 8px; }
 }
+
+/* 2026-12-22 사용자 요청(참고 파일 '명예의 전당 (2).html' lighting): 1 · 2 · 3위가 가운데로 올 때 색이 같이 바뀜 — 리더 보드 · 크루랭킹 공통.
+   배경 빛 = 참고 값(1위 165,19,44 · 2위 161,25,130 · 3위 24,148,109, 크루 1위는 파랑 그대로), 시상대 빛(넓은 빛 · 빛줄기 · 바닥 막대)은 색 돌림,
+   별가루도 순위 색으로 물듦(1위 #FFC1CE · 2위 #FFD5F6 · 3위 #BEFBEA, 크루 1위 #CFE3FF) — 별 그림을 가면(mask)으로 쓰고 바탕색을 0.85초에 바꿈 */
+.hof-sky__aura[data-rank="1"] { --rgb: 165, 19, 44; }
+.hof-sky__aura[data-rank="2"] { --rgb: 161, 25, 130; }
+.hof-sky__aura[data-rank="3"] { --rgb: 24, 148, 109; }
+.hof--crew .hof-sky__aura[data-rank="1"] { --rgb: 95, 162, 255; }
+.hof--crew .hof-sky__aura[data-rank="2"] { --rgb: 161, 25, 130; }
+.hof--crew .hof-sky__aura[data-rank="3"] { --rgb: 24, 148, 109; }
+.hof-sky__dust {
+  --dust-img: url("assets/v2/hof/lb-stars-pc.svg"); --dust-size: 1252px 928px;
+  background: #ffc1ce;
+  -webkit-mask: var(--dust-img) center top / var(--dust-size) repeat-y;
+          mask: var(--dust-img) center top / var(--dust-size) repeat-y;
+  transition: background-color 0.85s;
+}
+@media (min-width: 1800px) { .hof-sky__dust { --dust-img: url("assets/v2/hof/lb-stars-wide.svg"); --dust-size: 2300px 928px; } }
+@media (max-width: 767px) { .hof-sky__dust { --dust-img: url("assets/v2/hof/lb-stars-mo.svg"); --dust-size: 100% auto; } }
+.hof--crew .hof-sky__dust { background-color: #cfe3ff; }
+.hof-board[data-center="2"] .hof-sky__dust { background-color: #ffd5f6; }
+.hof-board[data-center="3"] .hof-sky__dust { background-color: #befbea; }
+.hof-podium__box[data-center="2"] :is(.hof-podium__atmos, .hof-podium__beam, .hof-podium__bar) { filter: hue-rotate(-45deg); }
+.hof-podium__box[data-center="3"] :is(.hof-podium__atmos, .hof-podium__beam, .hof-podium__bar) { filter: hue-rotate(150deg); }
+.hof--crew .hof-podium__atmos { filter: blur(8px); }
+.hof--crew .hof-podium__box[data-center="2"] .hof-podium__atmos { filter: blur(8px) hue-rotate(105deg); }
+.hof--crew .hof-podium__box[data-center="2"] :is(.hof-podium__beam, .hof-podium__bar) { filter: hue-rotate(105deg); }
+.hof--crew .hof-podium__box[data-center="3"] .hof-podium__atmos { filter: blur(8px) hue-rotate(-55deg); }
+.hof--crew .hof-podium__box[data-center="3"] :is(.hof-podium__beam, .hof-podium__bar) { filter: hue-rotate(-55deg); }
+.hof--crew .hof-podium__atmos { transition: filter 0.85s; }
