@@ -396,6 +396,9 @@
           <a class="hof-kv__tab" href="hall-of-fame-my.html">나의 랭킹</a>
         </nav>
 
+        <!-- 2026-12-22: 순위 영역 공통 배경 — 화면에 붙어 있고 TOP 3 를 지나 내려갈수록 색 빛은 흐려지고 반짝임은 회색으로 (참고: 명예의 전당 (2).html) -->
+        <div class="hof-board">
+          <div class="hof-sky" aria-hidden="true"><div class="hof-sky__auras"><div class="hof-sky__aura is-on" data-rank="1"></div><div class="hof-sky__aura" data-rank="2"></div><div class="hof-sky__aura" data-rank="3"></div></div><div class="hof-sky__dust"></div></div>
         <!-- 가장 빛나는 후원자 TOP 3 (69045:97663) -->
         <section class="hof-sec hof-top3" id="hof-top3" aria-label="가장 빛나는 후원자 TOP 3" data-node-id="69045:97663">
           <img class="hof-top3__spark" src="assets/v2/hof/lb-spark.webp" width="1660" height="911" alt="" aria-hidden="true">
@@ -428,6 +431,7 @@
                 <span class="hof-podium__ring"><img class="hof-fill" src="assets/v2/hof/ring-1.svg" alt="" style="--t:-20.22%;--r:-17.14%;--b:-14.44%;--l:-17.14%"></span>
                 <img class="hof-podium__av" src="assets/v2/hof/av-1.webp" alt="">
                 <span class="hof-podium__badge">1st</span>
+                <span class="hof-podium__crown" aria-hidden="true"><img class="hof-fill" src="assets/v2/hof/crown.svg" alt="" style="--t:-71.5%;--r:-61.29%;--b:-51.07%;--l:-61.29%"></span>
               </button>
               <button class="hof-podium__p" type="button" data-rank="2" data-slot="left" data-name="별하늘공주" data-title="마스터 프라임" data-xp="24.85억 XP" aria-label="2위 별하늘공주">
                 <span class="hof-podium__ring"><img class="hof-fill" src="assets/v2/hof/ring-2.svg" alt="" style="--t:-13.61%;--r:-11.54%;--b:-9.72%;--l:-11.54%"></span>
@@ -439,7 +443,6 @@
                 <img class="hof-podium__av" src="assets/v2/hof/av-3.webp" alt="">
                 <span class="hof-podium__badge">3rd</span>
               </button>
-              <span class="hof-podium__crown"><img class="hof-fill" src="assets/v2/hof/crown.svg" alt="" style="--t:-71.5%;--r:-61.29%;--b:-51.07%;--l:-61.29%"></span>
             </div>
           </div>
         </section>
@@ -566,6 +569,7 @@
             <button class="hof-more" type="button" id="hof-more">더 보기 <span id="hof-more-count">20 / 100</span></button>
           </div>
         </section>
+        </div>
 
       </div>
 

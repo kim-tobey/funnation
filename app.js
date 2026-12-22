@@ -5121,6 +5121,7 @@ void main() {
   var timer = null, hover = false, visible = true, swapT = null;
 
   function center() { return people.filter(function (p) { return p.dataset.slot === "center"; })[0]; }
+
   function showInfo(p) {
     clearTimeout(swapT);
     var apply = function () {
@@ -5134,11 +5135,55 @@ void main() {
     info.classList.add("is-swap");
     swapT = setTimeout(apply, 300);
   }
-  function step(times) {
-    for (var i = 0; i < times; i++) people.forEach(function (p) { p.dataset.slot = NEXT[p.dataset.slot]; });
-    people.forEach(function (p) { p.setAttribute("aria-pressed", p.dataset.slot === "center" ? "true" : "false"); });
-    showInfo(center());
+
+  /* 2026-12-22 QA: 빙빙 도는 회전 — 예전엔 CSS 가 자리끼리 곧장 이어 옮겨서 한쪽 방향에서는 사람이 서로 엇갈려 지나갔음.
+     이제 각자 원 위 각도(가운데 0 · 오른쪽 120 · 뒤 180 · 왼쪽 240)를 가지고 같은 방향으로 함께 돎 — 왼쪽 ↔ 오른쪽으로 갈 때는
+     가운데 뒤(작게 · 위로)를 지나감. 자동 · 왼쪽 누름 = +120(왼쪽이 가운데로), 오른쪽 누름 = −120(오른쪽이 가운데로) */
+  /* 2026-12-22 사용자 요청(참고 파일 '명예의 전당 (2).html'): 세 자리(가운데 · 왼쪽 · 오른쪽 시안 값)를 지나는 **한 타원** 위를 같이 돎.
+     각도 θ: 0 = 가운데, 120 = 오른쪽, 240 = 왼쪽, 사이는 타원(뒤로 갈수록 작고 위로) — 참고 파일과 같은 식 */
+  var F = [0, 0, 1], L = [-175.42, -12.31, 0.66916], R = [240.04, -45.39, 0.507];
+  var SLOT_ANGLE = { center: 0, right: 120, left: 240 };
+  var ANGLE_SLOT = { 0: "center", 120: "right", 240: "left" };
+  var angle = people.map(function (p) { return SLOT_ANGLE[p.dataset.slot]; });
+  var raf = null;
+  function place(i, a) {
+    var t = a * Math.PI / 180, c = Math.cos(t) - 1, sn = Math.sin(t);
+    var v = F.map(function (f, k) {
+      var mid = (L[k] + R[k]) / 2;
+      return f + (f - mid) * 2 / 3 * c + (R[k] - L[k]) / Math.sqrt(3) * sn;
+    });
+    people[i].style.transform = "translate(" + v[0].toFixed(2) + "px, " + v[1].toFixed(2) + "px) scale(" + v[2].toFixed(4) + ")";
+    people[i].style.zIndex = String(Math.round(v[2] * 100));
   }
+  box.classList.add("is-orbit");
+  people.forEach(function (p, i) { place(i, angle[i]); });
+
+  var aura = Array.prototype.slice.call(document.querySelectorAll(".hof-sky__aura"));
+  function light(rank) {
+    box.setAttribute("data-center", rank);
+    aura.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("data-rank") === String(rank)); });
+  }
+
+  function turn(dir) { /* dir = +1 · −1 (120도씩) */
+    if (raf) cancelAnimationFrame(raf);
+    var from = angle.map(function (a) { return Math.round(a / 120) * 120; });
+    var to = from.map(function (a) { return a + dir * 120; });
+    people.forEach(function (p, i) { p.dataset.slot = ANGLE_SLOT[((to[i] % 360) + 360) % 360]; });
+    people.forEach(function (p) { p.setAttribute("aria-pressed", p.dataset.slot === "center" ? "true" : "false"); });
+    var c = center();
+    showInfo(c); light(c.dataset.rank);
+    var t0 = performance.now(), DUR = reduce ? 0 : 750; /* 참고 파일: 0.75초 · smoothstep */
+    (function tick(now) {
+      var u = DUR ? Math.min(1, (now - t0) / DUR) : 1;
+      var e = u * u * (3 - 2 * u);
+      angle = from.map(function (a, i) { return a + (to[i] - a) * e; });
+      people.forEach(function (p, i) { place(i, angle[i]); });
+      raf = u < 1 ? requestAnimationFrame(tick) : null;
+      if (!raf) angle = to.map(function (a) { return ((a % 360) + 360) % 360; });
+    })(t0);
+  }
+  function step(times) { turn(times === 2 ? -1 : 1); }
+  light(center().dataset.rank);
   function stop() { clearInterval(timer); timer = null; }
   function start() {
     stop();
@@ -5400,6 +5445,9 @@ void main() {
   if (!chips.length) return;
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
+      /* 2026-12-22 QA: 판 높이가 바뀌면 브라우저 스크롤 고정(scroll anchoring) · 세로 가운데 정렬 때문에 화면이 아래로 튀어
+         집계 예정 버전에서 보상 미리보기가 먼저 보였음 — 누른 칩이 화면에서 같은 자리에 있도록 되돌림 */
+      var before = c.getBoundingClientRect().top;
       chips.forEach(function (o) {
         var on = o === c;
         o.classList.toggle("is-active", on);
@@ -5407,6 +5455,8 @@ void main() {
         var p = document.getElementById(o.getAttribute("aria-controls"));
         if (p) p.hidden = !on;
       });
+      var fix = function () { var d = c.getBoundingClientRect().top - before; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" }); };
+      fix(); requestAnimationFrame(fix);
     });
   });
 })();
@@ -5430,4 +5480,25 @@ void main() {
       });
     });
   });
+})();
+
+/* ===== 명예의 전당 리더 보드 · 크루랭킹 — 순위 영역 배경이 아래로 내릴 때 자연스럽게 바뀜 (2026-12-22) =====
+   --hof-sky-t: TOP 3 섹션 위가 고정 탭 띠(PC 54 · 모바일 앱바 + 탭 띠) 아래에 닿을 때 0, 거기서 TOP 3 높이만큼 더 내려가면 1.
+   styles.css 끝 .hof-sky 가 이 값으로 색 빛을 흐리고 반짝임을 회색으로 */
+(function () {
+  var board = document.querySelector(".hof-board");
+  var top3 = board && board.querySelector(".hof-top3");
+  if (!top3) return;
+  var tabs = document.querySelector(".hof-kv__tabs");
+  var last = -1;
+  function update() {
+    var line = tabs ? Math.max(0, tabs.getBoundingClientRect().bottom) : 0;
+    var r = top3.getBoundingClientRect();
+    var t = (line - r.top) / Math.max(1, r.height);
+    t = Math.round(Math.max(0, Math.min(1, t)) * 1000) / 1000;
+    if (t !== last) { last = t; board.style.setProperty("--hof-sky-t", t); }
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 })();
