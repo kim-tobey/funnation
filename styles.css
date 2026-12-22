@@ -19114,3 +19114,13 @@ button.subnav__tab {
 /* 2026-12-22 사용자 요청: 크루랭킹도 2 · 3위가 함께 돎 — 배경 · 시상대 빛은 크루 파랑 그대로(순위별 색 바꿈 없음) */
 .hof--crew .hof-podium__box[data-center] .hof-podium__atmos { filter: blur(8px); }
 .hof--crew .hof-podium__box[data-center] :is(.hof-podium__beam, .hof-podium__bar) { filter: none; }
+
+/* 2026-12-22 시안(69045:95481 · 크루 같은 자리): TOP 4~10 · TOP 11~ 섹션 제목 — 고든부리 금빛 글자 + 위아래 장식 선, 그림 273×82(4배 sec-top4 · sec-top11.webp).
+   제목 → 카드 40 · 제목 → 목록 상자 12(시안 간격), 리더 보드 · 크루랭킹 공통 */
+.hof-sec-title { margin: 0 auto 40px; width: 273px; line-height: 0; position: relative; z-index: 1; }
+.hof-sec-title img { display: block; width: 100%; height: auto; }
+.hof-sec-title--all { margin-bottom: 12px; }
+@media (max-width: 767px) {
+  .hof-sec-title { width: 191px; margin-bottom: 24px; }
+  .hof-sec-title--all { margin-bottom: 8px; }
+}
