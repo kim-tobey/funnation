@@ -4963,7 +4963,7 @@ document.addEventListener("click", function (e) {
   function start() {
     stop();
     if (reduce || hover || !visible || document.hidden) return;
-    timer = setInterval(function () { step(1); }, 4000);
+    timer = setInterval(function () { if (!document.querySelector(".hofp:not([hidden])")) step(1); }, 4000); /* 프로필 팝업이 열려 있으면 돌지 않음 */
   }
 
   people.forEach(function (p) {
@@ -4971,9 +4971,12 @@ document.addEventListener("click", function (e) {
     p.addEventListener("click", function () {
       if (p.dataset.slot === "left") step(1);
       else if (p.dataset.slot === "right") step(2);
+      else if (!raf && window.HofProfile) window.HofProfile.open(p); /* 맨 앞에 와 있을 때만 프로필 팝업(2026-12-23) — 돌아오는 중이면 열지 않음 */
       start();
     });
   });
+  /* 가운데 이름을 눌러도 그 사람 팝업 */
+  nameEl.addEventListener("click", function () { if (!raf && window.HofProfile) window.HofProfile.open(center()); });
   box.addEventListener("mouseenter", function () { hover = true; stop(); });
   box.addEventListener("mouseleave", function () { hover = false; start(); });
   box.addEventListener("focusin", function () { hover = true; stop(); });
@@ -5276,4 +5279,159 @@ document.addEventListener("click", function (e) {
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
   update();
+})();
+
+/* 명예의 전당 · 회원 프로필 팝업 (2026-12-23 사용자 요청, Figma PC 69307:63098 · 모바일 69307:64123) — 리더 보드 · 크루랭킹.
+   TOP 4~10 · 전체 랭킹은 사진 · 이름, TOP 3 는 맨 앞(가운데)에 왔을 때만(위 회전 코드가 HofProfile.open 을 부름).
+   이름 · 사진 · 칭호 · 누적 XP · 누적 순위는 누른 사람 것, 나머지(이번 달 · 이번 주 순위 · 가입 · 후원 횟수 · 대표 크리에이터)는 샘플 [서버 연동 전].
+   닫기: × · 바깥(딤) · Esc */
+(function () {
+  var page = document.querySelector(".page--hof");
+  if (!page || !page.querySelector(".hof-podium, .hof-card, .hof-row")) return;
+
+  /* 엠블럼 = 칭호 갤러리와 같은 그림 · 영상(위치 · 크기 값도 같음) */
+  var EM = {
+    21: ["6.85%", "-1.29%", "86.61%"], 18: ["-5.38%", "-0.79%", "112.13%"],
+    17: ["-17.11%", "-17.57%", "135.89%"], 16: ["-17.37%", "-17.13%", "135.97%"],
+    15: ["-17.21%", "-17.13%", "136.06%"], 14: ["-16.84%", "-16.76%", "135.03%"]
+  };
+  /* 전체 랭킹 줄에는 칭호 이름이 없어 칭호 갤러리의 XP 구간으로 정함: 시작 XP(억) · 이름 · 엠블럼 · 다음 칭호 · 다음 시작 XP */
+  var NOBLESSE = [[7, "노블레스 1", 17, "프라임 3", 10], [5, "노블레스 2", 16, "노블레스 1", 7], [3, "노블레스 3", 15, "노블레스 2", 5], [0, "노블레스 4", 14, "노블레스 3", 3]];
+  var CREATORS = ["도토리방", "청춘로그", "리온TV", "새벽결재", "펀상사", "달빛라디오", "유나봄", "모닝콜", "겨울노래"];
+
+  var ua = navigator.userAgent;
+  var safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox|FxiOS|CriOS/.test(ua); /* webm 투명 미지원 */
+  var webm = !safari && !!document.createElement("video").canPlayType('video/webm; codecs="vp9"');
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var root, box, opener = null;
+
+  function $(k) { return root.querySelector("[data-p='" + k + "']"); }
+  function build() {
+    root = document.createElement("div");
+    root.className = "hofp";
+    root.hidden = true;
+    root.setAttribute("role", "dialog");
+    root.setAttribute("aria-modal", "true");
+    root.setAttribute("aria-labelledby", "hofp-name");
+    root.innerHTML =
+      '<div class="hofp__box" tabindex="-1">' +
+        '<div class="hofp__head">' +
+          '<div class="hofp__ring"><img class="hofp__av" data-p="av" alt=""></div>' +
+          '<div class="hofp__em" data-p="em"><img alt=""><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video></div>' +
+          '<div class="hofp__text"><p class="hofp__title" data-p="title"></p><h2 class="hofp__name" id="hofp-name" data-p="name"></h2>' +
+          '<p class="hofp__rank" data-p="rank"></p><p class="hofp__since" data-p="since"></p></div>' +
+          '<button class="hofp__close" type="button" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>' +
+        '</div>' +
+        '<div class="hofp__body">' +
+          '<div class="hofp__stats"><dl class="hofp__cols"><div><dt>누적 XP</dt><dd data-p="xp"></dd></div><div><dt>이번 달 순위</dt><dd data-p="month"></dd></div><div><dt>이번 주 순위</dt><dd data-p="week"></dd></div></dl>' +
+          '<div class="hofp__goal"><div class="hofp__goal-row"><span data-p="next"></span><span data-p="left"></span></div><div class="hofp__bar"><span data-p="bar"></span></div></div></div>' +
+          '<p class="hofp__top">대표 후원 크리에이터 <span>TOP 3</span></p><ol class="hofp__creators" data-p="creators"></ol>' +
+          '<a class="hofp__go" href="station.html"><img src="assets/v2/hof/pop/house.svg" width="16" height="16" alt="">개인방송국 가기</a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(root);
+    box = root.querySelector(".hofp__box");
+    /* 팝업 안에서 눌러 끌다가 바깥에서 뗀 경우는 닫지 않게 누른 곳도 확인 */
+    var downOut = false;
+    root.addEventListener("pointerdown", function (e) { downOut = e.target === root; });
+    root.addEventListener("click", function (e) { if ((e.target === root && downOut) || e.target.closest(".hofp__close")) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (root.hidden) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      var f = root.querySelectorAll("button, a[href]"), first = f[0], last = f[f.length - 1], a = document.activeElement;
+      if (e.shiftKey && (a === first || a === box)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  function read(el) { /* 누른 사람의 값 */
+    var q = function (c) { return el.querySelector(c); }, xp, d;
+    if (el.matches(".hof-podium__p")) {
+      xp = parseFloat(el.dataset.xp);
+      d = { rank: +el.dataset.rank, name: el.dataset.name, title: el.dataset.title, tier: "master", em: 21, img: q(".hof-podium__av") };
+    } else if (el.matches(".hof-card")) {
+      xp = parseFloat(q(".hof-card__xp").textContent);
+      d = { rank: +q(".hof-card__rank").textContent, name: q(".hof-card__name").textContent, title: q(".hof-card__title").textContent.trim(), tier: "prime", em: 18, next: "마스터 프라임", goal: 30, img: q(".hof-card__av") };
+    } else {
+      xp = parseFloat(q(".hof-row__xp").textContent);
+      var n = NOBLESSE.filter(function (t) { return xp >= t[0]; })[0];
+      d = { rank: +q(".hof-row__rank").textContent, name: q(".hof-row__name").textContent, title: n[1], tier: "noblesse", em: n[2], next: n[3], goal: n[4], img: q(".hof-row__av") };
+    }
+    d.xp = xp;
+    return d;
+  }
+
+  function open(el) {
+    if (!root) build();
+    var d = read(el), r = d.rank;
+    root.setAttribute("data-tier", d.tier);
+    var av = $("av");
+    av.src = d.img.getAttribute("src").replace("/hof/av-r", "/hof/pop/av-r"); /* 전체 랭킹 사진은 목록용이 작아(68) 팝업용 큰 그림(252)을 씀 */
+    av.classList.toggle("is-flip", /matrix\(-1/.test(getComputedStyle(d.img).transform)); /* 목록에서 좌우로 뒤집힌 사진은 팝업에서도 같게 */
+    $("title").textContent = d.title;
+    $("name").textContent = d.name;
+    $("rank").textContent = "누적 #" + r;
+    $("since").textContent = "가입 " + (2023 + r % 3) + "." + ("0" + (r * 5 % 12 + 1)).slice(-2) + "  ·  후원 " + Math.max(24, 660 - r * 6) + "회";
+    $("xp").textContent = d.xp.toFixed(2) + "억";
+    $("month").textContent = Math.max(1, r + (r * 7 % 5) - 2) + "위";
+    $("week").textContent = Math.max(1, r + (r * 3 % 7) - 3) + "위";
+    $("next").textContent = d.next ? d.next + "까지" : "최고 칭호";
+    $("left").textContent = d.next ? (d.goal - d.xp).toFixed(2) + "억 XP 남음" : "달성 완료";
+    $("bar").style.width = (d.next ? Math.min(100, d.xp / d.goal * 100) : 100) + "%";
+    $("creators").innerHTML = [0, 1, 2].map(function (i) { return "<li><i>" + (i + 1) + "</i><span>" + CREATORS[((r - 1) * 3 + i) % CREATORS.length] + "</span></li>"; }).join("");
+
+    var em = $("em"), v = em.querySelector("video"), src = "assets/v2/hof/tg/em-" + d.em;
+    em.classList.remove("is-playing");
+    em.querySelector("img").src = src + ".webp?v=2";
+    ["--vl", "--vt", "--vw"].forEach(function (k, i) { em.style.setProperty(k, EM[d.em][i]); });
+    if (webm && !reduced.matches) {
+      v.onplaying = function () { em.classList.add("is-playing"); };
+      v.src = src + ".webm";
+      v.muted = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+
+    opener = document.activeElement;
+    var bar = window.innerWidth - document.documentElement.clientWidth; /* 스크롤바가 사라지며 화면이 밀리지 않게 */
+    document.documentElement.style.overflow = "hidden";
+    if (bar > 0) document.body.style.paddingRight = bar + "px";
+    root.hidden = false;
+    root.scrollTop = 0;
+    box.focus({ preventScroll: true });
+  }
+
+  function close() {
+    root.hidden = true;
+    root.querySelector("video").pause();
+    document.documentElement.style.overflow = "";
+    document.body.style.paddingRight = "";
+    /* 키보드로 연 경우만 초점을 돌려줌 — 마우스면 시상대에 초점이 남아 회전이 멈춰 있지 않게 */
+    if (opener && opener !== document.body && keyboard) opener.focus({ preventScroll: true });
+    opener = null;
+  }
+
+  var keyboard = false;
+  document.addEventListener("keydown", function () { if (!root || root.hidden) keyboard = true; }, true);
+  document.addEventListener("pointerdown", function () { if (!root || root.hidden) keyboard = false; }, true);
+
+  page.addEventListener("click", function (e) {
+    var t = e.target.closest(".hof-card__av, .hof-card__name, .hof-row__av, .hof-row__name");
+    if (t) open(t.closest(".hof-card, .hof-row"));
+  });
+  /* 이름은 키보드로도(Tab → Enter · 스페이스), 더 보기로 늘어난 줄도 같게 */
+  function buttons() {
+    page.querySelectorAll(".hof-card__name:not([role]), .hof-row__name:not([role])").forEach(function (n) {
+      n.setAttribute("role", "button"); n.tabIndex = 0; n.setAttribute("aria-haspopup", "dialog");
+    });
+  }
+  buttons();
+  var rows = document.getElementById("hof-rows");
+  if (rows && window.MutationObserver) new MutationObserver(buttons).observe(rows, { childList: true });
+  page.addEventListener("keydown", function (e) {
+    if ((e.key !== "Enter" && e.key !== " ") || !e.target.matches(".hof-card__name, .hof-row__name")) return;
+    e.preventDefault(); e.stopPropagation();
+    open(e.target.closest(".hof-card, .hof-row"));
+  });
+  window.HofProfile = { open: open };
 })();

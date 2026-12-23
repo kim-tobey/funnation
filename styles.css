@@ -19242,3 +19242,120 @@ button.subnav__tab {
 
 /* 2026-12-22 사용자 요청: 효과가 뜨기 전(로딩 중 · WebGL 없음) 시안 방사형 그라데이션이 잠깐 보여서 기본 바탕을 HarpCoil 바탕과 같은 #191B24 단색으로 */
 .about-hero { background: #191B24; }
+
+/* ============================================================
+   명예의 전당 · 회원 프로필 팝업 (2026-12-23, Figma PC 69307:63098 · 모바일 69307:64123)
+   리더 보드 · 크루랭킹에서 사진 · 이름을 누르면 열림 — 동작은 app.js 끝. 밝은 테마에서도 명예의 전당 무대처럼 어두운 값 고정.
+   칭호별 색: 프라임(보라)만 시안, 마스터 프라임(빨강) · 노블레스(초록)는 [구현 제안]
+   ============================================================ */
+.hofp {
+  --p-tc: #e2b5ff; --p-r1: #fff2d3; --p-r2: #f0cdff; --p-r3: #9856c4; --p-glow: rgba(189, 124, 249, 0.42); --p-in: #2b1934;
+  --p-bar: linear-gradient(90deg, #f0cdff, #9856c4);
+  --p-bg: url("assets/v2/hof/pop/bg-pc-prime.webp");
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; padding: 16px; overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(5, 4, 8, 0.73); /* 시안 딤 */
+  font-family: var(--font-base); color: #dfe5ed;
+  animation: hofp-dim 0.2s ease-out;
+}
+.hofp[hidden] { display: none; }
+.hofp[data-tier="master"] {
+  --p-tc: #ffb5c0; --p-r2: #ffb5c0; --p-r3: #c22f46; --p-glow: rgba(255, 92, 112, 0.42); --p-in: #34141a;
+  --p-bar: linear-gradient(90deg, #ffcdd4, #c22f46);
+  --p-bg: url("assets/v2/hof/pop/bg-pc-master.webp");
+}
+.hofp[data-tier="noblesse"] {
+  --p-tc: #b2efdf; --p-r2: #b2efdf; --p-r3: #2f9a7e; --p-glow: rgba(56, 211, 185, 0.42); --p-in: #14302a;
+  --p-bar: linear-gradient(90deg, #cdf7ec, #2f9a7e);
+  --p-bg: url("assets/v2/hof/pop/bg-pc-noblesse.webp");
+}
+.hofp p { margin: 0; }
+.hofp__box {
+  position: relative; flex: none; width: 400px; max-width: 100%; margin: auto; overflow: hidden;
+  border-radius: 20px; background: #191b24; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62);
+  animation: hofp-in 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.hofp__box:focus { outline: none; }
+@keyframes hofp-dim { from { opacity: 0; } }
+@keyframes hofp-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+
+/* 위: 칭호 색 배경 + 사진 · 엠블럼 · 칭호 · 이름 · 누적 순위 · 가입 */
+.hofp__head { position: relative; height: 296px; background: #101010 var(--p-bg) center / auto 100% no-repeat; text-align: center; }
+.hofp__ring {
+  position: absolute; left: 50%; top: 32px; width: 120px; height: 120px; margin-left: -60px; padding: 4px; border-radius: 50%;
+  background: linear-gradient(180deg, var(--p-r1), var(--p-r2) 50%, var(--p-r3)); box-shadow: 0 0 24px var(--p-glow);
+}
+.hofp__av { display: block; width: 100%; height: 100%; border: 2px solid var(--p-in); border-radius: 50%; background: var(--p-in); object-fit: cover; }
+.hofp__av.is-flip { transform: scaleX(-1); }
+.hofp__em { position: absolute; left: 50%; top: 150px; width: 72px; transform: translate(-50%, -50%); }
+.hofp[data-tier="master"] .hofp__em { width: 92px; }
+.hofp__em img { display: block; width: 100%; height: auto; }
+.hofp__em video { position: absolute; left: var(--vl); top: var(--vt); width: var(--vw); max-width: none; height: auto; opacity: 0; pointer-events: none; }
+.hofp__em.is-playing video { opacity: 1; }
+.hofp__em.is-playing img { visibility: hidden; }
+.hofp__text { position: absolute; left: 20px; right: 20px; top: 180px; }
+.hofp__title { font-size: 14px; font-weight: 600; line-height: 22px; letter-spacing: -0.01em; color: var(--p-tc); }
+.hofp__text .hofp__name { overflow: hidden; margin: -2px 0 0; font-size: 24px; font-weight: 800; line-height: 30px; color: #fff; white-space: nowrap; text-overflow: ellipsis; }
+.hofp__text .hofp__rank {
+  display: flex; align-items: center; justify-content: center; width: fit-content; min-width: 74px; height: 24px; margin: 6px auto 0; padding: 0 12px;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.1); font-size: 12px; font-weight: 700; line-height: 16px; color: #fff;
+}
+.hofp__text .hofp__since { margin-top: 7px; font-size: 12px; line-height: 19px; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.3); white-space: pre; }
+.hofp__close {
+  position: absolute; right: 7px; top: 7px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 9999px; background: none; color: #ded3dc; cursor: pointer; transition: background-color 0.15s;
+}
+.hofp__close:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* 아래: 후원 지표 → 대표 후원 크리에이터 → 버튼 */
+.hofp__body { padding: 22px 24px 24px; }
+.hofp__stats { padding: 25px 18px 26px; border-radius: 12px; background: #1f212e; }
+.hofp__cols { display: flex; align-items: center; margin: 0; padding: 0 3px; }
+.hofp__cols > div { position: relative; flex: 1 1 0; min-width: 0; text-align: center; }
+.hofp__cols > div + div::before { content: ""; position: absolute; left: 0; top: 1px; width: 1px; height: 40px; background: #2a2d3f; }
+.hofp__cols dt { font-size: 12px; font-weight: 700; line-height: 16px; color: #515e71; }
+.hofp__cols dd { margin: 6px 0 0; font-size: 16px; font-weight: 700; line-height: 20px; color: #dfe5ed; }
+.hofp__goal { margin-top: 23px; padding-top: 17px; border-top: 1px solid #2a2d3f; }
+.hofp__goal-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; line-height: 20px; letter-spacing: -0.0075em; white-space: nowrap; }
+.hofp__bar { height: 6px; margin-top: 6px; overflow: hidden; border-radius: 4px; background: #1b191e; }
+.hofp__bar span { display: block; height: 100%; border-radius: 4px; background: var(--p-bar); }
+.hofp .hofp__top { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; font-weight: 600; line-height: 22px; letter-spacing: -0.01em; }
+.hofp__top span { font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: 0; color: #4a92ff; }
+.hofp__creators { display: flex; gap: 9px; margin: 9px 0 1px; padding: 0; list-style: none; }
+.hofp__creators li {
+  display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1 1 0; min-width: 0; height: 36px; padding: 0 6px;
+  border-radius: 8px; background: #1f212e; font-size: 13px; font-weight: 600; line-height: 20px; white-space: nowrap;
+}
+.hofp__creators i { flex: none; font-size: 14px; font-style: normal; font-weight: 400; color: #4a92ff; }
+.hofp__creators span { overflow: hidden; text-overflow: ellipsis; }
+.hofp__go {
+  display: flex; align-items: center; justify-content: center; gap: 6px; height: 50px; margin-top: 35px; border-radius: 10px;
+  background: #4a92ff; font-size: 16px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; color: #fefefe; text-decoration: none; transition: background-color 0.15s;
+}
+.hofp__go:hover { background: #3569d1; }
+.hofp__go:active { background: #2c5dbb; }
+.hofp__close:focus-visible, .hofp__go:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  .hofp { --p-bg: url("assets/v2/hof/pop/bg-mo-prime.webp"); }
+  .hofp[data-tier="master"] { --p-bg: url("assets/v2/hof/pop/bg-mo-master.webp"); }
+  .hofp[data-tier="noblesse"] { --p-bg: url("assets/v2/hof/pop/bg-mo-noblesse.webp"); }
+  .hofp__box { width: 358px; }
+  .hofp__head { height: 263px; }
+  .hofp__ring { top: 21px; width: 102px; height: 102px; margin-left: -51px; }
+  .hofp__em { top: 121px; }
+  .hofp__text { top: 148px; }
+  .hofp__body { padding: 22px 18px 24px; }
+  .hofp__stats { padding: 23px 18px 22px; }
+  .hofp__goal { margin-top: 21px; padding-top: 14px; }
+  .hofp .hofp__top { margin-top: 15px; }
+  .hofp__creators { gap: 7px; }
+  .hofp__go { margin: 31px 3px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hofp, .hofp__box { animation: none; } }
+
+/* 누를 수 있는 사진 · 이름 (리더 보드 · 크루랭킹) */
+.hof-podium__p[data-slot="center"], .hof-podium__name, .hof-card__av, .hof-card__name, .hof-row__av, .hof-row__name { cursor: pointer; }
+.hof-card__name { width: fit-content; max-width: 100%; margin: 0 auto; }
+.hof-podium__name:hover, .hof-card__name:hover, .hof-row__name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hof-card__name:focus-visible, .hof-row__name:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; border-radius: 4px; }
