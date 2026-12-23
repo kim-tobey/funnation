@@ -5298,6 +5298,9 @@ document.addEventListener("click", function (e) {
   /* 전체 랭킹 줄에는 칭호 이름이 없어 칭호 갤러리의 XP 구간으로 정함: 시작 XP(억) · 이름 · 엠블럼 · 다음 칭호 · 다음 시작 XP */
   var NOBLESSE = [[7, "노블레스 1", 17, "프라임 3", 10], [5, "노블레스 2", 16, "노블레스 1", 7], [3, "노블레스 3", 15, "노블레스 2", 5], [0, "노블레스 4", 14, "노블레스 3", 3]];
   var CREATORS = ["도토리방", "청춘로그", "리온TV", "새벽결재", "펀상사", "달빛라디오", "유나봄", "모닝콜", "겨울노래"];
+  /* 크루랭킹 팝업 문구(2026-12-23 사용자 요청) — 개인 회원 문구 대신 크루 기준 */
+  var crew = !!page.querySelector(".hof--crew");
+  if (crew) CREATORS = ["도토리방", "청춘로그", "리온TV", "하늘담", "소다팝", "달빛라디오", "유나봄", "모닝콜", "겨울노래"]; /* 크루 이름과 겹치는 샘플(새벽결재 · 펀상사)은 뺌 */
 
   var ua = navigator.userAgent;
   var safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox|FxiOS|CriOS/.test(ua); /* webm 투명 미지원 */
@@ -5325,8 +5328,8 @@ document.addEventListener("click", function (e) {
         '<div class="hofp__body">' +
           '<div class="hofp__stats"><dl class="hofp__cols"><div><dt>누적 XP</dt><dd data-p="xp"></dd></div><div><dt>이번 달 순위</dt><dd data-p="month"></dd></div><div><dt>이번 주 순위</dt><dd data-p="week"></dd></div></dl>' +
           '<div class="hofp__goal"><div class="hofp__goal-row"><span data-p="next"></span><span data-p="left"></span></div><div class="hofp__bar"><span data-p="bar"></span></div></div></div>' +
-          '<p class="hofp__top">대표 후원 크리에이터 <span>TOP 3</span></p><ol class="hofp__creators" data-p="creators"></ol>' +
-          '<a class="hofp__go" href="station.html"><img src="assets/v2/hof/pop/house.svg" width="16" height="16" alt="">개인방송국 가기</a>' +
+          '<p class="hofp__top">' + (crew ? "대표 크루원" : "대표 후원 크리에이터") + ' <span>TOP 3</span></p><ol class="hofp__creators" data-p="creators"></ol>' +
+          '<a class="hofp__go" href="station.html"><img src="assets/v2/hof/pop/house.svg" width="16" height="16" alt="">' + (crew ? "크루 방송국 가기" : "개인방송국 가기") + '</a>' +
         '</div>' +
       '</div>';
     document.body.appendChild(root);
@@ -5372,7 +5375,7 @@ document.addEventListener("click", function (e) {
     $("title").textContent = d.title;
     $("name").textContent = d.name;
     $("rank").textContent = "누적 #" + r;
-    $("since").textContent = "가입 " + (2023 + r % 3) + "." + ("0" + (r * 5 % 12 + 1)).slice(-2) + "  ·  후원 " + Math.max(24, 660 - r * 6) + "회";
+    $("since").textContent = (crew ? "결성 " : "가입 ") + (2023 + r % 3) + "." + ("0" + (r * 5 % 12 + 1)).slice(-2) + (crew ? "  ·  크루원 " + (6 + r * 7 % 13) + "명" : "  ·  후원 " + Math.max(24, 660 - r * 6) + "회");
     $("xp").textContent = d.xp.toFixed(2) + "억";
     $("month").textContent = Math.max(1, r + (r * 7 % 5) - 2) + "위";
     $("week").textContent = Math.max(1, r + (r * 3 % 7) - 3) + "위";
