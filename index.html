@@ -1617,10 +1617,13 @@
 <!-- 시작 팝업(우하단 배너) — SOOP 메인 'OUR Pick 특별상 투표하기' 팝업 모양 [구현 제안 · 시안 없음]. 그림 = 글로벌 칭호 엠블럼 변경 안내(사용자 제공, 2:3 · 그림 속 '자세히 보기'는 지우고 실제 버튼으로) -->
 <aside class="start-pop" id="start-pop" aria-label="이벤트 안내" hidden>
   <div class="start-pop__media">
-    <a class="start-pop__link" href="#" data-coming-soon>
-      <img class="start-pop__img" src="assets/v2/popup/start-bg.webp" width="1024" height="1536" alt="시스템 개편 사전 안내 — 글로벌 칭호 엠블럼 변경. 아이언부터 마스터 프라임까지 21종의 엠블럼을 미리 만나보세요.">
+    <a class="start-pop__link" href="hall-of-fame.html" aria-label="명예의 전당 리뉴얼 — 명예의 전당 새로워졌당? 구경하러 가기">
+      <video class="start-pop__img" muted loop playsinline preload="none" poster="assets/v2/popup/start-hof.webp" data-still="assets/v2/popup/start-hof-still.webp" width="720" height="1062" disablepictureinpicture tabindex="-1" aria-hidden="true">
+        <source src="assets/v2/popup/start-hof.webm" type="video/webm">
+        <source src="assets/v2/popup/start-hof.mp4" type="video/mp4">
+      </video>
     </a>
-    <a class="start-pop__cta" href="#" data-coming-soon>자세히 보기<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="start-pop__cta" href="hall-of-fame.html">구경하러 가기<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button type="button" class="start-pop__close" data-start-pop-close aria-label="닫기"></button>
   </div>
   <div class="start-pop__foot">

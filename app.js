@@ -4803,12 +4803,16 @@ document.addEventListener("click", function (e) {
 (function () {
   var pop = document.getElementById("start-pop");
   if (!pop) return;
-  var KEY = "funnation-start-pop-hide";
+  var KEY = "funnation-start-pop-hide-hof"; /* 팝업 내용이 바뀌면 이름도 바꿈 — 예전 팝업을 24시간 숨긴 사람도 새 팝업은 보이게 (2026-12-23 명예의 전당 리뉴얼 영상) */
   var until = 0;
   try { until = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
   if (Date.now() < until) return;
   pop.hidden = false;
-  function close() { pop.hidden = true; }
+  /* 영상은 팝업이 보일 때만 불러와 재생, 닫으면 멈춤. 움직임 줄이기면 정지 그림 */
+  var video = pop.querySelector("video");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.poster = video.dataset.still;
+  else { video.muted = true; var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  function close() { pop.hidden = true; video.pause(); }
   pop.querySelector("[data-start-pop-close]").addEventListener("click", close);
   pop.querySelector("[data-start-pop-hide]").addEventListener("change", function (e) {
     if (!e.target.checked) return;
