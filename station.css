@@ -2529,7 +2529,8 @@ html.is-sdon{overflow:hidden}
 .stn .gktop__info b{font-size:16px;font-weight:700;line-height:20px;color:var(--text-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stn .gktop__info small{font-size:12px;line-height:16px;color:var(--text-meta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stn .gktop__sub{display:flex;align-items:center;gap:6px;min-width:0}
-.stn .gktop .tb{flex:none}
+.stn .gktop .tb,.stn .gktop__sub .tb{flex:none}
+.stn .gknm .gktop__sub{margin-top:4px}
 .stn .gktop__v{flex:none;font-size:16px;font-weight:700;color:var(--text-heading);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:767px){
   .stn .gktop{gap:8px;padding:10px 10px 10px 11px}
