@@ -2511,3 +2511,34 @@ html.is-sdon{overflow:hidden}
   .stn .sort-bar.vodbar .chip{position:relative;height:28px;padding:0 12px;font-size:12px}
   .stn .sort-bar.vodbar .chip::after{display:block;content:"";position:absolute;inset:-8px -2px}
 }
+
+/* 홈 랭킹 작게 보기 / 크게 보기(2026-12-24) — 기본 작게 : 1~3위를 4위~ 와 같은 줄 목록으로(이모지 → 프사 → 정보 → 금액), 크게 : 기존 시상대 카드 */
+.stn .rk-size{display:inline-flex;gap:8px}
+.stn .gkrows.is-small{margin-top:16px}
+.stn .gktop{--c:242,182,48;--ring:var(--av-gold);position:relative;display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:10px 16px 10px 13px;text-align:left;background:linear-gradient(90deg,rgba(var(--c),.18),rgba(var(--c),0) 60%),var(--color-bg-300,#191b24);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.stn .gktop.t2{--c:174,190,214;--ring:var(--av-silver)}
+.stn .gktop.t3{--c:214,122,72;--ring:var(--av-bronze)}
+.stn .gktop::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ring)}
+.stn .gktop:hover{background:linear-gradient(90deg,rgba(var(--c),.28),rgba(var(--c),.04) 70%),var(--color-bg-400,#1f212e)}
+.stn .gktop:focus-visible{outline-offset:-3px}
+.stn .gktop__emo{flex:none;width:34px;text-align:center;font-size:24px;line-height:1}
+.stn .gktop__pic{flex:none;width:56px;height:56px;padding:3px;border-radius:50%;background:var(--ring)}
+.stn .gktop__pic .av{display:block;width:50px!important;height:50px!important;padding:3px;border-radius:50%;background:#0e0e14}
+.stn .gktop__pic .av img{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover}
+.stn .gktop__info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.stn .gktop__info b{font-size:16px;font-weight:700;line-height:20px;color:var(--text-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stn .gktop__info small{font-size:12px;line-height:16px;color:var(--text-meta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stn .gktop__sub{display:flex;align-items:center;gap:6px;min-width:0}
+.stn .gktop .tb{flex:none}
+.stn .gktop__v{flex:none;font-size:16px;font-weight:700;color:var(--text-heading);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:767px){
+  .stn .gktop{gap:8px;padding:10px 10px 10px 11px}
+  .stn .gktop__emo{font-size:22px}
+  .stn .gktop__pic{width:44px;height:44px;padding:2px}
+  .stn .gktop__pic .av{width:40px!important;height:40px!important;padding:2px}
+  .stn .gktop__pic .av img{width:36px;height:36px}
+  .stn .gktop__info b{font-size:14px}
+  .stn .gktop__v{font-size:13px}
+  .stn .gktop__id{display:none}
+}
+.stn .rk-per .sepv{align-self:center;height:16px;margin:0 2px}

@@ -252,7 +252,7 @@ function newState(){
     alarm:{level:'off',live:true,replay:true,video:false,post:false,crew:false,push:true,email:false},
     overlay:true,station:initStation(),posts:buildPosts(),donations:[],donTotal:0,donCount:0,rankOv:'auto',msg:initMsg(),msgDemo:'',ldr:initLdr(),shell:'station',fn:{view:'fnhome',q:'',tab:'all',cid:null},play:null,viewers:1532,
     admin:{on:false,view:'title',last:'title',prevView:'home',dirty:false,draft:null,touched:new Set(),tried:false,nerr:0,sel:0,pv:'pc',fanTab:'fan',fanQ:'',fanRank:'all',mq:'',mres:null,mpick:null,sq:'',sres:null,spick:null,sfil:'전체',lgf:'전체',lgp:'전체'},
-    ui:{rkTab:'don',rkPer:'all',bigPer:'all',bigPage:1,shIdx:0,cal:{y:2026,m:10,sel:'2026.11.06'},sigPrice:'전체',rkSub:'donate',rkN:10,introOpen:false,sigSort:'rec',shSort:'new',rank:'all',vidSort:'new',vidCat:'전체',vidMore:false,sigCat:'전체',repCat:'전체',subSort:'dur',subTier:'전체',crewF:'all',hotQ:'',board:{},mbi:0}};
+    ui:{rkTab:'don',rkPer:'all',rkSize:'s',bigPer:'all',bigPage:1,shIdx:0,cal:{y:2026,m:10,sel:'2026.11.06'},sigPrice:'전체',rkSub:'donate',rkN:10,introOpen:false,sigSort:'rec',shSort:'new',rank:'all',vidSort:'new',vidCat:'전체',vidMore:false,sigCat:'전체',repCat:'전체',subSort:'dur',subTier:'전체',crewF:'all',hotQ:'',board:{},mbi:0}};
 }
 let S=newState();
 const TABS=[['home','홈','T-01'],['replay','다시보기','T-06'],['crew','크루원','T-02'],['signature','시그니처','T-04'],['ranker','랭커','T-05']];
@@ -1779,7 +1779,7 @@ function rkControls(){
   const u=S.ui,tab=u.rkTab,per=u.rkPer;
   return `<div class="rk-tabs" role="tablist"><button class="rkt${tab==='don'?' on':''}" role="tab" aria-selected="${tab==='don'}" data-act="rkTab" data-arg="don">${ic('coin',16)}후원 랭커</button><button class="rkt${tab==='act'?' on':''}" role="tab" aria-selected="${tab==='act'}" data-act="rkTab" data-arg="act">${ic('users',16)}활동 랭커</button></div>
   <p class="rk-desc">${tab==='don'?'후원 금액이 많은 순서예요':'채팅·출석·게시글 활동을 합산한 점수 순서예요'}</p>
-  <div class="rk-per"><button class="chip${per==='all'?' act':''}" data-act="rkPer" data-arg="all">역대</button><button class="chip${per==='m11'?' act':''}" data-act="rkPer" data-arg="m11">이번 달</button><select class="rk-mon" data-ch="rkMon" aria-label="2026년 월별 선택"><option value="">2026년 월별</option>${[1,2,3,4,5,6,7,8,9,10,11].map(m=>`<option value="m${m}" ${per==='m'+m?'selected':''}>2026년 ${m}월</option>`).join('')}</select></div>`;
+  <div class="rk-per"><button class="chip${per==='all'?' act':''}" data-act="rkPer" data-arg="all">역대</button><button class="chip${per==='m11'?' act':''}" data-act="rkPer" data-arg="m11">이번 달</button><span class="sepv" aria-hidden="true"></span><span class="rk-size" role="group" aria-label="랭킹 보기 크기">${[['s','작게 보기'],['l','크게 보기']].map(([v,t])=>`<button class="chip${u.rkSize===v?' act':''}" data-act="rkSize" data-arg="${v}" aria-pressed="${u.rkSize===v}">${t}</button>`).join('')}</span><select class="rk-mon" data-ch="rkMon" aria-label="2026년 월별 선택"><option value="">2026년 월별</option>${[1,2,3,4,5,6,7,8,9,10,11].map(m=>`<option value="m${m}" ${per==='m'+m?'selected':''}>2026년 ${m}월</option>`).join('')}</select></div>`;
 }
 /* ---------- calendar ---------- */
 const evKey=(y,m,d)=>y+'.'+pad(m+1)+'.'+pad(d);
@@ -1793,7 +1793,7 @@ Object.assign(A,{
  calPrev(){calShift(-1)},calNext(){calShift(1)},
  calPick(el,k){S.ui.cal.sel=S.ui.cal.sel===k?null:k;refreshCal()},
  calToday(){const c=S.ui.cal;c.y=2026;c.m=10;c.sel=TODAY;refreshCal()},
- rkTab(el,a){S.ui.rkTab=a;setRank()},rkPer(el,a){S.ui.rkPer=a;setRank()},
+ rkTab(el,a){S.ui.rkTab=a;setRank()},rkPer(el,a){S.ui.rkPer=a;setRank()},rkSize(el,a){S.ui.rkSize=a;setRank();const b=$('#rankHome .rk-size .act');if(b)b.focus({preventScroll:true})},
  crewSched(){openCrewSched()}
 });
 CH.rkMon=el=>{if(el.value){S.ui.rkPer=el.value;setRank()}};
@@ -3421,11 +3421,19 @@ function actRow(r,no,mx){
   return `<button class="gkrow akrow" data-act="fan" data-arg="${esc(f.n)}" data-qa="ACT-row"><span class="gkrn aktn">${no}</span>${av(f.n,38)}<span class="gknm"><b>${esc(f.n)}</b><small>@${esc(f.id||idOf(f.n)||'')}</small></span><span class="akbar mini" role="img" aria-label="활동 지표 ${pct}%"><i style="width:${pct}%"></i></span><span class="aks sm">${FLAME}${r.streak}일</span><span class="gkv akv">${fmt(r.v)}점</span></button>`;
 }
 const actPodium=rows=>{const mx=actMax(rows);return `<div class="apod" data-qa="ACT-podium">${actCard(rows[1],1,mx)}${actCard(rows[0],0,mx)}${actCard(rows[2],2,mx)}</div>`};
+/* 작게 보기 1~3위 줄 : 이모지 → 프사 → 정보(이름 · 등급/활동) → 금액/점수 */
+const GKEMO=['👑','🥈','🥉'];
+function gkTop(r,i,act){
+  const f=r.f,k=i+1,id=f.id||idOf(f.n),val=act?fmt(r.v)+'점':rkVal('don',r.v);
+  const sub=act?`<small>채팅 ${fmt(r.chat)} · 출석 ${r.att}일 · 글 ${r.post}</small>`:`${tg(f.n)}${id?`<small class="gktop__id">@${esc(id)}</small>`:''}`;
+  return `<button class="gktop t${k}${r.me?' me':''}" data-act="fan" data-arg="${esc(f.n)}" aria-label="${k}위 ${esc(f.n)} ${val}" data-qa="${act?'ACT':'BIG'}-top${k}"><span class="gktop__emo" aria-hidden="true">${GKEMO[i]}</span><span class="gktop__pic">${av(f.n,44)}</span><span class="gktop__info"><b>${esc(f.n)}${r.me?'<em class="mee">나</em>':''}</b><span class="gktop__sub">${sub}</span></span><span class="gktop__v">${val}</span></button>`;
+}
 rkBody=function(n){
-  const tab=S.ui.rkTab,per=S.ui.rkPer;
-  if(tab==='act'){const rows=actBase(per).slice(0,n),mx=actMax(rows);return actPodium(rows)+`<div class="gkrows">${rows.slice(3).map((r,i)=>actRow(r,i+4,mx)).join('')}</div>`}
+  const tab=S.ui.rkTab,per=S.ui.rkPer,small=S.ui.rkSize==='s';
+  const top=(rows,act)=>small?rows.slice(0,3).map((r,i)=>gkTop(r,i,act)).join(''):'',cls=`gkrows${small?' is-small':''}`;
+  if(tab==='act'){const rows=actBase(per).slice(0,n),mx=actMax(rows);return (small?'':actPodium(rows))+`<div class="${cls}">${top(rows,true)}${rows.slice(3).map((r,i)=>actRow(r,i+4,mx)).join('')}</div>`}
   const rows=bigList(per).slice(0,n);
-  return gkPodium(rows,'don')+`<div class="gkrows">${rows.slice(3).map((r,i)=>gkRow(r,i+4,'don')).join('')}</div>`;
+  return (small?'':gkPodium(rows,'don'))+`<div class="${cls}">${top(rows,false)}${rows.slice(3).map((r,i)=>gkRow(r,i+4,'don')).join('')}</div>`;
 };
 function rkMy(sub,per,all){
   if(!S.loggedIn)return `<div class="gkmy" data-qa="RNK-my"><span>로그인하면 내 순위를 볼 수 있어요</span><button class="btn pri sm" data-act="login">로그인</button></div>`;
