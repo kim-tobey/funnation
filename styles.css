@@ -14431,7 +14431,7 @@ button.subnav__tab {
 }
 
 /* ------------------------------------------------------------
-   이벤트 상세 — 2027 새해 첫 응원 (event-newyear-2027.html · 2026-12-28 사용자 제공 시안 704×2048).
+   이벤트 상세 — 2027 새해 첫 응원 (event-newyear-2027.html · 2026-12-28 사용자 제공 시안 v11 704×1904).
    시안 px 그대로 쓰되 1px = 칸 폭 / 704 (--u) 라 모바일에서도 같은 비율. 작은 글자만 최소 크기를 둠.
    이벤트 그림이라 색은 시안 값 · 테마와 무관하게 고정
    ------------------------------------------------------------ */
@@ -14453,19 +14453,31 @@ button.subnav__tab {
   background: #13032d;
   container-type: inline-size;
 }
-.ny27__key { margin: 0; }
+.ny27__key {
+  position: relative;
+  margin: 0;
+}
 .ny27__key img {
   display: block;
   width: 100%;
   height: auto;
+}
+/* 제목 글자(SVG) — 시안 위치: 왼쪽 64 · 위 576 · 폭 580 (그림 704×1128 기준) */
+.ny27__key .ny27__title {
+  position: absolute;
+  top: 51.0638%;
+  left: 9.0909%;
+  width: 82.3864%;
 }
 .ny27__body {
   --u: calc(100cqw / 704);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: calc(11 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u));
-  background: linear-gradient(180deg, #2f1156 0, #2b0e51 15%, #260c49 26%, #200943 38%, #1c083c 60%, #170635 83%, #13032d 100%);
+  position: relative;
+  margin-top: calc(-91 * var(--u));        /* 기간 알약이 그림 아래 끝에 겹침 */
+  padding: 0 calc(40 * var(--u)) calc(50 * var(--u));
+  background: linear-gradient(180deg, transparent calc(91 * var(--u)), #2c0f52 calc(91 * var(--u)), #260c49 calc(203 * var(--u)), #240a45 calc(278 * var(--u)), #1c083c calc(519 * var(--u)), #170635 calc(719 * var(--u)), #13032d 100%);
   color: #fff4ff;
   text-align: center;
 }
@@ -14632,6 +14644,18 @@ button.subnav__tab {
 /* 창이 좁으면 데모용 로그인 버튼(.fab-auth)과 겹쳐 그 위로 */
 @media (max-width: 1279px) {
   .ecmt-fab { bottom: 86px; }
+}
+/* PC — 그림 밖 오른쪽 20 (2026-12-28 사용자 요청). 본문이 1060 보다 좁으면 옆자리가 모자라 그림 안 그대로.
+   1340 미만은 데모용 로그인 버튼과 겹쳐 그 위로 */
+@container (min-width: 1060px) {
+  .ecmt-fab { bottom: 86px; }
+  .ecmt-fab button {
+    margin-right: 0;
+    transform: translateX(calc(100% + 20px));
+  }
+}
+@container (min-width: 1340px) {
+  .ecmt-fab { bottom: 30px; }
 }
 .ecmt-fab button:hover { background: #3569d1; }
 .ecmt-fab button:active { background: #2c5dbb; }
