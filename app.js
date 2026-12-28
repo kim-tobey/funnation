@@ -4023,13 +4023,15 @@ document.addEventListener("click", function (e) {
 /* ============================================================
    이벤트 (events.html · Figma 66606:178434) — 진행 중 / 종료 탭(#ongoing · #ended), 카드 목록, 빈 화면.
    서버 연동 전 샘플: 진행 중 9개(시안 그대로) · 종료 0개(→ 빈 화면 66606:181952).
-   카드 · 자세히 보기는 상세 페이지 준비 전이라 "준비 중" 알림
+   카드 5번째 값(상세 페이지 주소)이 있으면 그 페이지로, 없으면 "준비 중" 알림.
+   6번째 값(시작 시각)이 있으면 시작 전엔 칩이 "진행 예정"
    ============================================================ */
 (function () {
   var page = document.querySelector(".page--events");
   if (!page) return;
 
   var ONGOING = [
+    ["card-newyear-2027", "2027.01.01 ~ 01.31", "새해 첫 응원, 나의 최애에게", "응원 댓글을 남기면 추첨으로 한정판 프로필 테두리를 드려요.", "event-newyear-2027.html", "2027-01-01T00:00:00+09:00"],
     ["card-01", "12.01 ~ 12.25", "크리스마스 홀리데이 라이브", "따뜻한 연말 밤, 크리에이터와 함께 라이브를 즐겨보세요."],
     ["card-02", "11.20 ~ 12.25", "크리스마스 트리 꾸미기", "후원 하트를 모아 우리만의 크리스마스 트리를 완성해보세요."],
     ["card-03", "11.10 ~ 12.10", "나의 새로운 최애 찾기", "취향 맞춤 추천으로 새로운 크리에이터를 만나보세요."],
@@ -4071,10 +4073,11 @@ document.addEventListener("click", function (e) {
     title.textContent = t.title;
     hero.hidden = !(t.hero && t.list.length);
     grid.innerHTML = t.list.map(function (e) {
-      return '<a class="event-card" href="#" data-coming-soon>' +
+      var status = e[5] && Date.now() < Date.parse(e[5]) ? "진행 예정" : t.status;
+      return '<a class="event-card" ' + (e[4] ? 'href="' + esc(e[4]) + '"' : 'href="#" data-coming-soon') + '>' +
         '<span class="event-card__thumb"><img src="assets/v2/event/' + e[0] + '.webp" width="1792" height="768" alt="" loading="lazy"></span>' +
         '<span class="event-card__body">' +
-          '<span class="event-card__meta"><span class="event-card__status">' + t.status + '</span><span class="event-card__date">' + esc(e[1]) + '</span></span>' +
+          '<span class="event-card__meta"><span class="event-card__status">' + status + '</span><span class="event-card__date">' + esc(e[1]) + '</span></span>' +
           '<span class="event-card__text"><strong class="event-card__title">' + esc(e[2]) + '</strong><span class="event-card__desc">' + esc(e[3]) + '</span></span>' +
         '</span></a>';
     }).join("");
@@ -4085,6 +4088,185 @@ document.addEventListener("click", function (e) {
 
   window.addEventListener("hashchange", render);
   render();
+})();
+
+/* 이벤트 상세 · 2027 새해 첫 응원 — 프로필 테두리 움직임 (2026-12-28).
+   움직임 줄이기면 멈춘 그림 그대로, Safari · iOS 는 webm 투명이 안 돼 움직이는 webp 로 */
+(function () {
+  var ring = document.getElementById("ny27-ring");
+  if (!ring || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ua = navigator.userAgent;
+  var webkit = /iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua));
+  var v = document.createElement("video");
+  if (webkit || !v.canPlayType('video/webm; codecs="vp9"')) { ring.src = ring.dataset.anim; return; }
+  v.className = "ny27__ring";
+  v.muted = v.loop = v.playsInline = true;
+  v.setAttribute("aria-hidden", "true");
+  v.addEventListener("playing", function () { ring.style.opacity = 0; }, { once: true });
+  v.src = ring.dataset.video;
+  ring.after(v);
+  var p = v.play(); if (p && p.catch) p.catch(function () { v.remove(); });
+})();
+
+/* 이벤트 상세 — 응원 댓글 (2026-12-28 사용자 요청). 스트리머 이름 + 응원 메시지로 남김, 최신순 · 인기순, 좋아요, 내 댓글 삭제.
+   [서버 연동 전] 샘플 15개, 내가 쓴 댓글 · 좋아요는 이 브라우저(localStorage funnation-event-ny27)에만 저장 */
+(function () {
+  var root = document.getElementById("ecmt");
+  if (!root) return;
+  var KEY = "funnation-event-ny27", PAGE = 10, R = "assets/v2/hof/";
+  var now = Date.now();
+  /* 샘플 등급 — 위에서부터 한 줄씩. gold · silver · bronze · ""(등급 없음, 테두리 없음). 로그인한 나(작성자)는 늘 gold (사용자 결정) */
+  var GRADE = ["silver", "gold", "bronze", "silver", "", "gold", "bronze", "silver", "bronze", "gold", "", "silver", "bronze", "", "silver"];
+  /* [작성자, 사진, 스트리머, 메시지, 몇 분 전, 좋아요] */
+  var SAMPLE = [
+    ["달빛산책", R + "av-r11.webp", "펀상사", "새해 첫 응원은 역시 펀상사님께! 2027년에도 퇴근길 웃음 책임져 주세요 😆", 4, 12],
+    ["우파루파", R + "av-r12.webp", "루나", "루나님 목소리 덕분에 힘든 한 해를 잘 버텼어요. 새해에도 매일 밤 들으러 올게요 🌙", 17, 38],
+    ["웰시궁뎅이", R + "av-r13.webp", "다온", "다온님 새해 복 많이 받으세요! 올해는 꼭 생방 개근할게요 🐶", 32, 9],
+    ["밤의마법사", R + "av-r14.webp", "서하린", "하린님 노래 커버 듣고 입덕했어요. 2027년엔 단독 콘서트 가즈아!", 58, 27],
+    ["랫서판다", R + "av-r15.webp", "민도윤", "도윤님 게임 방송은 언제 봐도 최고예요. 새해엔 다이아 꼭 찍으세요 ㅋㅋㅋ", 95, 15],
+    ["우주먼지", R + "av-r16.webp", "채이", "채이님 웃음소리가 제 비타민이에요. 아프지 말고 오래오래 방송해 주세요 💜", 140, 51],
+    ["데이지꽃", R + "av-r17.webp", "루나", "작년 첫 방송부터 지금까지 쭉 함께했어요. 올해도 가장 먼저, 루나님의 팬으로!", 210, 44],
+    ["까만콩", R + "av-r18.webp", "새벽결재", "새벽마다 같이 야근해 주는 유일한 방송이에요. 새해엔 우리 같이 칼퇴해요!", 330, 33],
+    ["안경선배", R + "av-r19.webp", "펀상사", "부장님 개그에 웃는 제가 싫지만 또 보러 옵니다. 새해 복 많이 받으세요!", 480, 21],
+    ["푸른고래", R + "av-r20.webp", "다온", "고3 수험 생활 내내 다온님 방송이 휴식이었어요. 덕분에 합격했습니다! 감사해요 🎓", 700, 86],
+    ["시바견집사", R + "av-c4.webp", "서하린", "하린님은 노래할 때 제일 빛나요. 2027년에도 반짝반짝 응원할게요 ✨", 1100, 18],
+    ["은하수K", R + "av-c6.webp", "채이", "처음 닉네임 불러주신 날을 아직도 못 잊어요. 새해에도 잘 부탁드려요!", 1500, 24],
+    ["솜뭉치", R + "av-c7.webp", "민도윤", "도윤님 건강이 최고예요! 밥 잘 챙겨 드시고 새해에도 즐겁게 방송해요.", 2100, 7],
+    ["펭귄대장", R + "av-c8.webp", "새벽결재", "응원합니다! 새해엔 구독자 10만 가자 🚀", 2900, 13],
+    ["복숭아톡", R + "av-c9.webp", "루나", "루나님 덕분에 좋은 사람들을 많이 만났어요. 우리 팬들 모두 새해 복 많이 받아요 🍑", 4000, 29]
+  ];
+  var S = { mine: [], liked: {} }, sort = "new", cur = 1;
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    if (Array.isArray(saved.mine)) S.mine = saved.mine;
+    if (saved.liked && typeof saved.liked === "object") S.liked = saved.liked;
+  } catch (e) {}
+
+  function $(s) { return root.querySelector(s); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function out() { return document.documentElement.getAttribute("data-auth") === "out"; }
+  function ago(t) {
+    var m = Math.floor((Date.now() - t) / 60000);
+    return m < 1 ? "방금 전" : m < 60 ? m + "분 전" : m < 1440 ? Math.floor(m / 60) + "시간 전" : Math.floor(m / 1440) + "일 전";
+  }
+  var toastTimer;
+  function toast(text) {
+    var el = document.querySelector(".st-toast");
+    el.querySelector("[data-toast-text]").textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 3000);
+  }
+
+  function all() {
+    return S.mine.map(function (c) {
+      return { k: c.k, n: "텔레토비", g: "gold", av: "assets/imgWhiteBg-photo.png", to: c.to, text: c.text, at: c.at, likes: 0, mine: true };
+    }).concat(SAMPLE.map(function (c, i) {
+      return { k: "s" + i, n: c[0], g: GRADE[i], av: c[1], to: c[2], text: c[3], at: now - c[4] * 60000, likes: c[5] };
+    })).map(function (c) { c.on = !!S.liked[c.k]; c.likes += c.on ? 1 : 0; return c; });
+  }
+  function render() {
+    var l = all().sort(function (a, b) { return (sort === "hot" && b.likes - a.likes) || b.at - a.at; });
+    var last = Math.max(1, Math.ceil(l.length / PAGE));
+    cur = Math.min(cur, last);
+    $("[data-ecmt-count]").textContent = l.length;
+    $("[data-ecmt-list]").innerHTML = l.slice((cur - 1) * PAGE, cur * PAGE).map(function (c) {
+      return '<li class="ecmt__item"><img class="ecmt__av' + (c.g ? " ecmt__av--" + c.g : "") + '" src="' + esc(c.av) + '" width="40" height="40" alt="" loading="lazy"><div class="ecmt__body">' +
+        '<p class="ecmt__head"><b>' + esc(c.n) + "</b><time>" + ago(c.at) + "</time></p>" +
+        '<p class="ecmt__msg"><strong>To. ' + esc(c.to) + "</strong>" + esc(c.text) + "</p>" +
+        '<div class="ecmt__acts"><button class="ecmt__like" type="button" data-like="' + esc(c.k) + '" aria-pressed="' + c.on + '" aria-label="좋아요 ' + c.likes + '">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="' + (c.on ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7c1.7 0 2.6 1.2 2.3 2.9L12.8 9H19a2 2 0 0 1 2 2.3l-1.2 6.9A2.2 2.2 0 0 1 17.6 20H7"/></svg>' + c.likes + "</button>" +
+          (c.mine ? '<button class="ecmt__del" type="button" data-del="' + esc(c.k) + '">삭제</button>' : "") + "</div></div></li>";
+    }).join("");
+    /* 페이지 버튼 — 숫자는 한 번에 5개 */
+    function arrow(name, label, page, off, back) {
+      return '<button class="pager__arrow' + (back ? " pager__arrow--back" : "") + '" type="button" aria-label="' + label + '" data-page-go="' + page + '"' + (off ? " disabled" : "") + '><img src="assets/v2/wallet/page-' + name + '.svg" width="28" height="28" alt=""></button>';
+    }
+    var from = Math.floor((cur - 1) / 5) * 5 + 1, nums = "";
+    for (var i = from; i <= Math.min(from + 4, last); i++) {
+      nums += '<button class="pager__num' + (i === cur ? " is-active" : "") + '" type="button" data-page-go="' + i + '"' + (i === cur ? ' aria-current="page"' : "") + ">" + i + "</button>";
+    }
+    $("[data-ecmt-pager]").innerHTML = arrow("first", "처음 페이지", 1, cur === 1, true) + arrow("prev", "이전 페이지", cur - 1, cur === 1, true) + nums +
+      arrow("next", "다음 페이지", cur + 1, cur === last) + arrow("last", "마지막 페이지", last, cur === last);
+  }
+
+  var form = $("form"), to = form.elements.to, text = form.elements.text, go = $(".ecmt__go");
+  function sync() {
+    $("[data-ecmt-len]").textContent = text.value.length;
+    go.setAttribute("aria-disabled", String(!to.value.trim() || !text.value.trim()));
+  }
+  function auth() {
+    to.readOnly = text.readOnly = out();
+    text.placeholder = out() ? "로그인 후 응원 메시지를 남길 수 있어요." : "응원 메시지를 입력해 주세요.";
+  }
+  form.addEventListener("input", sync);
+  form.addEventListener("click", function () { if (out()) location.hash = "login"; });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (out()) { location.hash = "login"; return; }
+    if (!to.value.trim()) { to.focus(); return; }
+    if (!text.value.trim()) { text.focus(); return; }
+    S.mine.push({ k: "m" + Date.now(), to: to.value.trim(), text: text.value.trim(), at: Date.now() });
+    save();
+    form.reset(); sync();
+    setSort("new");
+    toast("응원 댓글을 등록했어요.");
+  });
+  function setSort(v) {
+    sort = v;
+    cur = 1;
+    root.querySelectorAll("[data-ecmt-sort]").forEach(function (b) {
+      var on = b.getAttribute("data-ecmt-sort") === v;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    render();
+  }
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"), k;
+    if (!b) return;
+    if (b.hasAttribute("data-ecmt-sort")) setSort(b.getAttribute("data-ecmt-sort"));
+    else if (b.hasAttribute("data-page-go")) {
+      cur = +b.getAttribute("data-page-go");
+      render();
+      var active = $("[data-ecmt-pager] .is-active");
+      if (active) active.focus({ preventScroll: true });
+      /* 새 페이지 첫 댓글부터 보이게 — 정렬 칩이 화면 위(모바일은 고정 앱바 · 탭 아래)에 오도록 */
+      $(".ecmt__sort").scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    else if ((k = b.getAttribute("data-like"))) {
+      if (out()) { location.hash = "login"; return; }
+      if (S.liked[k]) delete S.liked[k]; else S.liked[k] = 1;
+      save();
+      /* 인기순에서 누른 줄이 바로 튀지 않게 그 버튼만 바꿈 */
+      var on = !!S.liked[k], n = parseInt(b.textContent, 10) + (on ? 1 : -1);
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", "좋아요 " + n);
+      b.querySelector("svg").setAttribute("fill", on ? "currentColor" : "none");
+      b.lastChild.textContent = n;
+    } else if ((k = b.getAttribute("data-del"))) {
+      S.mine = S.mine.filter(function (c) { return c.k !== k; });
+      delete S.liked[k];
+      save(); render();
+      toast("댓글을 삭제했어요.");
+    }
+  });
+  /* 댓글 바로 쓰기 플로팅 버튼 — 입력칸으로 내려가 커서를 둠(로그아웃이면 로그인). 댓글 영역이 화면에 들어오면 숨김 */
+  var fab = document.getElementById("ecmt-fab");
+  if (fab) {
+    fab.querySelector("button").addEventListener("click", function () {
+      if (out()) { location.hash = "login"; return; }
+      to.focus({ preventScroll: true });      /* 누른 바로 그때 커서를 둬야 iOS 가 키보드를 띄움 */
+      root.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (l) {
+      var e = l[l.length - 1];
+      fab.classList.toggle("is-hidden", e.isIntersecting || e.boundingClientRect.top < 0);
+    }, { rootMargin: "0px 0px -120px 0px" }).observe(root);
+  }
+  new MutationObserver(auth).observe(document.documentElement, { attributes: true, attributeFilter: ["data-auth"] });
+  auth(); sync(); render();
 })();
 
 /* ============================================================

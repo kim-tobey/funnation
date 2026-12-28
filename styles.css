@@ -14431,6 +14431,412 @@ button.subnav__tab {
 }
 
 /* ------------------------------------------------------------
+   이벤트 상세 — 2027 새해 첫 응원 (event-newyear-2027.html · 2026-12-28 사용자 제공 시안 704×2048).
+   시안 px 그대로 쓰되 1px = 칸 폭 / 704 (--u) 라 모바일에서도 같은 비율. 작은 글자만 최소 크기를 둠.
+   이벤트 그림이라 색은 시안 값 · 테마와 무관하게 고정
+   ------------------------------------------------------------ */
+.main__inner.event-view {
+  align-items: center;
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+/* 공통 최소 폭 1024 를 풂 — 768–1023 에서 그림 오른쪽이 잘리지 않게 (명예의 전당과 같음) */
+.page.page--event-view { min-width: 0; }
+@media (min-width: 768px) and (max-width: 899px) {
+  .page--event-view .nav-search { min-width: 140px; }
+}
+.ny27 {
+  width: 100%;
+  max-width: 704px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #13032d;
+  container-type: inline-size;
+}
+.ny27__key { margin: 0; }
+.ny27__key img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ny27__body {
+  --u: calc(100cqw / 704);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(11 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u));
+  background: linear-gradient(180deg, #2f1156 0, #2b0e51 15%, #260c49 26%, #200943 38%, #1c083c 60%, #170635 83%, #13032d 100%);
+  color: #fff4ff;
+  text-align: center;
+}
+.ny27__body p,
+.ny27__body h3 { margin: 0; }
+.ny27__period {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(574 * var(--u));
+  height: calc(72 * var(--u));
+  border: 1px solid rgba(180, 138, 224, 0.6);
+  border-radius: 9999px;
+  background: #46207a;
+  white-space: nowrap;
+}
+.ny27__period span {
+  padding-right: calc(26 * var(--u));
+  border-right: 1px solid rgba(180, 138, 224, 0.6);
+  font-size: calc(23 * var(--u));
+  font-weight: 700;
+  line-height: calc(26 * var(--u));
+  color: #eadcff;
+}
+.ny27__period strong {
+  padding-left: calc(28 * var(--u));
+  font-size: calc(29 * var(--u));
+  font-weight: 700;
+  color: #fff;
+}
+.ny27__desc {
+  margin-top: calc(34 * var(--u)) !important;
+  font-size: calc(28 * var(--u));
+  font-weight: 400;
+  line-height: calc(45 * var(--u));
+  letter-spacing: -0.035em;
+}
+.ny27__desc b {
+  font-weight: 700;
+  color: #ffdc9b;
+}
+.ny27__reward {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: calc(520 * var(--u));
+  margin-top: calc(56 * var(--u));
+  border: 1px solid rgba(180, 138, 224, 0.6);
+  border-radius: calc(36 * var(--u));
+  background: radial-gradient(ellipse 75% 65% at 50% 38%, #552a8c 0, #3d1a68 50%, #2a104f 100%);
+}
+.ny27__badge {
+  position: absolute;
+  top: calc(-26 * var(--u));
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(226 * var(--u));
+  height: calc(52 * var(--u));
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #efc684, #ffefd1 50%, #efc684);
+  font-size: calc(23 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #3a1650;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ny27__orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ny27__frame {
+  position: absolute;
+  top: calc(46 * var(--u));
+  left: 50%;
+  width: calc(240 * var(--u));
+  height: calc(240 * var(--u));
+  transform: translateX(-50%);
+}
+.ny27__photo {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+}
+.ny27__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ny27__name {
+  position: relative;
+  padding-top: calc(310 * var(--u));
+  font-size: calc(39 * var(--u));
+  font-weight: 700;
+  line-height: calc(54 * var(--u));
+  letter-spacing: -0.02em;
+  color: #ffdc9b;
+}
+.ny27__note {
+  position: relative;
+  padding-top: calc(20 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: calc(41 * var(--u));
+  letter-spacing: -0.02em;
+  color: #eadcff;
+}
+/* 모바일 — 화면 폭 꽉, 작은 글자는 읽을 수 있게 최소 크기 */
+@media (max-width: 767px) {
+  .main__inner.event-view { padding: 0; }
+  .ny27 {
+    max-width: none;
+    border-radius: 0;
+  }
+  .ny27__period span,
+  .ny27__badge { font-size: max(12px, calc(23 * var(--u))); }
+  .ny27__note { font-size: max(13px, calc(24 * var(--u))); }
+}
+
+/* 댓글 바로 쓰기 — 그림 폭 안 오른쪽 아래(화면 아래 30 · 오른쪽 16)에 떠 있음 [구현 제안] */
+.page.page--event-view { overflow: clip; }
+.ecmt-fab {
+  position: sticky;
+  bottom: 30px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 704px;
+  height: 0;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+.ecmt-fab.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.ecmt-fab button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 44px;
+  margin-right: 16px;
+  padding: 0 18px 0 16px;
+  border-radius: 9999px;
+  background: var(--color-brand-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+/* 창이 좁으면 데모용 로그인 버튼(.fab-auth)과 겹쳐 그 위로 */
+@media (max-width: 1279px) {
+  .ecmt-fab { bottom: 86px; }
+}
+.ecmt-fab button:hover { background: #3569d1; }
+.ecmt-fab button:active { background: #2c5dbb; }
+.ecmt-fab button:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
+
+/* 응원 댓글 — 이벤트 그림과 같은 폭 704, 그림 → 40. SOOP 시네티 이벤트 댓글 구성을 DS 부품으로 [구현 제안] */
+.ecmt {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 704px;
+  margin-top: 40px;
+  scroll-margin-top: 24px;
+}
+/* Headline/H6 */
+.ecmt__title {
+  margin: 0 0 20px;
+  font-family: var(--font-score);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--color-text-strong);
+}
+.ecmt__title b { color: var(--color-brand-primary); }
+.ecmt__form {
+  display: flex;
+  gap: 12px;
+}
+/* 칸 48 = 사진 40 + 어두운 띠 2 + 등급 링 2 (아바타 공통 규칙의 금 · 은 · 동 색, 작은 크기라 3 → 2). 등급이 없으면 링 자리만 비움 */
+.ecmt__av {
+  flex: none;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ecmt__av--gold { --ring: var(--av-gold); }
+.ecmt__av--silver { --ring: var(--av-silver); }
+.ecmt__av--bronze { --ring: var(--av-bronze); }
+.ecmt__av--gold,
+.ecmt__av--silver,
+.ecmt__av--bronze {
+  padding: 2px;
+  border: 2px solid transparent;
+  background: linear-gradient(var(--av-gap), var(--av-gap)) padding-box, var(--ring) border-box;
+}
+.ecmt__av--none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-400);
+}
+.ecmt__box {
+  flex: 1;
+  min-width: 0;
+  padding: 0 16px 12px;
+  border: 1px solid var(--color-border-300);
+  border-radius: 12px;
+  background: var(--color-bg-200);
+}
+.ecmt__box:focus-within { border-color: var(--color-brand-primary); }
+.ecmt__to {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  border-bottom: 1px solid var(--color-border-300);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+}
+.ecmt__to input,
+.ecmt__text {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-normal);
+}
+.ecmt__to input::placeholder,
+.ecmt__text::placeholder { color: var(--color-text-depth-400); }
+.ecmt__text {
+  display: block;
+  padding: 12px 0 8px;
+  resize: none;
+}
+.ecmt__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.ecmt__len {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-depth-400);
+}
+.ecmt__len b { font-weight: 400; }
+.ecmt__go {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--color-brand-primary);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+.ecmt__go:hover { background: #3569d1; }
+.ecmt__go[aria-disabled="true"] {
+  background: var(--color-bg-cancel);
+  color: var(--color-text-depth-500);
+}
+.chips.ecmt__sort {
+  margin: 24px 0 12px;
+  padding: 0;
+  scroll-margin-top: 24px;
+}
+.ecmt__pager { align-self: center; }
+.ecmt__list {
+  margin: 0 0 24px;
+  padding: 0 24px;
+  border: 1px solid var(--color-border-100);
+  border-radius: 12px;
+  background: var(--color-bg-300);
+  list-style: none;
+}
+.ecmt__item {
+  display: flex;
+  gap: 12px;
+  padding: 20px 0;
+}
+.ecmt__item + .ecmt__item { border-top: 1px solid var(--color-border-300); }
+.ecmt__body {
+  flex: 1;
+  min-width: 0;
+}
+.ecmt__head,
+.ecmt__msg { margin: 0; }
+.ecmt__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ecmt__head b { color: var(--color-text-strong); }
+.ecmt__head time {
+  font-size: 12px;
+  color: var(--color-text-depth-400);
+}
+.ecmt__msg {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-normal);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.ecmt__msg strong {
+  margin-right: 6px;
+  color: var(--color-brand-primary);
+}
+.ecmt__acts {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+.ecmt__acts button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-text-depth-300);
+}
+.ecmt__acts button:hover { color: var(--color-text-strong); }
+.ecmt__acts .ecmt__like[aria-pressed="true"] { color: var(--color-brand-primary); }
+@media (max-width: 767px) {
+  .ecmt {
+    max-width: none;
+    margin-top: 0;
+    padding: 32px 16px 40px;
+    scroll-margin-top: 146px;
+  }
+  .ecmt-fab { bottom: calc(var(--bottom-nav-h) + 120px); } /* 하단 내비 · 데모 버튼 두 개(상태바 숨기기 · 로그아웃) 위 */
+  .ecmt__form .ecmt__av { display: none; }
+  .chips.ecmt__sort { scroll-margin-top: 170px; }   /* 고정된 상태바 · 앱바 · 2뎁스 탭 아래 */
+  .ecmt__to input,
+  .ecmt__text { font-size: 16px; }         /* iOS 가 입력할 때 화면을 확대하지 않게 */
+  .ecmt__list { padding: 0 16px; }
+  .ecmt__item { padding: 16px 0; }
+}
+
+/* ------------------------------------------------------------
    지갑 — 빈 줄 · 내역 없음 · 펀캐시 이용 안내 (2026-11 시안 65571:45287 · 65571:45179)
    ------------------------------------------------------------ */
 /* 1건 등 7줄보다 적으면 나머지는 선만 있는 빈 줄 */
