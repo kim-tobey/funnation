@@ -2565,7 +2565,7 @@ html.is-sdon{overflow:hidden}
 .stn .bnwrap{position:relative}
 .stn .pl-size{display:flex;gap:8px;margin-top:12px}
 .stn .lvmini[hidden]{display:none}
-.stn .lvmini{position:absolute;right:20px;bottom:20px;z-index:2;width:300px;padding:12px;border:1px solid var(--color-border-300,#2a2d3f);border-radius:12px;background:var(--color-bg-300,#191b24)}
+.stn .lvmini{position:absolute;right:20px;bottom:20px;z-index:2;width:300px;padding:12px;border:1px solid var(--color-border-300,#2a2d3f);border-radius:20px;background:var(--color-bg-300,#191b24)}
 .stn .lvmini .player{border-radius:8px}
 .stn .lvmini .ov-don,.stn .lvmini .ov-top{display:none}
 .stn .lvmini .pl-live{left:8px;top:8px}
