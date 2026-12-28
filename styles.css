@@ -14462,7 +14462,7 @@ button.subnav__tab {
   width: 100%;
   height: auto;
 }
-/* 제목 글자(SVG) — 시안 위치: 왼쪽 64 · 위 576 · 폭 580 (그림 704×1128 기준) */
+/* 제목 글자(SVG, 8초마다 금빛이 왼쪽 → 오른쪽으로 지나감 · 움직임 줄이기면 title-still.svg) — 시안 위치: 왼쪽 64 · 위 576 · 폭 580 (그림 704×1128 기준) */
 .ny27__key .ny27__title {
   position: absolute;
   top: 51.0638%;
