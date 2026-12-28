@@ -1029,8 +1029,6 @@ body.admm .stn #toasts{bottom:76px}
 .stn .gkrow:hover{background:linear-gradient(90deg,rgba(74,146,255,.26),rgba(31,33,46,.95) 45%)}
 .stn .gkrow.me{border-color:#48d481;border-left-color:#48d481;background:linear-gradient(90deg,rgba(72,212,129,.2),rgba(25,27,36,.92) 45%)}
 .stn .gkrn{flex:none;width:34px;height:38px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(180deg,#515e71,#262838);font-weight:700;font-size:14px;color:#d2e3fc}
-.stn .gkrow .av{border-radius:0;clip-path:polygon(24% 0,76% 0,100% 24%,100% 76%,76% 100%,24% 100%,0 76%,0 24%)}
-.stn .gkrow .av.pf img{border-radius:0}
 .stn .gknm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
 .stn .gknm b{font-size:14px;font-weight:700;color:var(--text-heading);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stn .gknm small{font-size:11px;color:var(--text-meta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1963,13 +1961,11 @@ body.wire .stn .banner.def,body.wire .stn .rbi.def,body.wire .stn .mban.def .mb-
 .stn .gk1 .gemb--lg{width:196px}
 .stn .gemb--mini{width:52px;margin:0}
 .stn .gemb--mini .gemb__n{min-width:16px;height:16px;padding:0 4px;font-size:10px}
-.stn .gemb--row{width:52px;margin:0}
 .stn .gside.rail .gemb--mini{width:40px}
 @media (max-width:767px){
   .stn .gemb--lg{width:96px}
   .stn .gk1 .gemb--lg{width:112px}
   .stn .gemb__n{min-width:18px;height:18px;font-size:10px}
-  .stn .gemb--row{width:44px}
 }
 /* 등급 이름 배지 (20단계) — 바탕 BG Cancel · 글자 Normal, 등급 아이콘 16 */
 .stn .tb.tg{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px 0 4px;border-radius:20px;background:var(--surface-2);color:var(--text);font-size:12px;font-weight:500;line-height:16px;white-space:nowrap}
@@ -2545,3 +2541,22 @@ html.is-sdon{overflow:hidden}
   .stn .gktop__id{display:none}
 }
 .stn .rk-per .sepv,.stn .gkper .sepv{align-self:center;height:16px;margin:0 2px}
+
+/* 크게 보기 1~3위 카드 : 엠블럼 → 등급 이름 → 프사(금 · 은 · 동 링) + 이름 한 줄 → 금액 */
+.stn .gkwho{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;min-width:0;margin-top:6px}
+.stn .gkwho .gkb{flex:0 1 auto;min-width:0}
+.stn .gkgr{font-size:14px;font-weight:600;line-height:20px;color:var(--m1);white-space:nowrap}
+.stn .gkpf{flex:none;width:32px;height:32px;padding:2px;border-radius:50%;background:var(--av-gold)}
+.stn .gk2 .gkpf{background:var(--av-silver)}
+.stn .gk3 .gkpf{background:var(--av-bronze)}
+.stn .gkpf .av{display:block;width:28px!important;height:28px!important;padding:2px;border-radius:50%;background:#0e0e14}
+.stn .gkpf .av img{display:block;width:24px;height:24px;border-radius:50%;object-fit:cover}
+@media (max-width:767px){
+  .stn .gkgr{font-size:12px;line-height:16px}
+  .stn .gkwho{gap:4px;margin-top:4px}
+  .stn .gkpf{width:28px;height:28px;padding:2px}
+  .stn .gkpf .av{width:24px!important;height:24px!important;padding:1px}
+  .stn .gkpf .av img{width:22px;height:22px}
+}
+/* 4위 이하 줄 프사 : 링 2 → 어두운 띠 2 → 사진 36. 링은 모두 동(Bronze) */
+.stn .gkrow .av.pf{box-sizing:border-box;width:44px!important;height:44px!important;padding:2px;border:2px solid transparent;background:linear-gradient(var(--av-gap),var(--av-gap)) padding-box,var(--av-bronze) border-box}

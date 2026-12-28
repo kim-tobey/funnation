@@ -2294,11 +2294,11 @@ fanPop=function(anchor,name){
 /* ---- 랭킹 카드 / 행 ---- */
 function gkCard(r,i,tab){
   const k=i+1,f=r.f;
-  return `<div class="gkcw gk${k}"><button class="gkc${r.me?' me':''}" data-act="fan" data-arg="${esc(f.n)}" aria-label="${k}위 ${esc(f.n)}" data-qa="BIG-top${k}"><span class="in"><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><span class="gkt">${GKT[k]}</span>${gkEmblem(k,f.n)}<b class="gkb">${esc(f.n)}${r.me?'<em class="mee">나</em>':''}</b>${tg(f.n)}<span class="gkv">${rkVal(tab,r.v)}</span></span></button></div>`;
+  return `<div class="gkcw gk${k}"><button class="gkc${r.me?' me':''}" data-act="fan" data-arg="${esc(f.n)}" aria-label="${k}위 ${esc(f.n)}" data-qa="BIG-top${k}"><span class="in"><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><span class="gkt">${GKT[k]}</span>${gkEmblem(k,f.n)}<span class="gkgr">${GRADEN[gradeOf(f.n)]}</span><span class="gkwho"><span class="gkpf">${av(f.n,44)}</span><b class="gkb">${esc(f.n)}${r.me?'<em class="mee">나</em>':''}</b></span><span class="gkv">${rkVal(tab,r.v)}</span></span></button></div>`;
 }
 function gkRow(r,no,tab,sub){ /* sub : 등급 배지를 이름 아래로(방송국 홈) */
   const f=r.f,id=f.id||idOf(f.n),idt=`<small>${id?'@'+esc(id):''}</small>`;
-  return `<button class="gkrow${r.me?' me':''}" data-act="fan" data-arg="${esc(f.n)}" data-qa="BIG-row"><span class="gkrn">${no}</span>${av(f.n,38)}<span class="gknm"><b>${esc(f.n)}${r.me?'<em class="mee">나</em>':''}</b>${sub?`<span class="gktop__sub">${tg(f.n)}${idt}</span>`:idt}</span>${f.title?`<span class="rb ${f.title==='회장'?'':'vp'}">${f.title}</span>`:''}${sub?'':tg(f.n)}<span class="gkv">${rkVal(tab,r.v)}</span></button>`;
+  return `<button class="gkrow${r.me?' me':''}" data-act="fan" data-arg="${esc(f.n)}" data-qa="BIG-row"><span class="gkrn">${no}</span>${av(f.n,40)}<span class="gknm"><b>${esc(f.n)}${r.me?'<em class="mee">나</em>':''}</b>${sub?`<span class="gktop__sub">${tg(f.n)}${idt}</span>`:idt}</span>${f.title?`<span class="rb ${f.title==='회장'?'':'vp'}">${f.title}</span>`:''}${sub?'':tg(f.n)}<span class="gkv">${rkVal(tab,r.v)}</span></button>`;
 }
 const gkPodium=(rows,tab)=>`<div class="gkpod" data-qa="BIG-podium">${gkCard(rows[1],1,tab)}${gkCard(rows[0],0,tab)}${gkCard(rows[2],2,tab)}</div>`;
 function rkBody(n){
@@ -3420,7 +3420,7 @@ function actCard(r,i,mx){
 }
 function actRow(r,no,mx){
   const f=r.f,pct=Math.max(6,Math.round(r.v/mx*100));
-  return `<button class="gkrow akrow" data-act="fan" data-arg="${esc(f.n)}" data-qa="ACT-row"><span class="gkrn aktn">${no}</span>${av(f.n,38)}<span class="gknm"><b>${esc(f.n)}</b><small>@${esc(f.id||idOf(f.n)||'')}</small></span><span class="akbar mini" role="img" aria-label="활동 지표 ${pct}%"><i style="width:${pct}%"></i></span><span class="aks sm">${FLAME}${r.streak}일</span><span class="gkv akv">${fmt(r.v)}점</span></button>`;
+  return `<button class="gkrow akrow" data-act="fan" data-arg="${esc(f.n)}" data-qa="ACT-row"><span class="gkrn aktn">${no}</span>${av(f.n,40)}<span class="gknm"><b>${esc(f.n)}</b><small>@${esc(f.id||idOf(f.n)||'')}</small></span><span class="akbar mini" role="img" aria-label="활동 지표 ${pct}%"><i style="width:${pct}%"></i></span><span class="aks sm">${FLAME}${r.streak}일</span><span class="gkv akv">${fmt(r.v)}점</span></button>`;
 }
 const actPodium=rows=>{const mx=actMax(rows);return `<div class="apod" data-qa="ACT-podium">${actCard(rows[1],1,mx)}${actCard(rows[0],0,mx)}${actCard(rows[2],2,mx)}</div>`};
 /* 작게 보기 1~3위 줄 : 이모지 → 프사 → 정보(이름 · 등급/활동) → 금액/점수 */
@@ -3805,8 +3805,6 @@ function emb(rank,name,cls){
   return `<span class="gemb ${cls||''}" title="${GRADEN[g]} 등급${w?' · '+rank+'위':''}">${w?`<img class="gemb__w" src="${GIMG}wing-${w}.webp" alt="">`:''}<img class="gemb__g" src="${GIMG}grade-${pad(g)}.webp" alt="${GRADEN[g]} 등급">${rank>=1&&rank<=3?`<span class="gemb__n">${rank}</span>`:''}</span>`;
 }
 gkEmblem=function(k,name,mini){return emb(k,name,mini?'gemb--mini':'gemb--lg')};
-const __gkRowImg=gkRow;
-gkRow=function(r,no,tab,sub){return __gkRowImg(r,no,tab,sub).replace(av(r.f.n,38),emb(no,r.f.n,'gemb--row'))};
 
 /* 등급 배지(글자) — 기획서의 흙수저 · 금수저 · 노블레스 · 골드프라임 대신 20단계 등급 이름 + 작은 등급 아이콘 */
 function tg(name){const g=gradeOf(name);return `<span class="tb tg"><img src="${GIMG}grade-${pad(g)}-s.webp" width="16" height="16" alt="">${GRADEN[g]}</span>`}
