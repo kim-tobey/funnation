@@ -1775,11 +1775,13 @@ function rankData(tab,per){
 }
 function rankVal(tab,per,name){const x=rankData(tab,per).find(r=>r.f.n===name);return x?x.v:0}
 const rkVal=(tab,v)=>tab==='don'?fmt(v)+'원':fmt(v)+'회';
+/* 작게 보기 · 크게 보기 칩 — 방송국 홈 랭킹 · 랭커 전체보기 공용(같은 값) */
+function rkSizeHTML(){const u=S.ui;return `<span class="sepv" aria-hidden="true"></span><span class="rk-size" role="group" aria-label="랭킹 보기 크기">${[['s','작게 보기'],['l','크게 보기']].map(([v,t])=>`<button class="chip${u.rkSize===v?' act':''}" data-act="rkSize" data-arg="${v}" aria-pressed="${u.rkSize===v}">${t}</button>`).join('')}</span>`}
 function rkControls(){
   const u=S.ui,tab=u.rkTab,per=u.rkPer;
   return `<div class="rk-tabs" role="tablist"><button class="rkt${tab==='don'?' on':''}" role="tab" aria-selected="${tab==='don'}" data-act="rkTab" data-arg="don">${ic('coin',16)}후원 랭커</button><button class="rkt${tab==='act'?' on':''}" role="tab" aria-selected="${tab==='act'}" data-act="rkTab" data-arg="act">${ic('users',16)}활동 랭커</button></div>
   <p class="rk-desc">${tab==='don'?'후원 금액이 많은 순서예요':'채팅·출석·게시글 활동을 합산한 점수 순서예요'}</p>
-  <div class="rk-per"><button class="chip${per==='all'?' act':''}" data-act="rkPer" data-arg="all">역대</button><button class="chip${per==='m11'?' act':''}" data-act="rkPer" data-arg="m11">이번 달</button><span class="sepv" aria-hidden="true"></span><span class="rk-size" role="group" aria-label="랭킹 보기 크기">${[['s','작게 보기'],['l','크게 보기']].map(([v,t])=>`<button class="chip${u.rkSize===v?' act':''}" data-act="rkSize" data-arg="${v}" aria-pressed="${u.rkSize===v}">${t}</button>`).join('')}</span><select class="rk-mon" data-ch="rkMon" aria-label="2026년 월별 선택"><option value="">2026년 월별</option>${[1,2,3,4,5,6,7,8,9,10,11].map(m=>`<option value="m${m}" ${per==='m'+m?'selected':''}>2026년 ${m}월</option>`).join('')}</select></div>`;
+  <div class="rk-per"><button class="chip${per==='all'?' act':''}" data-act="rkPer" data-arg="all">역대</button><button class="chip${per==='m11'?' act':''}" data-act="rkPer" data-arg="m11">이번 달</button>${rkSizeHTML()}<select class="rk-mon" data-ch="rkMon" aria-label="2026년 월별 선택"><option value="">2026년 월별</option>${[1,2,3,4,5,6,7,8,9,10,11].map(m=>`<option value="m${m}" ${per==='m'+m?'selected':''}>2026년 ${m}월</option>`).join('')}</select></div>`;
 }
 /* ---------- calendar ---------- */
 const evKey=(y,m,d)=>y+'.'+pad(m+1)+'.'+pad(d);
@@ -1793,7 +1795,7 @@ Object.assign(A,{
  calPrev(){calShift(-1)},calNext(){calShift(1)},
  calPick(el,k){S.ui.cal.sel=S.ui.cal.sel===k?null:k;refreshCal()},
  calToday(){const c=S.ui.cal;c.y=2026;c.m=10;c.sel=TODAY;refreshCal()},
- rkTab(el,a){S.ui.rkTab=a;setRank()},rkPer(el,a){S.ui.rkPer=a;setRank()},rkSize(el,a){S.ui.rkSize=a;setRank();const b=$('#rankHome .rk-size .act');if(b)b.focus({preventScroll:true})},
+ rkTab(el,a){S.ui.rkTab=a;setRank()},rkPer(el,a){S.ui.rkPer=a;setRank()},rkSize(el,a){const y=scrollY;S.ui.rkSize=a;if(S.view==='ranker')renderView();else setRank();scrollTo({top:y,behavior:'instant'});const b=$('#view .rk-size .act');if(b)b.focus({preventScroll:true})},
  crewSched(){openCrewSched()}
 });
 CH.rkMon=el=>{if(el.value){S.ui.rkPer=el.value;setRank()}};
@@ -3447,11 +3449,12 @@ function rkMy(sub,per,all){
 function rankerView(){
   const u=S.ui,sub=u.rkSub==='activity'?'activity':'donate',per=u.bigPer,N=Math.min(50,u.rkN||10),isD=sub==='donate';
   const all=isD?bigList(per).slice(0,50):actBase(per).slice(0,50),rows=all.slice(0,N),mx=actMax(all);
-  const body=(isD?gkPodium(rows,'don'):actPodium(rows))+`<div class="gkrows" data-qa="RNK-list">${rows.slice(3).map((r,i)=>isD?gkRow(r,i+4,'don'):actRow(r,i+4,mx)).join('')}</div>`;
+  const small=u.rkSize==='s';
+  const body=(small?'':isD?gkPodium(rows,'don'):actPodium(rows))+`<div class="gkrows${small?' is-small':''}" data-qa="RNK-list">${small?rows.slice(0,3).map((r,i)=>gkTop(r,i,!isD)).join(''):''}${rows.slice(3).map((r,i)=>isD?gkRow(r,i+4,'don',true):actRow(r,i+4,mx)).join('')}</div>`;
   const more=N<50?`<button class="btn pri rkmore" data-act="rkMore" data-qa="RNK-more">더보기 (${N+1}–${Math.min(50,N+10)}위)</button>`:'';
   return `<div data-qa="T-05"><div class="vh"><h2>랭커</h2><p>${isD?'후원 금액이 많은 순서예요':'채팅·출석·게시글 활동을 합산한 점수 순서예요'} · 최대 50위까지 볼 수 있어요</p></div>
   <div class="rkw gkw${isD?'':' actw'}"><div class="rk-tabs" role="tablist" data-qa="RNK-sub"><button class="rkt${isD?' on':''}" role="tab" aria-selected="${isD}" data-act="rkSub" data-arg="donate" data-qa="RNK-sub-donate">${ic('coin',16)}후원 랭커</button><button class="rkt${isD?'':' on'}" role="tab" aria-selected="${!isD}" data-act="rkSub" data-arg="activity" data-qa="RNK-sub-activity">${ic('users',16)}활동 랭커</button></div>
-  <div class="gkper" data-qa="RNK-per"><button class="chip${per==='all'?' act':''}" data-act="bigPer" data-arg="all">역대</button><button class="chip${per==='m11'?' act':''}" data-act="bigPer" data-arg="m11">이번 달</button><select class="rk-mon" data-ch="bigMon" aria-label="2026년 월별 선택"><option value="">2026년 월별</option>${[1,2,3,4,5,6,7,8,9,10,11].map(m=>`<option value="m${m}" ${per==='m'+m?'selected':''}>2026년 ${m}월</option>`).join('')}</select></div>
+  <div class="gkper" data-qa="RNK-per"><button class="chip${per==='all'?' act':''}" data-act="bigPer" data-arg="all">역대</button><button class="chip${per==='m11'?' act':''}" data-act="bigPer" data-arg="m11">이번 달</button>${rkSizeHTML()}<select class="rk-mon" data-ch="bigMon" aria-label="2026년 월별 선택"><option value="">2026년 월별</option>${[1,2,3,4,5,6,7,8,9,10,11].map(m=>`<option value="m${m}" ${per==='m'+m?'selected':''}>2026년 ${m}월</option>`).join('')}</select></div>
   ${rkMy(sub,per,all)}${body}<div class="gkrange" data-qa="RNK-range">1–${N}위 / 50위</div>${more}</div></div>`;
 }
 Object.assign(A,{

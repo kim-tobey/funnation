@@ -2534,7 +2534,9 @@ html.is-sdon{overflow:hidden}
 .stn .gktop__v{flex:none;font-size:16px;font-weight:700;color:var(--text-heading);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:767px){
   .stn .gktop{gap:8px;padding:10px 10px 10px 11px}
-  .stn .gktop__emo{font-size:22px}
+  .stn .gktop__emo{width:28px;font-size:22px}
+  .stn .gktop .tb{flex:0 1 auto;min-width:0;overflow:hidden}
+  .stn .rk-per .chip,.stn .gkper .chip{padding:0 12px}
   .stn .gktop__pic{width:44px;height:44px;padding:2px}
   .stn .gktop__pic .av{width:40px!important;height:40px!important;padding:2px}
   .stn .gktop__pic .av img{width:36px;height:36px}
@@ -2542,4 +2544,4 @@ html.is-sdon{overflow:hidden}
   .stn .gktop__v{font-size:13px}
   .stn .gktop__id{display:none}
 }
-.stn .rk-per .sepv{align-self:center;height:16px;margin:0 2px}
+.stn .rk-per .sepv,.stn .gkper .sepv{align-self:center;height:16px;margin:0 2px}
