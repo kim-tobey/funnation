@@ -252,7 +252,7 @@ function newState(){
     alarm:{level:'off',live:true,replay:true,video:false,post:false,crew:false,push:true,email:false},
     overlay:true,station:initStation(),posts:buildPosts(),donations:[],donTotal:0,donCount:0,rankOv:'auto',msg:initMsg(),msgDemo:'',ldr:initLdr(),shell:'station',fn:{view:'fnhome',q:'',tab:'all',cid:null},play:null,viewers:1532,
     admin:{on:false,view:'title',last:'title',prevView:'home',dirty:false,draft:null,touched:new Set(),tried:false,nerr:0,sel:0,pv:'pc',fanTab:'fan',fanQ:'',fanRank:'all',mq:'',mres:null,mpick:null,sq:'',sres:null,spick:null,sfil:'전체',lgf:'전체',lgp:'전체'},
-    ui:{rkTab:'don',rkPer:'all',rkSize:'s',bigPer:'all',bigPage:1,shIdx:0,cal:{y:2026,m:10,sel:'2026.11.06'},sigPrice:'전체',rkSub:'donate',rkN:10,introOpen:false,sigSort:'rec',shSort:'new',rank:'all',vidSort:'new',vidCat:'전체',vidMore:false,sigCat:'전체',repCat:'전체',subSort:'dur',subTier:'전체',crewF:'all',hotQ:'',board:{},mbi:0}};
+    ui:{rkTab:'don',rkPer:'all',rkSize:'s',plSize:'l',bigPer:'all',bigPage:1,shIdx:0,cal:{y:2026,m:10,sel:'2026.11.06'},sigPrice:'전체',rkSub:'donate',rkN:10,introOpen:false,sigSort:'rec',shSort:'new',rank:'all',vidSort:'new',vidCat:'전체',vidMore:false,sigCat:'전체',repCat:'전체',subSort:'dur',subTier:'전체',crewF:'all',hotQ:'',board:{},mbi:0}};
 }
 let S=newState();
 const TABS=[['home','홈','T-01'],['replay','다시보기','T-06'],['crew','크루원','T-02'],['signature','시그니처','T-04'],['ranker','랭커','T-05']];
@@ -2547,7 +2547,7 @@ window.addEventListener('resize',()=>shApply(true));
 /* ---- 홈 / 뷰 ---- */
 function homeView(){
   const pn=pinnedPost(),rp=recentPosts(),firstB=(S.station.boardList.find(b=>b.type==='board'&&canRead(b))||{id:'board2'}).id;
-  return `<div data-qa="T-01"><div class="sect" id="playerWrap"><div class="bc"><div>${playerHTML()}</div><div class="binfo" id="binfo">${infoHTML()}</div></div></div>
+  return `<div data-qa="T-01"><div class="sect" id="playerWrap"><div class="bc"><div>${playerHTML()}${S.live?plSizeHTML():''}</div><div class="binfo" id="binfo">${infoHTML()}</div></div></div>
    ${noticeCardsHTML()}
    ${midBannerHTML()}
    ${S.station.tierCfg.showRank?`<div class="sect" data-qa="B-02"><div class="sec-h"><h2>랭킹</h2></div><div id="rankHome">${rankHTML()}</div></div>`:''}
@@ -4107,6 +4107,33 @@ function aboutView(){
   </div>`;
 }
 {const __rvSA=renderView;renderView=function(){if(S.view==='schedule'){$('#view').innerHTML=scheduleView();return}if(S.view==='about'){$('#view').innerHTML=aboutView();return}__rvSA()};}
+
+/* ===== 홈 생방송 작게 보기 / 크게 보기 (2026-12-28 사용자 요청, SOOP 방송국 참고) — 크게 : 지금 플레이어 + 후원자 순위(기본)
+   작게 : 상단 배너 오른쪽 아래에 생방송 영상 카드만, 홈의 플레이어 자리는 없앰. 모바일은 배너가 낮아 플레이어 자리에 한 줄로 [구현 제안]
+   방송 중이 아니면 토글 없이 기존 안내 화면 그대로 */
+function plSizeHTML(){return `<div class="pl-size" role="group" aria-label="생방송 보기 크기">${[['s','작게 보기'],['l','크게 보기']].map(([v,t])=>`<button class="chip${S.ui.plSize===v?' act':''}" data-act="plSize" data-arg="${v}" aria-pressed="${S.ui.plSize===v}">${t}</button>`).join('')}</div>`}
+const plWide=matchMedia('(min-width:768px)');
+function plSizeApply(){
+  const box=$('#lvmini'),wrap=$('#playerWrap');if(!box)return;
+  const small=S.view==='home'&&S.live&&S.ui.plSize==='s'&&!S.admin.on&&!!wrap;
+  box.hidden=true;box.innerHTML='';
+  if(!small)return;
+  const h=`${playerHTML()}<div class="lvmini__b"><button class="lvmini__t" type="button" data-act="liveGo" title="${esc(D.live.title)}">${esc(D.live.title)}</button>${plSizeHTML()}</div>`;
+  if(plWide.matches){wrap.remove();box.innerHTML=h;box.hidden=false}
+  else wrap.innerHTML=`<div class="lvmini lvmini--row">${h}</div>`;
+}
+{const __rvPS=renderView;renderView=function(){__rvPS();plSizeApply()};}
+plWide.addEventListener('change',()=>{if(S.view==='home'&&S.live&&S.ui.plSize==='s'&&!S.admin.on)renderView()});
+A.plSize=(el,a)=>{
+  if(S.ui.plSize===a)return;
+  S.ui.plSize=a;renderView();
+  const b=$('.pl-size .act');if(!b)return;
+  b.focus({preventScroll:true});
+  // 화면 밖이면 세로로만 따라감(scrollIntoView 는 768–1023 에서 가로로도 밀림)
+  const r=(b.closest('.lvmini')||$('#playerWrap')).getBoundingClientRect(),pad=80;
+  const dy=r.top<pad?r.top-pad:r.bottom>innerHeight-pad?Math.min(r.top-pad,r.bottom-innerHeight+pad):0;
+  if(dy)scrollBy({top:dy,behavior:reduceMotion()?'auto':'smooth'});
+};
 
 renderAll();
 applyHash();

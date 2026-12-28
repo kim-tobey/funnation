@@ -2560,3 +2560,25 @@ html.is-sdon{overflow:hidden}
 }
 /* 4위 이하 줄 프사 : 링 2 → 어두운 띠 2 → 사진 36. 링은 모두 동(Bronze) */
 .stn .gkrow .av.pf{box-sizing:border-box;width:44px!important;height:44px!important;padding:2px;border:2px solid transparent;background:linear-gradient(var(--av-gap),var(--av-gap)) padding-box,var(--av-bronze) border-box}
+
+/* 홈 생방송 작게 보기 / 크게 보기(2026-12-28) — 작게 : 배너 오른쪽 아래 카드(SOOP 방송국 : 폭 300 · 안 12), 모바일은 플레이어 자리에 영상 164 + 제목 · 토글 한 줄 */
+.stn .bnwrap{position:relative}
+.stn .pl-size{display:flex;gap:8px;margin-top:12px}
+.stn .lvmini[hidden]{display:none}
+.stn .lvmini{position:absolute;right:20px;bottom:20px;z-index:2;width:300px;padding:12px;border:1px solid var(--color-border-300,#2a2d3f);border-radius:12px;background:var(--color-bg-300,#191b24)}
+.stn .lvmini .player{border-radius:8px}
+.stn .lvmini .ov-don,.stn .lvmini .ov-top{display:none}
+.stn .lvmini .pl-live{left:8px;top:8px}
+.stn .lvmini .plbtn{width:44px;height:44px}
+.stn .lvmini .plbtn svg{width:20px;height:20px}
+.stn .lvmini__b{min-width:0;margin-top:10px}
+.stn .lvmini__t{display:block;width:100%;padding:0;border:0;background:none;color:var(--text-heading);font-size:14px;font-weight:600;line-height:20px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.stn .lvmini__t:hover{text-decoration:underline}
+.stn .lvmini .pl-size{margin-top:10px}
+.stn .lvmini--row{position:static;display:flex;align-items:center;gap:12px;width:auto;padding:0;border:0;background:none}
+.stn .lvmini--row .player{flex:none;width:164px}
+.stn .lvmini--row .pl-live{left:6px;top:6px;gap:4px;padding:2px 6px;font-size:11px}
+.stn .lvmini--row .lvmini__b{flex:1;margin-top:0}
+.stn .lvmini--row .lvmini__t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+.stn .lvmini--row .pl-size{gap:6px}
+.stn .lvmini--row .pl-size .chip{padding:0 10px;white-space:nowrap}
