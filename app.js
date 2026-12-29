@@ -4964,7 +4964,7 @@ document.addEventListener("click", function (e) {
 
 /* 홈 공지 배너 슬라이드 (로그아웃, Figma 68734:33897 · 2026-12-09) — 5초마다 한 장씩 왼쪽으로(씨미 상단 배너 참고).
    앞 카드 몇 장을 뒤에 복제해 두고, 복제본까지 가면 transition 없이 처음 자리로 돌아가 끊김 없이 돎.
-   마우스 · 포커스가 있거나 탭이 숨겨지면 멈춤. 한 화면 장수는 띠 폭으로 정해 CSS --qc-per 에 넣음(4 · 1140 미만 3 · 860 미만 2) */
+   마우스 · 포커스가 있거나 탭이 숨겨지면 멈춤. 한 화면 장수는 씨미 기준 화면 폭으로 정해 CSS --qc-per 에 넣음(1600 이상 4 · 1024 이상 3 · 그 아래 2) */
 (function () {
   var box = document.querySelector("[data-quick-slider]");
   if (!box) return;
@@ -5007,7 +5007,10 @@ document.addEventListener("click", function (e) {
   function start() { clearInterval(timer); timer = setInterval(next, 5000); }
   function measure() {
     var w = lastW = box.clientWidth;
-    per = w >= 1140 ? 4 : w >= 860 ? 3 : 2; // 카드가 약 280 아래로 줄지 않게(제목 · 설명 한 줄)
+    if (!w) return; // 숨겨진 동안은 재지 않음
+    var vw = window.innerWidth;
+    // LNB 를 펼쳐 띠가 860 보다 좁으면 3장이어도 2장 — 카드가 약 280 아래로 줄면 제목이 잘림
+    per = vw >= 1600 ? 4 : vw >= 1024 && w >= 860 ? 3 : 2;
     box.style.setProperty("--qc-per", per);
     go(i % total, false);
   }
@@ -5029,6 +5032,8 @@ document.addEventListener("click", function (e) {
   box.addEventListener("focusin", function () { hold = true; });
   box.addEventListener("focusout", function () { hold = box.matches(":hover"); });
   window.addEventListener("resize", measure);
+  // 로그인 전환 · LNB 접기처럼 창 크기는 그대로인데 띠 폭만 바뀔 때
+  if (window.ResizeObserver) new ResizeObserver(function () { if (box.clientWidth !== lastW) measure(); }).observe(box);
   measure();
   start();
 })();
@@ -5676,4 +5681,52 @@ document.addEventListener("click", function (e) {
     open(e.target.closest(".hof-card, .hof-row"));
   });
   window.HofProfile = { open: open };
+})();
+
+/* 긴 제목 · 이름 전광판 — 카드에 마우스를 올리면 "…" 로 잘린 글자가 왼쪽으로 흘러 끝까지 보임 (2026-12-29 사용자 요청, kick.com 메인 카드 실측).
+   초당 45px 일정한 속도 · 끝에서 멈춤 · 마우스를 빼면 바로 처음으로. 잘리지 않은 글자는 그대로. 모양은 styles.css .is-textflow */
+(function () {
+  if (!window.matchMedia || !Element.prototype.animate) return;
+  var hover = window.matchMedia("(hover: hover)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var CARD = ".card, .vod-card, .hl-tile, .catch-card";
+  var TEXT = ".card__title, .vod-card__title, .card__channel > span, .hl-tile__title, .hl-tile__sub, .catch-card__title, .catch-card__sub, .card__meta > span";
+  var SPEED = 45, FADE = 16; /* 끝의 흐린 16 만큼 더 가서 마지막 글자까지 또렷하게 */
+  var card = null, runs = [];
+
+  function stop() {
+    runs.forEach(function (r) {
+      r.anim.cancel();
+      while (r.run.firstChild) r.el.insertBefore(r.run.firstChild, r.run);
+      r.run.remove();
+      r.el.classList.remove("is-textflow");
+    });
+    runs = [];
+    card = null;
+  }
+
+  function start(c) {
+    card = c;
+    var long = [].filter.call(c.querySelectorAll(TEXT), function (el) {
+      return el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).whiteSpace === "nowrap";
+    });
+    long.forEach(function (el) {
+      var run = document.createElement("span");
+      run.className = "textflow__run";
+      while (el.firstChild) run.appendChild(el.firstChild);
+      el.appendChild(run);
+      el.classList.add("is-textflow");
+      var dist = run.offsetWidth - el.clientWidth + FADE;
+      runs.push({ el: el, run: run, anim: run.animate(
+        [{ transform: "translateX(0)" }, { transform: "translateX(" + -dist + "px)" }],
+        { duration: dist / SPEED * 1000, easing: "linear", fill: "forwards" }) });
+    });
+  }
+
+  document.addEventListener("mouseover", function (e) {
+    var c = e.target.closest ? e.target.closest(CARD) : null;
+    if (c === card) return;
+    stop();
+    if (c && hover.matches && !calm.matches) start(c);
+  });
+  document.documentElement.addEventListener("mouseleave", stop);
 })();

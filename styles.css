@@ -2435,20 +2435,25 @@ ul {
 .card-rows--rich .card-row {
   gap: 20px;
 }
-/* 홈 라이브 카드 — 화면이 넓어지면 한 줄 4 → 5 → 6개, 늘 두 줄을 꽉 채움 (2026-12-29 사용자 요청, SOOP 메인 참고).
-   기준은 본문(.main) 폭 — LNB 를 펼친 상태로 화면 1500 부터 5개, 1920 을 넘으면 6개. LNB 를 접으면 그만큼 일찍 늘어남 */
+/* 홈 라이브 카드 열 수 — 4열 → 화면 1905 부터 5열 → 1921 부터 6열, 늘 두 줄 (2026-12-29 사용자 요청, 가이드 69573:72885 의 5열까지에 6열을 더함).
+   1905 = 1920 에서 스크롤바 15 를 뺀 폭 → 1920 모니터는 스크롤바가 있든 없든 5열. LNB 를 접으면(70) 5열이 190 일찍(1715) 시작 */
 .card-row--wide { display: none; }
 @media (min-width: 768px) {
   .page--home .card-rows--rich { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 40px 20px; }
   .page--home .card-rows--rich .card-row:not(.card-row--wide) { display: contents; }
-}
-@container (min-width: 1240px) {
-  .page--home .card-rows--rich { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .page--home .card-rows--rich .card-row--wide { display: contents; }
   .page--home .card-row--wide .card:nth-child(n + 3) { display: none; }
 }
-@container (min-width: 1661px) {
-  .page--home .card-rows--rich { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (min-width: 1715px) {
+  [data-lnb="mini"] .page--home .card-rows--rich { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  [data-lnb="mini"] .page--home .card-rows--rich .card-row--wide { display: contents; }
+}
+@media (min-width: 1905px) {
+  .page--home .card-rows--rich { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .page--home .card-rows--rich .card-row--wide { display: contents; }
+}
+@media (min-width: 1921px) {
+  .page--home .card-rows--rich,
+  [data-lnb="mini"] .page--home .card-rows--rich { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .page--home .card-row--wide .card:nth-child(n + 3) { display: flex; }
 }
 .card--rich {
@@ -2637,6 +2642,25 @@ ul {
   line-height: normal;
   color: #4782ff;
 }
+
+/* 홈 라이브 카드 — Card / Video Thumbnail (69591:7328): 썸네일 16:9 · 모서리 10, 정보는 제목 → 2 → 채널 · 카테고리 한 줄.
+   날짜 · 태그 칩 · 인증 배지 없음. 홈에만 (라이브 목록 · 영상 상세의 카드는 이전 그대로) */
+.page--home .card--rich .card__thumb { aspect-ratio: 16 / 9; border-radius: 10px; }
+.page--home .card--rich .card__live,
+.page--home .card--rich .card__viewers { color: #fff; }
+.page--home .card--rich .card__text { gap: 2px; }
+.page--home .card--rich .card__title { margin-bottom: 0; color: var(--color-text-normal); }
+.page--home .card--rich .card__channel { flex: 0 1 auto; min-width: 0; font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: 0; color: var(--color-text-depth-300); }
+.card__line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.card__line .card__channel { margin-right: -6px; }
+.card__line .card__dot { background: var(--color-text-depth-400); }
+.card__cat { flex: none; font-size: 11px; font-weight: 700; line-height: 16px; letter-spacing: 0.5px; color: var(--color-text-normal); white-space: nowrap; }
+.page--home .card__meta img { border-radius: 50%; object-fit: cover; }
+.page--home .card--ad .card__title { display: block; white-space: nowrap; }
+[data-theme="light"] .page--home .card--rich .card__title,
+[data-theme="light"] .card__cat { color: #191b24; }
+[data-theme="light"] .page--home .card--rich .card__channel { color: #515e71; }
+[data-theme="light"] .card__line .card__dot { background: #515e71; }
 
 /* 신입 스트리머 VOD 카드 (64586:116427) — 제목 Bold, 채널 12px, 아래 태그 */
 .vod-card--rich {
@@ -17864,8 +17888,8 @@ button.subnav__tab {
 /* ------------------------------------------------------------
    홈 인기 Catch (2026-11-27 사용자 요청, SOOP 메인 '인기 Catch' 참고 [구현 제안 · 시안 없음])
    유튜브 라이브 탑 50 ↔ 신입 스트리머 사이. 세로 9:16 카드 가로 줄 + 좌우 화살표.
-   카드 글자는 홈 카드 부품(.card__meta), 제목은 신입 스트리머 카드 제목(.vod-card__title)과 같은 값.
-   PC 카드 사이 20(design.md 6장), 한 화면 6장(1124 기준 약 171 × 304) · 콘텐츠 1300 이상 7장 · 1000 미만 4장
+   카드 = Figma Card / Shorts 69603:11303 (2026-12-29) — 썸네일 5:8(SOOP 메인 인기 Catch, 시안은 9:16) · 모서리 10 → 10 → 제목 Bold 14/20 → 4 → 채널명 · 조회 Medium 12/16.
+   사이 20, 카드 폭 약 125~208(SOOP)로 두고 폭이 넓어지면 장수를 늘림
    ------------------------------------------------------------ */
 .catch {
   position: relative;
@@ -17873,7 +17897,7 @@ button.subnav__tab {
 }
 .catch__track {
   --catch-gap: 20px;
-  --catch-n: 6;
+  --catch-n: 2;
   display: flex;
   gap: var(--catch-gap);
   margin: 0;
@@ -17886,8 +17910,15 @@ button.subnav__tab {
   overscroll-behavior-x: contain;
 }
 .catch__track::-webkit-scrollbar { display: none; }
-@container catch (min-width: 1300px) { .catch__track { --catch-n: 7; } }
-@container catch (max-width: 999px) { .catch__track { --catch-n: 4; } }
+/* 한 화면 장수 — 카드 폭을 SOOP 메인 인기 Catch 처럼 약 125~208 로 두고 폭이 넓어지면 장수를 늘림(최대 10) */
+@container catch (min-width: 415px) { .catch__track, .catch__nav { --catch-n: 3; } }
+@container catch (min-width: 560px) { .catch__track, .catch__nav { --catch-n: 4; } }
+@container catch (min-width: 705px) { .catch__track, .catch__nav { --catch-n: 5; } }
+@container catch (min-width: 850px) { .catch__track, .catch__nav { --catch-n: 6; } }
+@container catch (min-width: 995px) { .catch__track, .catch__nav { --catch-n: 7; } }
+@container catch (min-width: 1140px) { .catch__track, .catch__nav { --catch-n: 8; } }
+@container catch (min-width: 1290px) { .catch__track, .catch__nav { --catch-n: 9; } }
+@container catch (min-width: 1430px) { .catch__track, .catch__nav { --catch-n: 10; } }
 .catch-card {
   flex: 0 0 calc((100% - (var(--catch-n) - 1) * var(--catch-gap)) / var(--catch-n));
   min-width: 0;
@@ -17896,13 +17927,13 @@ button.subnav__tab {
 .catch-card__link {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   color: inherit;
   text-decoration: none;
 }
 .catch-card__thumb {
   position: relative;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 5 / 8;
   border-radius: 10px;
   background: var(--border-thumb);
   overflow: hidden;
@@ -17919,49 +17950,116 @@ button.subnav__tab {
   outline: 2px solid var(--color-interaction-focus, #81b3ff);
   outline-offset: 2px;
 }
-/* 아래 어둡게 — 조회수 · 길이 글자가 밝은 썸네일에서도 읽히게 */
-.catch-card__thumb::after {
+/* 가로형 — 16:9 원본을 가운데 그대로, 뒤는 같은 그림을 흐리게(13) + 검정 16% */
+.catch-card__thumb .catch-card__blur {
+  position: absolute;
+  inset: -9.24% -16.42%;
+  width: 132.84%;
+  max-width: none;
+  height: 118.48%;
+  filter: blur(13px);
+}
+.catch-card__thumb--wide::before {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 30%;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
-  pointer-events: none;
-}
-/* 조회수 · 길이 배지 — 홈 카드 시청자 배지(.card--rich .card__viewers, Overlay Gray 70)와 같은 모양 */
-.catch-card__views,
-.catch-card__len {
-  position: absolute;
-  bottom: 8px;
+  inset: 0;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  padding: 2px 4px 1px;
-  border-radius: 4px;
-  background: rgba(18, 18, 18, 0.7);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  color: #fff;
+  background: rgba(0, 0, 0, 0.16);
 }
-.catch-card__views { left: 8px; }
-.catch-card__len { right: 8px; }
-.catch-card__title {
+.catch-card__thumb .catch-card__fit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: auto 0;
+}
+.catch-card__link:hover .catch-card__thumb .catch-card__blur { transform: none; }
+.catch-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.catch-card__title,
+.catch-card__sub {
   margin: 0;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.catch-card .card__meta { margin-top: -6px; min-width: 0; }
-.catch-card .card__meta img { border-radius: 50%; object-fit: cover; }
-.catch-card .card__meta span { overflow: hidden; text-overflow: ellipsis; }
+.catch-card__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--color-text-normal);
+}
+.catch-card__sub {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-text-depth-300);
+}
+/* 라이트 — 홈 라이브 카드 제목 · 채널명과 같은 색 */
+[data-theme="light"] .catch-card__title { color: #191b24; }
+[data-theme="light"] .catch-card__sub { color: #515e71; }
 
+/* 라이브 카드(쇼츠 사이에 섞임) — 왼쪽 위 LIVE, 홈 2 × 2 칸(.hl-tile__live)과 같은 모양 */
+.catch-card__live {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ff4242;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  color: #fff;
+}
+/* 섹션 상자 (2026-12-29 사용자 요청) — 구성만 IA 기획서 '쇼츠 · 라이브' 참고: 왼쪽 제목 · 아래 캐릭터 / 오른쪽 위 전체보기 · 카드 줄.
+   상자는 DS 값(BG 300 · Border 100 · 모서리 12). 왼쪽 260 + 20 뒤부터 카드 줄 */
+.catch-box {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px;
+  padding: 19px;
+  border: 1px solid var(--color-border-100);
+  border-radius: 12px;
+  background: var(--color-bg-300);
+}
+[data-theme="light"] .catch-box { border-color: var(--quick-card-bg-hover); background: var(--quick-card-bg); }
+[data-theme="light"] .catch-box__desc { color: #5f6877; }
+.catch-box__side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.catch-box__side h2 { white-space: nowrap; }
+.catch-box__desc {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text-depth-300);
+}
+.catch-box__mascot {
+  display: block;
+  width: 220px;
+  margin: auto auto 0;
+}
+.catch-box__mascot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.catch-box__main { min-width: 0; }
+.catch-box__all {
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
 /* 좌우 화살표 — 썸네일 세로 가운데, 줄 바깥으로 반쯤(본문 좌우 여백 28 안). 끝이면 숨김 */
 .catch__nav {
   position: absolute;
@@ -17972,8 +18070,8 @@ button.subnav__tab {
   justify-content: center;
   width: 40px;
   height: 40px;
-  /* 카드 폭 × 16/9 = 썸네일 높이, 그 가운데 */
-  margin-top: calc((100cqw - (var(--catch-n, 6) - 1) * 20px) / var(--catch-n, 6) * 8 / 9 - 20px);
+  /* 카드 폭 × 8/5 = 썸네일 높이, 그 가운데 */
+  margin-top: calc((100cqw - (var(--catch-n, 4) - 1) * 20px) / var(--catch-n, 4) * 4 / 5 - 20px);
   border: 1px solid var(--color-border-400);
   border-radius: 9999px;
   background: var(--color-bg-400);
@@ -17997,8 +18095,6 @@ button.subnav__tab {
   opacity: 0;
   pointer-events: none;
 }
-@container catch (min-width: 1300px) { .catch__nav { --catch-n: 7; } }
-@container catch (max-width: 999px) { .catch__nav { --catch-n: 4; } }
 @media (prefers-reduced-motion: reduce) {
   .catch__track { scroll-behavior: auto; }
   .catch-card__thumb img, .catch__nav { transition: none; }
@@ -18013,9 +18109,12 @@ button.subnav__tab {
     scroll-padding: 0 16px;
   }
   .catch-card { flex: 0 0 132px; }
-  .catch-card__link { gap: 10px; }
-  .catch-card__title { font-size: 14px; }
-  .catch-card .card__meta span { font-size: 12px; }
+  /* 상자: 제목 · 캐릭터 한 줄 → 전체보기 → 카드 줄(상자 끝까지) */
+  .catch-box { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; overflow: hidden; }
+  .catch-box__side { flex-direction: row; align-items: center; gap: 8px; }
+  .catch-box__desc { margin: 0; }
+  .catch-box__mascot { width: 64px; margin: -8px 0 -8px auto; }
+  .catch-box__all { margin-bottom: 12px; }
   .catch__nav { display: none; }
 }
 
@@ -18369,7 +18468,7 @@ button.subnav__tab {
 
 /* ===== 홈 공지 배너 슬라이드 (로그아웃, Figma 68734:33897 · 2026-12-09) =====
    글 · 그림은 시안, 모양 · 움직임은 씨미(ci.me) 상단 배너 참고(사용자 요청):
-   카드는 사이 없이 한 띠(모서리 12 · BG 400) + 1px 구분선(사용자 요청), 한 화면 4장(띠 폭 1140 미만 3 · 860 미만 2 — JS 가 --qc-per, 카드 약 280 이상),
+   카드는 사이 없이 한 띠(모서리 12 · BG 400) + 1px 구분선(사용자 요청), 한 화면 장수는 씨미 기준(2026-12-29) 화면 1600 이상 4 · 1024 이상 3 · 그 아래 2 — JS 가 --qc-per,
    5초마다 한 장씩 0.4초 cubic-bezier(0.22, 0.61, 0.36, 1), 끝나면 앞 카드 복제본으로 이어져 끊김 없이 돎,
    마우스 · 포커스 중엔 멈추고 양끝에 넘김 화살표.
    글자는 씨미 크기 — 제목 14/21 · 설명 Medium 13/19.5 한 줄 · 링크 13/19.5, 줄 사이 0. 제목만 S-Core Dream 16, 나머지는 기본 서체(스포카)라
@@ -18378,10 +18477,13 @@ button.subnav__tab {
   --qc-per: 4;
   position: relative;
 }
-/* 모바일(<768) · 로그인 상태는 원래 규칙대로 숨김 — PC 로그아웃에서만 grid 대신 block */
+/* 모바일(<768)은 원래 규칙대로 숨김 — PC 는 로그아웃 · 로그인 모두 보임(2026-12-29 사용자 요청, 이전엔 로그아웃만) */
 @media (min-width: 768px) {
   [data-auth="out"] .quick-cards--slide,
+  [data-auth="in"] .quick-cards--slide,
   html:not([data-auth]) .quick-cards--slide { display: block; }
+  /* 본문 맨 위 — 아래 추천 라이브 · 히어로까지 28 (2026-12-29 사용자 요청) */
+  .quick-cards--slide { margin: 0 0 28px; }
 }
 /* 카드는 사이 없이 한 띠(BG 400 · 모서리 12)에 붙이고 사이는 1px 선(Border 300) — 사용자 요청(씨미의 떨어진 카드와 다르게) */
 .quick-cards__view {
@@ -19896,6 +19998,14 @@ button.subnav__tab {
   /* 파일로 직접 열면 YouTube 가 막혀 영상 대신 그림을 천천히 확대 */
   .hl-tile.is-still .hl-tile__thumb { transform: scale(1.14); transition: transform 6s linear; }
 }
+/* 넓은 화면(콘텐츠 1800 이상 = LNB 를 펼친 화면 약 2116 이상)은 치지직 메인 비율 — 5칸 중 플레이어 3칸 · 2 × 2 가 2칸 (2026-12-29 사용자 요청).
+   높이는 16:9 썸네일 두 줄에 맞추고, 플레이어 영상은 칸을 꽉 채워 위아래가 잘림. 그보다 좁으면 치지직처럼 50 : 50 */
+@container (min-width: 1800px) {
+  .hero-live__player { --hl-w: calc((100cqw - 48px) / 5 * 3 + 24px); flex-basis: var(--hl-w); aspect-ratio: auto; }
+  .hero-live__frame { top: 50%; height: calc(var(--hl-w) * 9 / 16); transform: translateY(-50%); }
+  .hero-live__grid { grid-template-rows: auto auto; }
+  .hl-tile { aspect-ratio: 16 / 9; }
+}
 /* 플레이어가 좁으면(콘텐츠 1000 미만) 태그 · 지금 시청하기를 숨김 — 플레이어를 누르면 방송 보기 [구현 제안] */
 @container (max-width: 999px) {
   .hero-live__tags,
@@ -19904,3 +20014,11 @@ button.subnav__tab {
 @media (prefers-reduced-motion: reduce) {
   .hl-tile__thumb, .hl-tile__media, .hl-tile.is-still .hl-tile__thumb { transition: none; transform: none !important; }
 }
+
+/* 긴 제목 · 이름 전광판 (app.js 끝) — 흐르는 동안 "…" 대신 오른쪽 끝 16 을 흐리게 */
+.is-textflow {
+  text-overflow: clip !important;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent);
+}
+.is-textflow > .textflow__run { display: inline-block; min-width: max-content; overflow: visible; vertical-align: top; white-space: nowrap; will-change: transform; }
