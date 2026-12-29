@@ -614,15 +614,15 @@
 
   var YT_DEMO = "0sfDth4lMLc";
   var FEATURED = [
-    { name: "YM상사", title: "YM상사 시즌7 7화 팀전", tags: ["엑셀", "팀플레이", "서바이벌"], viewers: "584", avatar: "assets/watch/v4/avatar-ymss.jpg", ytId: YT_DEMO },
-    { name: "YC레이블", title: "YC레이블 21회차, 팀전대결!", tags: ["#인디", "팀플레이", "서바이벌"], viewers: "2,051", avatar: "assets/home/avatar/chatting.png", ytId: YT_DEMO },
-    { name: "[앙엔터] 앙앙~진국 (Jinguk)", title: "[앙스티보이즈 17회차] 일반 회차", tags: ["#인디", "팀플레이", "서바이벌"], viewers: "2,051", avatar: "assets/home/avatar/lol.png", ytId: YT_DEMO },
-    { name: "목격자K", title: "목격자K 나이트 워치", tags: ["#인디", "팀플레이", "서바이벌"], viewers: "857", avatar: "assets/home/avatar/default.svg", ytId: YT_DEMO },
-    { name: "큰별TV", title: "🔴 WORLD CUP SEMIFINAL", tags: ["#버추얼", "관전", "스포츠"], viewers: "2,051", avatar: "assets/home/avatar/vtuber-white.png", ytId: YT_DEMO },
-    { name: "리르", title: "NEW리르💙마크 그냥", tags: ["#게임", "마인크래프트", "NEW"], viewers: "857", avatar: "assets/home/avatar/vtuber-purple.png", ytId: YT_DEMO },
-    { name: "침착맨 원본 박물관", title: "침펄풍 매력적인 악당 월드컵", tags: ["#LIVE", "#TALK"], viewers: "2,051", avatar: "assets/home/avatar/chim.png", ytId: YT_DEMO },
-    { name: "우왁굳의 게임방송", title: "파산게임2 팀전 리턴즈", tags: ["#인디", "팀플레이", "서바이벌"], viewers: "2,051", avatar: "assets/home/avatar/bear.jpg", ytId: YT_DEMO },
-    { name: "견자희의 게임방송", title: "파이널판타지 리버스 데모 플레이", tags: ["#LIVE", "플스5", "콘솔", "데모"], viewers: "20", avatar: "assets/home/avatar/vtuber-blue.png", ytId: YT_DEMO }
+    { name: "YM상사", title: "YM상사 시즌7 7화 팀전", viewers: "584", avatar: "assets/watch/v4/avatar-ymss.jpg", ytId: YT_DEMO },
+    { name: "YC레이블", title: "YC레이블 21회차, 팀전대결!", viewers: "2,051", avatar: "assets/home/avatar/chatting.png", ytId: YT_DEMO },
+    { name: "[앙엔터] 앙앙~진국 (Jinguk)", title: "[앙스티보이즈 17회차] 일반 회차", viewers: "2,051", avatar: "assets/home/avatar/lol.png", ytId: YT_DEMO },
+    { name: "목격자K", title: "목격자K 나이트 워치", viewers: "857", avatar: "assets/home/avatar/default.svg", ytId: YT_DEMO },
+    { name: "큰별TV", title: "🔴 WORLD CUP SEMIFINAL", viewers: "2,051", avatar: "assets/home/avatar/vtuber-white.png", ytId: YT_DEMO },
+    { name: "리르", title: "NEW리르💙마크 그냥", viewers: "857", avatar: "assets/home/avatar/vtuber-purple.png", ytId: YT_DEMO },
+    { name: "침착맨 원본 박물관", title: "침펄풍 매력적인 악당 월드컵", viewers: "2,051", avatar: "assets/home/avatar/chim.png", ytId: YT_DEMO },
+    { name: "우왁굳의 게임방송", title: "파산게임2 팀전 리턴즈", viewers: "2,051", avatar: "assets/home/avatar/bear.jpg", ytId: YT_DEMO },
+    { name: "견자희의 게임방송", title: "파이널판타지 리버스 데모 플레이", viewers: "20", avatar: "assets/home/avatar/vtuber-blue.png", ytId: YT_DEMO }
   ];
 
   var player = box.querySelector("[data-hl-player]");
@@ -632,6 +632,14 @@
   var i = 0;
   var muted = true;
   var loadedId = null;
+  // 자동재생 토글 (2026-12-29 사용자 요청, IA 기획서) — 끄면 영상 대신 정지 그림. 이 브라우저에 저장. 모바일은 토글이 없어 늘 재생
+  var poster = box.querySelector("[data-hl-poster]");
+  var autoSw = box.querySelector("[data-hl-auto]");
+  var AUTO_KEY = "funnation-hero-autoplay";
+  var mobileMQ = matchMedia("(max-width: 767px)");
+  var auto = true;
+  try { auto = localStorage.getItem(AUTO_KEY) !== "0"; } catch (e) {}
+  autoSw.checked = auto;
 
   if (blocked) {
     player.hidden = true;
@@ -654,13 +662,7 @@
     fitTitle();
     box.querySelector("[data-hl-viewers]").textContent = f.viewers;
     box.querySelector("[data-hl-avatar]").src = f.avatar;
-    var tags = box.querySelector("[data-hl-tags]");
-    tags.textContent = "";
-    f.tags.forEach(function (t) {
-      var li = document.createElement("li");
-      li.textContent = t;
-      tags.appendChild(li);
-    });
+    poster.src = "https://i.ytimg.com/vi/" + f.ytId + "/maxresdefault.jpg";
     sync();
   }
 
@@ -668,7 +670,11 @@
   function sync() {
     if (blocked) return;
     var id = FEATURED[i].ytId;
-    if (!visible()) {
+    var play = auto || mobileMQ.matches;
+    player.hidden = !play;
+    poster.hidden = play;
+    muteBtn.hidden = !play;
+    if (!visible() || !play) {
       if (loadedId) {
         player.removeAttribute("src");
         loadedId = null;
@@ -687,10 +693,16 @@
 
   box.addEventListener("click", function (e) {
     // 영상(빈 곳)을 누르면 방송 보기로 — 영상 iframe 은 눌리지 않게 막아 둠 (SOOP 메인처럼)
-    if (!e.target.closest("a, button") && e.target.closest(".hero-live__player")) {
+    if (!e.target.closest("a, button, label") && e.target.closest(".hero-live__player")) {
       var link = box.querySelector("[data-hl-link]");
       if (link) location.href = link.getAttribute("href");
     }
+  });
+
+  autoSw.addEventListener("change", function () {
+    auto = autoSw.checked;
+    try { localStorage.setItem(AUTO_KEY, auto ? "1" : "0"); } catch (e) {}
+    sync();
   });
 
   muteBtn.addEventListener("click", function () {
@@ -703,7 +715,6 @@
   /* 모바일 제목 말줄임 — CSS text-overflow 는 띄어쓰기 뒤에서 잘리면 "시즌7 …" 처럼 공백이 남아(글꼴마다 자르는 자리가 다름)
      직접 잘라 끝 공백을 지우고 "…" 를 붙임 (2026-11-24 사용자 요청). PC 는 CSS 두 줄 말줄임 그대로 */
   var titleEl = box.querySelector("[data-hl-title]");
-  var mobileMQ = matchMedia("(max-width: 767px)");
   function fitTitle() {
     var full = FEATURED[i].title;
     titleEl.textContent = full;
