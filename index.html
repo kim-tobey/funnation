@@ -412,6 +412,50 @@
             </div>
           </div>
 
+          <!-- 오른쪽 절반 2 × 2 추천 방송 (2026-12-29 사용자 요청, chear.live 메인 참고) — 마우스를 올리면 그 자리에서 소리 없이 재생(app.js "2 × 2 미리보기").
+               [샘플] YouTube 영상 · 제목 · 채널 이름은 원본 그대로, 시청자 수 · 사진은 데모 값. PC 만(모바일은 플레이어만) -->
+          <ul class="hero-live__grid" aria-label="추천 방송">
+            <li class="hl-tile" data-yt="5eKsnc6QI4k" data-start="120">
+              <img class="hl-tile__thumb" src="https://i.ytimg.com/vi/5eKsnc6QI4k/maxresdefault.jpg" alt="">
+              <span class="hl-tile__media" aria-hidden="true"></span>
+              <a class="hl-tile__link" href="watch.html" aria-label="풀】 치지직 그님티 [2026.08.11] 방송 보기"></a>
+              <div class="hl-tile__status"><span class="hl-tile__live">LIVE</span><span class="hl-tile__viewers">2,051명 시청</span></div>
+              <div class="hl-tile__info">
+                <img class="hl-tile__avatar" src="assets/home/avatar/vtuber-green.png" width="28" height="28" alt="">
+                <div class="hl-tile__text"><p class="hl-tile__title">풀】 치지직 그님티 [2026.08.11]</p><p class="hl-tile__sub">플러리 다시보기 · 토크</p></div>
+              </div>
+            </li>
+            <li class="hl-tile" data-yt="gQ37l6TrIgY" data-start="60">
+              <img class="hl-tile__thumb" src="https://i.ytimg.com/vi/gQ37l6TrIgY/maxresdefault.jpg" alt="">
+              <span class="hl-tile__media" aria-hidden="true"></span>
+              <a class="hl-tile__link" href="watch.html" aria-label="역대급 스케일! 100인 스트리머가 다 같이 모이면 생기는 일 방송 보기"></a>
+              <div class="hl-tile__status"><span class="hl-tile__live">LIVE</span><span class="hl-tile__viewers">1,853명 시청</span></div>
+              <div class="hl-tile__info">
+                <img class="hl-tile__avatar" src="assets/home/avatar/pixel.png" width="28" height="28" alt="">
+                <div class="hl-tile__text"><p class="hl-tile__title">역대급 스케일! 100인 스트리머가 다 같이 모이면 생기는 일</p><p class="hl-tile__sub">개복어 · 게임</p></div>
+              </div>
+            </li>
+            <li class="hl-tile" data-yt="LP1koFjbs4U" data-start="60">
+              <img class="hl-tile__thumb" src="https://i.ytimg.com/vi/LP1koFjbs4U/maxresdefault.jpg" alt="">
+              <span class="hl-tile__media" aria-hidden="true"></span>
+              <a class="hl-tile__link" href="watch.html" aria-label="합방하기 힘든 스트리머 탑3 [2025년 8월 하이라이트] 방송 보기"></a>
+              <div class="hl-tile__status"><span class="hl-tile__live">LIVE</span><span class="hl-tile__viewers">1,204명 시청</span></div>
+              <div class="hl-tile__info">
+                <img class="hl-tile__avatar" src="assets/home/avatar/vtuber-white.png" width="28" height="28" alt="">
+                <div class="hl-tile__text"><p class="hl-tile__title">합방하기 힘든 스트리머 탑3 [2025년 8월 하이라이트]</p><p class="hl-tile__sub">나나양 · 버추얼</p></div>
+              </div>
+            </li>
+            <li class="hl-tile" data-yt="-2HtSWkHlFE" data-start="600">
+              <img class="hl-tile__thumb" src="https://i.ytimg.com/vi/-2HtSWkHlFE/maxresdefault.jpg" alt="">
+              <span class="hl-tile__media" aria-hidden="true"></span>
+              <a class="hl-tile__link" href="watch.html" aria-label="1부 마인크래프트[그냥서버:적자생존] [26.10.01] 방송 보기"></a>
+              <div class="hl-tile__status"><span class="hl-tile__live">LIVE</span><span class="hl-tile__viewers">857명 시청</span></div>
+              <div class="hl-tile__info">
+                <img class="hl-tile__avatar" src="assets/home/avatar/vtuber-blue.png" width="28" height="28" alt="">
+                <div class="hl-tile__text"><p class="hl-tile__title">1부 마인크래프트[그냥서버:적자생존] [26.10.01]</p><p class="hl-tile__sub">은설호 다시보기 EunSeolHo Replay · 마인크래프트</p></div>
+              </div>
+            </li>
+          </ul>
         </section>
 
         <!-- Hero -->
@@ -772,6 +816,77 @@
                 </div>
               </article>
             </div>
+            <!-- 넓은 화면용 [샘플] — 한 줄 5개면 앞 2장, 6개면 4장 모두 보임 (그보다 좁으면 숨김, styles.css .card-row--wide) -->
+            <div class="card-row card-row--wide">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/home/talk8.png" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">1,204명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/home/avatar/vtuber-purple.png" width="40" height="40" alt="">
+                  <div class="card__text">
+                    <p class="card__title">오늘은 다이아 갈 때까지</p>
+                    <div>
+                      <p class="card__channel"><span>하린이</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
+                      <p class="card__sub"><span>리그오브레전드</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
+                    </div>
+                    <ul class="tags"><li>#게임</li><li>팀플레이</li></ul>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/imgThumbnail10.png" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">986명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/home/avatar/bear.jpg" width="40" height="40" alt="">
+                  <div class="card__text">
+                    <p class="card__title">야구상담소 — 오늘 경기 같이 봐요</p>
+                    <div>
+                      <p class="card__channel"><span>야구상담소</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
+                      <p class="card__sub"><span>야구</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
+                    </div>
+                    <ul class="tags"><li>#스포츠</li><li>관전</li><li>토크</li></ul>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/imgThumbnail8.png" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">3,120명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/home/avatar/chim.png" width="40" height="40" alt="">
+                  <div class="card__text">
+                    <p class="card__title">잉글랜드 vs 아르헨티나 4강 중계</p>
+                    <div>
+                      <p class="card__channel"><span>축구보는형</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
+                      <p class="card__sub"><span>축구</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
+                    </div>
+                    <ul class="tags"><li>#스포츠</li><li>관전</li></ul>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/home/pop2.png" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">742명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/home/avatar/pixel.png" width="40" height="40" alt="">
+                  <div class="card__text">
+                    <p class="card__title">래더 14기 원포 활아마</p>
+                    <div>
+                      <p class="card__channel"><span>활아마 연구소</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
+                      <p class="card__sub"><span>디아블로2</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
+                    </div>
+                    <ul class="tags"><li>#게임</li><li>디아블로2</li></ul>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
 
           <div class="more-wrap">
@@ -919,6 +1034,77 @@
                       <p class="card__sub"><span>오버로드 유니콘</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
                     </div>
                     <ul class="tags"><li>#LIVE</li><li>플스5</li><li>스위치</li><li>콘솔</li></ul>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <!-- 넓은 화면용 [샘플] — 한 줄 5개면 앞 2장, 6개면 4장 모두 보임 (그보다 좁으면 숨김, styles.css .card-row--wide) -->
+            <div class="card-row card-row--wide">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/home/new1.png" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">1,853명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/home/avatar/chatting.png" width="40" height="40" alt="">
+                  <div class="card__text">
+                    <p class="card__title">주말 경기 리뷰 같이 해요</p>
+                    <div>
+                      <p class="card__channel"><span>스포츠클래식</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
+                      <p class="card__sub"><span>축구</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
+                    </div>
+                    <ul class="tags"><li>#스포츠</li><li>토크</li></ul>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/home/top5.png" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">654명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/home/avatar/vtuber-green.png" width="40" height="40" alt="">
+                  <div class="card__text">
+                    <p class="card__title">고멤마을 상점 제작</p>
+                    <div>
+                      <p class="card__channel"><span>고멤마을</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
+                      <p class="card__sub"><span>마인크래프트</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
+                    </div>
+                    <ul class="tags"><li>#게임</li><li>마인크래프트</li></ul>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/home/pop1.png" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,310명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/home/avatar/vtuber-blue.png" width="40" height="40" alt="">
+                  <div class="card__text">
+                    <p class="card__title">생방송 중! 편하게 놀다 가세요</p>
+                    <div>
+                      <p class="card__channel"><span>안경형</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
+                      <p class="card__sub"><span>토크</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
+                    </div>
+                    <ul class="tags"><li>#LIVE</li><li>#TALK</li></ul>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/home/pop5.png" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">1,077명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/home/avatar/bear.jpg" width="40" height="40" alt="">
+                  <div class="card__text">
+                    <p class="card__title">이적 시장 소식 정리</p>
+                    <div>
+                      <p class="card__channel"><span>축구보는형</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
+                      <p class="card__sub"><span>축구</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
+                    </div>
+                    <ul class="tags"><li>#스포츠</li><li>토크</li></ul>
                   </div>
                 </div>
               </article>

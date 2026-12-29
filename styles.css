@@ -1498,6 +1498,8 @@ ul {
   margin: 0 auto;
   padding: 28px 28px 40px;
 }
+/* 홈은 최대 폭 2560 (2026-12-29 사용자 요청, SOOP 메인과 같은 값) — 좌우 여백 28 포함, 더 넓으면 가운데 */
+.page--home .main__inner { max-width: 2560px; }
 
 /* ------------------------------------------------------------
    추천 라이브 (66498:205419) — 로그인 상태 PC 에서 히어로 슬라이더 · 퀵카드 대신.
@@ -2432,6 +2434,22 @@ ul {
 /* 추천 채널 카드 (65161:72586) — 4열 · 가로 gap 20 → 1124 에서 카드 266px */
 .card-rows--rich .card-row {
   gap: 20px;
+}
+/* 홈 라이브 카드 — 화면이 넓어지면 한 줄 4 → 5 → 6개, 늘 두 줄을 꽉 채움 (2026-12-29 사용자 요청, SOOP 메인 참고).
+   기준은 본문(.main) 폭 — LNB 를 펼친 상태로 화면 1500 부터 5개, 1920 을 넘으면 6개. LNB 를 접으면 그만큼 일찍 늘어남 */
+.card-row--wide { display: none; }
+@media (min-width: 768px) {
+  .page--home .card-rows--rich { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 40px 20px; }
+  .page--home .card-rows--rich .card-row:not(.card-row--wide) { display: contents; }
+}
+@container (min-width: 1240px) {
+  .page--home .card-rows--rich { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .page--home .card-rows--rich .card-row--wide { display: contents; }
+  .page--home .card-row--wide .card:nth-child(n + 3) { display: none; }
+}
+@container (min-width: 1661px) {
+  .page--home .card-rows--rich { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .page--home .card-row--wide .card:nth-child(n + 3) { display: flex; }
 }
 .card--rich {
   gap: 14px;
@@ -19818,3 +19836,71 @@ button.subnav__tab {
 .hof-card__name { width: fit-content; max-width: 100%; margin: 0 auto; }
 .hof-podium__name:hover, .hof-card__name:hover, .hof-row__name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .hof-card__name:focus-visible, .hof-row__name:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; border-radius: 4px; }
+
+/* ============================================================
+   홈 추천 라이브 — 왼쪽 절반 플레이어 + 오른쪽 절반 2 × 2 (2026-12-29 사용자 요청, chear.live 메인 참고)
+   4열 · 사이 12, 플레이어가 2열 × 2줄(16:9, 이전 높이 300 고정 대신). PC 만 — 모바일(<768)은 플레이어만 그대로.
+   플레이어 글자 배치는 처음 시안(66498:205419)처럼 시청자 수 왼쪽 위 · 음소거 오른쪽 위 · 정보 아래
+   ============================================================ */
+.hero-live__grid { display: none; }
+@media (min-width: 768px) {
+  .hero-live__player { flex: 0 0 calc(50% - 6px); height: auto; aspect-ratio: 16 / 9; }
+  /* YouTube 영상은 칸을 꽉 채우고, 위아래 80 씩 넘친 검은 띠에 제목 줄이 놓여 잘려 나감 */
+  .hero-live__frame,
+  .hl-tile__media iframe {
+    position: absolute; top: -80px; left: 0; width: 100%; height: calc(100% + 160px);
+    border: 0; transform: none; pointer-events: none;
+  }
+  .hero-live__player::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0.1) 50%, transparent 100%); }
+  .hero-live__off { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px 40px; }
+  .hero-live__off[hidden] { display: none; }
+  .hero-live__bar { top: 16px; bottom: auto; left: 16px; right: 16px; }
+  .hero-live__info {
+    top: auto; right: 20px; bottom: 20px; left: 20px; width: auto; max-width: none;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+  }
+  .hero-live__title { -webkit-line-clamp: 1; margin-top: 4px; font-size: clamp(20px, 2cqw, 30px); }
+  .hero-live__cta-wrap { grid-column: 3; margin-top: 0; }
+
+  .hero-live__grid {
+    flex: 1 1 0; min-width: 0; margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px;
+  }
+}
+.hl-tile { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 8px; background: #12131a; }
+.hl-tile__thumb,
+.hl-tile__media { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hl-tile__thumb { object-fit: cover; transition: transform 0.3s ease; }
+.hl-tile__media { opacity: 0; overflow: hidden; transition: opacity 0.3s ease; }
+.hl-tile.is-playing .hl-tile__media { opacity: 1; }
+.hl-tile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0, rgba(0, 0, 0, 0.8) 52px, transparent 110px); /* 그림 속 큰 글자와 제목이 겹쳐도 읽히게 글자 줄만 진하게 */
+}
+.hl-tile__link { position: absolute; inset: 0; z-index: 2; border-radius: 8px; }
+.hl-tile__link:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
+.hl-tile__status { position: absolute; top: 10px; left: 10px; z-index: 1; display: flex; gap: 4px; }
+.hl-tile__live,
+.hl-tile__viewers { padding: 0 6px; border-radius: 4px; font-size: 12px; font-weight: 500; line-height: 20px; color: #fff; white-space: nowrap; }
+.hl-tile__live { background: #ff4242; font-weight: 700; }
+.hl-tile__viewers { background: rgba(18, 18, 18, 0.7); }
+.hl-tile__info { position: absolute; right: 10px; bottom: 10px; left: 10px; z-index: 1; display: flex; align-items: center; gap: 8px; }
+.hl-tile__avatar { flex: none; width: 28px; height: 28px; border-radius: 9999px; object-fit: cover; background: #1f212e; }
+.hl-tile__text { min-width: 0; }
+.hl-tile__title,
+.hl-tile__sub { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hl-tile__title { font-size: 14px; font-weight: 700; line-height: 20px; color: #fff; }
+.hl-tile__sub { font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, 0.7); }
+@media (hover: hover) {
+  .hl-tile:hover .hl-tile__thumb { transform: scale(1.03); }
+  /* 파일로 직접 열면 YouTube 가 막혀 영상 대신 그림을 천천히 확대 */
+  .hl-tile.is-still .hl-tile__thumb { transform: scale(1.14); transition: transform 6s linear; }
+}
+/* 플레이어가 좁으면(콘텐츠 1000 미만) 태그 · 지금 시청하기를 숨김 — 플레이어를 누르면 방송 보기 [구현 제안] */
+@container (max-width: 999px) {
+  .hero-live__tags,
+  .hero-live__info .hero-live__cta-wrap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl-tile__thumb, .hl-tile__media, .hl-tile.is-still .hl-tile__thumb { transition: none; transform: none !important; }
+}
