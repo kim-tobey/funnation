@@ -3826,14 +3826,87 @@ document.addEventListener("click", function (e) {
   syncPh();
 })();
 
-/* GNB 사람 아이콘 "내 정보" (PC) — 내 정보 페이지로 이동 */
+/* GNB 프로필 사진 "내 정보" (PC) — 마우스를 올리면 바로 드롭다운(#me-pop), 사진과 메뉴를 모두 벗어나면 0.2초 뒤 닫힘 (2026-12-30 사용자 요청, 이전엔 툴팁 + 눌러서 열기).
+   터치 · 키보드는 눌러서 열고 닫음. 메뉴 구성은 2026-12-29 IA 기획서 기준.
+   바깥 누름 · Esc · 메뉴 선택 · 창 폭 변경이면 닫힘 */
 (function () {
-  var btns = document.querySelectorAll('.top-nav .nav-icon[aria-label="내 정보"]');
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].addEventListener("click", function () {
-      if (!document.querySelector(".page--profile")) location.href = "profile.html";
+  var btn = document.querySelector("[data-me-btn]"), pop = document.getElementById("me-pop");
+  if (!btn || !pop) return;
+  var root = document.documentElement;
+  var themeBtns = pop.querySelectorAll("[data-me-theme]");
+
+  function close() {
+    pop.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  }
+  function open() {
+    pop.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    var wrap = pop.offsetParent.getBoundingClientRect(), r = btn.getBoundingClientRect();
+    pop.style.left = Math.max(r.right - pop.offsetWidth, 8) - wrap.left + "px";
+    pop.style.top = r.bottom + 3 - wrap.top + "px";
+  }
+  // 마우스 — 사진에서 메뉴로 건너가는 틈(3px)에서 닫히지 않게 잠깐 기다렸다 닫음
+  var hovering = false, timer = 0;
+  function enter(e) {
+    if (e.pointerType !== "mouse") return;
+    hovering = true;
+    clearTimeout(timer);
+    if (pop.hidden) {
+      // 언어 팝업이 열려 있으면 겹치지 않게 닫음
+      var lang = document.querySelector('[data-lang-btn][aria-expanded="true"]');
+      if (lang) lang.click();
+      open();
+    }
+  }
+  function leave(e) {
+    if (e.pointerType !== "mouse") return;
+    hovering = false;
+    clearTimeout(timer);
+    timer = setTimeout(close, 200);
+  }
+  [btn, pop].forEach(function (el) {
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+  });
+  btn.addEventListener("click", function (e) {
+    // 마우스로 올려 이미 열린 메뉴는 눌러도 닫지 않음 (키보드 누름은 detail 0)
+    if (pop.hidden) open();
+    else if (!hovering || e.detail === 0) close();
+  });
+  document.addEventListener("click", function (e) {
+    // 테마 버튼은 LNB 테마 스위치를 코드로 누르므로(isTrusted 아님) 바깥 누름으로 치지 않음
+    if (pop.hidden || !e.isTrusted || btn.contains(e.target)) return;
+    if (!pop.contains(e.target) || e.target.closest("a")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || pop.hidden) return;
+    e.stopImmediatePropagation();
+    close();
+    btn.focus();
+  }, true);
+  window.addEventListener("resize", close);
+
+  // 화면 테마 — LNB 의 테마 스위치와 같은 값
+  function syncTheme() {
+    for (var i = 0; i < themeBtns.length; i++)
+      themeBtns[i].setAttribute("aria-pressed", themeBtns[i].getAttribute("data-me-theme") === root.getAttribute("data-theme") ? "true" : "false");
+  }
+  for (var i = 0; i < themeBtns.length; i++) {
+    themeBtns[i].addEventListener("click", function () {
+      if (this.getAttribute("data-me-theme") !== root.getAttribute("data-theme")) document.getElementById("theme-toggle").click();
     });
   }
+  new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  syncTheme();
+
+  // 로그아웃 — 내 정보 페이지의 로그아웃과 같게: 로그인 상태만 끄고 홈으로
+  pop.querySelector("[data-me-logout]").addEventListener("click", function () {
+    close();
+    var auth = document.getElementById("auth-btn");
+    if (auth && root.getAttribute("data-auth") !== "out") auth.click();
+    if (!document.querySelector(".page--home")) location.href = "index.html";
+  });
 })();
 
 /* 내 정보 (profile.html · Figma "내 정보" 보드 66398:153864) — 확인 모달 · 표시 토글(바로 저장 + 토스트) · 다음 등급 미리보기 */
@@ -4756,9 +4829,11 @@ document.addEventListener("click", function (e) {
 (function () {
   var html = document.documentElement;
   var DEFAULT = 11; /* 처음(저장 없음) — 대화 안 읽음 4 + 알림 안 읽음 7 (talk.js 샘플, 2026-12-14) */
+  var notiCount = 0; /* 그중 알림 탭 안 읽음 — 내 정보 드롭다운 "알림" 숫자 */
   function count() {
     var s;
     try { s = JSON.parse(localStorage.getItem("funnation-talk")); } catch (e) { s = null; }
+    notiCount = !s || s.nv !== 2 ? 7 : (s.notis || []).filter(function (x) { return !x.read; }).length;
     if (!s || s.v !== 1 || !s.convs) return DEFAULT;
     var n = 0;
     s.convs.forEach(function (c) { if (!c.mute && !c.blocked) n += c.unread || 0; });
@@ -4769,10 +4844,10 @@ document.addEventListener("click", function (e) {
   function render() {
     var n = html.getAttribute("data-auth") === "out" ? 0 : count();
     var label = n > 99 ? "99+" : String(n);
-    var items = document.querySelectorAll('.lnb__item[href="talk.html"], .bottom-nav__item[href="talk.html"]');
+    var items = document.querySelectorAll('.lnb__item[href="talk.html"], .bottom-nav__item[href="talk.html"], .gnb-chip[href="talk.html"]');
     for (var i = 0; i < items.length; i++) {
       var b = items[i].querySelector(".talk-count");
-      if (!n) { if (b) b.remove(); items[i].removeAttribute("aria-label"); continue; }
+      if (!n) { if (b) b.remove(); items[i].setAttribute("aria-label", "채팅톡"); continue; }
       if (!b) {
         b = document.createElement("span");
         b.className = "talk-count";
@@ -4782,6 +4857,9 @@ document.addEventListener("click", function (e) {
       b.textContent = label;
       items[i].setAttribute("aria-label", "채팅톡, 안 읽은 메시지 " + n + "개");
     }
+    /* 내 정보 드롭다운 "알림" 오른쪽 숫자 */
+    var ni = document.querySelector('.me-pop__item[href="talk.html#noti"]');
+    if (ni) ni.innerHTML = "알림" + (n && notiCount ? '<span class="talk-count">' + (notiCount > 99 ? "99+" : notiCount) + "</span>" : "");
     /* PC GNB 내 정보 프사 오른쪽 위 레드닷 — 실서비스 개발 서버 GNB 내 정보와 같은 모양(8 · #FF4242 · BG100 링 2), 숫자 없음 (2026-11-27 사용자 요청) */
     var avs = document.querySelectorAll(".nav-icon__av");
     for (var k = 0; k < avs.length; k++) {

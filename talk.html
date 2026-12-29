@@ -71,6 +71,19 @@
 
       <div class="top-nav__right">
 
+        <!-- 펀캐시 · 채팅톡 칩 (2026-12-29 사용자 요청) — 누르면 지갑 · 채팅톡. 채팅톡 숫자는 app.js 가 붙임(안 읽음 수) -->
+        <div class="gnb-chips auth-in">
+          <a class="gnb-chip" href="wallet.html" aria-label="펀캐시 9억 9,999만원">
+            <img class="gnb-chip__icon" src="assets/watch/cash.png" width="18" height="18" alt="">
+            <span class="gnb-chip__label">펀캐시</span>
+            <strong class="gnb-chip__value">9억 9,999만원</strong>
+          </a>
+          <a class="gnb-chip" href="talk.html" aria-label="채팅톡">
+            <img class="gnb-chip__icon" src="assets/v2/gnb/talk-coin.svg" width="18" height="18" alt="">
+            <span class="gnb-chip__label">채팅톡</span>
+          </a>
+        </div>
+
         <div class="top-nav__icons auth-in">
           <!-- VIP 왕관 (65514:33867 · 68182:46441) — 로그인 · 로그아웃 모두. 누르면 마켓 > 내 이용권(market.html#passes) -->
           <!-- 잡화점 · 멤버십 사용 중(2026-11-30 하나로 합침 — 기본 아이콘 + 오른쪽 위 하트, market-on.svg) -->
@@ -78,7 +91,7 @@
           <button class="nav-icon" type="button" aria-label="언어 변경" data-tooltip="언어 변경" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-pop" data-lang-btn>
             <img src="assets/imgLanguage.svg" width="24" height="24" alt="">
           </button>
-          <button class="nav-icon" type="button" aria-label="내 정보" data-tooltip="내 정보">
+          <button class="nav-icon" type="button" aria-label="내 정보" aria-expanded="false" aria-controls="me-pop" data-me-btn>
             <img class="nav-icon__av" src="assets/imgWhiteBg-photo.png" width="24" height="24" alt="">
           </button>
         </div>
@@ -117,6 +130,29 @@
         <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false" lang="en"><img src="assets/v2/lang/flag-us.svg" width="24" height="17.1429" alt="">English</button>
         <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false" lang="zh"><img src="assets/v2/lang/flag-cn.svg" width="24" height="17.1429" alt="">中文</button>
         <button class="lang-pop__item" type="button" role="menuitemradio" aria-checked="false" lang="ja"><img src="assets/v2/lang/flag-jp.svg" width="24" height="17.1429" alt="">日本語</button>
+      </div>
+
+      <!-- 내 정보 드롭다운 (2026-12-29 사용자 요청, IA 기획서 구성) — GNB 프로필 사진에 마우스를 올리면(터치 · 키보드는 누르면) 그 아래에 열림 (app.js) -->
+      <div class="me-pop" id="me-pop" hidden>
+        <a class="me-pop__head" href="profile.html">
+          <img src="assets/imgWhiteBg-photo.png" width="40" height="40" alt="">
+          <span class="me-pop__who"><strong>텔레토비</strong><small>노블레스 2 · 9억 9,999만원</small></span>
+        </a>
+        <nav class="me-pop__menu" aria-label="내 정보 메뉴">
+          <a class="me-pop__item" href="profile.html">내 정보</a>
+          <a class="me-pop__item" href="station.html">내 방송국</a>
+          <a class="me-pop__item" href="wallet.html">지갑 (펀캐시)</a>
+          <a class="me-pop__item" href="talk.html#noti">알림</a>
+          <a class="me-pop__item" href="hall-of-fame-my.html">칭호</a>
+          <a class="me-pop__item" href="market.html#my">내 구독</a>
+          <a class="me-pop__item" href="settings.html">설정</a>
+        </nav>
+        <p class="me-pop__label" id="me-pop-theme">화면 테마</p>
+        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-theme">
+          <button type="button" aria-pressed="true" data-me-theme="dark">다크</button>
+          <button type="button" aria-pressed="false" data-me-theme="light">라이트</button>
+        </div>
+        <button class="me-pop__item me-pop__out" type="button" data-me-logout>로그아웃</button>
       </div>
 
     </div>
@@ -753,7 +789,7 @@
 </button>
 
 <script src="app.js"></script>
-<script src="talk.js?v=20261214a"></script>
+<script src="talk.js?v=20261230a"></script>
 
 </body>
 </html>

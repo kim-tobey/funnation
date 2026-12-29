@@ -683,6 +683,14 @@
     else if (known) { S.convs.push({ id: to, n: known[0], av: known[1], role: known[2], live: known[3], mute: false, blocked: false, unread: 0, msgs: [] }); save(); }
     else if (qs.get("n")) { S.convs.push({ id: to, n: qs.get("n"), av: qs.get("av") || "assets/imgAccountCircle.svg", role: "creator", live: false, mute: false, blocked: window.FunBlock ? FunBlock.has(qs.get("n")) : false, unread: 0, msgs: [] }); save(); }
   }
+  /* 내 정보 드롭다운 "알림"(talk.html#noti) — 알림 탭을 바로 엶 */
+  function notiHash() {
+    if (location.hash !== "#noti") return;
+    ui.tab = "noti";
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  window.addEventListener("hashchange", function () { if (location.hash === "#noti") { notiHash(); renderList(); } });
+  notiHash();
   renderList();
   var startId = to && conv(to) ? to : (location.hash.match(/^#c=(.+)$/) || [])[1];
   var startN = (location.hash.match(/^#n=(.+)$/) || [])[1];
