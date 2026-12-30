@@ -1374,17 +1374,6 @@ window.FunFav = (function () {
   return { list: list, has: has, add: add, remove: remove, onChange: onChange };
 })();
 
-/* PC LNB 높이 — GNB 는 본문과 함께 올라가므로, 화면에 남은 GNB 만큼만 빼서 LNB 가 늘 화면 아래 끝까지 닿게 */
-(function () {
-  var last = -1;
-  function sync() {
-    var h = Math.min(65, Math.max(0, 65 - window.scrollY));
-    if (h !== last) document.documentElement.style.setProperty("--gnb-shown", (last = h) + "px");
-  }
-  window.addEventListener("scroll", sync, { passive: true });
-  sync();
-})();
-
 /* 차단 목록 — 방송인 팝오버 차단 버튼 · 채팅톡(대화방 ⋮ 차단하기)이 함께 쓰는 브라우저 저장 (서버 연동 전, 2026-11-24). 이름 배열 */
 window.FunBlock = (function () {
   var KEY = "funnation-blocked";
@@ -5485,7 +5474,7 @@ document.addEventListener("click", function (e) {
   var page = document.querySelector(".page--hof");
   if (!page) return;
   var main = page.querySelector(".main");
-  var BAND = 54, DUR = 700; /* 고정 탭 띠 높이(2026-12-18 새 시안 69045:95590 — 54) */
+  var BAND = 119, DUR = 700; /* 위에 고정된 높이 = GNB 65 + 탭 띠 54 */
   var mq = window.matchMedia("(min-width: 768px)");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var animating = false, lastWheel = 0, lastAbs = 0, lockUntil = 0;
@@ -5606,7 +5595,7 @@ document.addEventListener("click", function (e) {
 (function () {
   if (!document.querySelector(".page--hof")) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var BAND = 54;
+  var BAND = window.matchMedia("(min-width: 768px)").matches ? 119 : 54; /* PC 는 고정 GNB 65 + 탭 띠 54 */
   var groups = [
     { sec: document.querySelector(".hof-top10"), items: ".hof-card" },
     { sec: document.querySelector(".hof-all"), items: ".hof-row" }

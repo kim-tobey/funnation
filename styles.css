@@ -351,8 +351,10 @@ ul {
    Top nav (63998:5542) — h 65 (64 + 1px border)
    ------------------------------------------------------------ */
 .top-nav {
-  position: relative;
-  z-index: 30;
+  position: sticky; /* 스크롤해도 화면 맨 위 고정 (2026-12-31 사용자 요청). 본문 팝업(30)보다 위 */
+  top: 0;
+  z-index: 36;
+  flex: none;
   height: 65px;
   background: var(--bg-nav);
   border-bottom: 1px solid var(--border-nav);
@@ -14663,7 +14665,7 @@ button.subnav__tab {
   width: 100%;
   max-width: 704px;
   margin-top: 40px;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 89px; /* 고정된 GNB 65 + 24 */
 }
 /* Headline/H6 */
 .ecmt__title {
@@ -14774,7 +14776,7 @@ button.subnav__tab {
 .chips.ecmt__sort {
   margin: 24px 0 12px;
   padding: 0;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 89px; /* 고정된 GNB 65 + 24 */
 }
 .ecmt__pager { align-self: center; }
 .ecmt__list {
@@ -18723,7 +18725,7 @@ button.subnav__tab {
 /* 페이지 틀(.page)의 overflow: hidden 은 sticky 를 막아서 명예의 전당만 clip(잘라내기는 같고 스크롤 상자를 만들지 않음) */
 .page--hof { overflow: clip; }
 /* TOP 3 보러 가기로 내려가면 고정된 탭 띠(80)에 제목이 가리지 않게 */
-#hof-top3 { scroll-margin-top: 54px; }
+#hof-top3 { scroll-margin-top: 119px; }
 /* 오른쪽 가운데 점 (풀페이지 스크롤 내비) [구현 제안] — 점 8 · 선택 12 흰색, 누르는 칸 24, 사이 6.
    베이지 키비주얼 위에서도 보이게 점 둘레 어두운 테두리. 마우스를 올리면 왼쪽에 섹션 이름. PC 만 */
 .hof-dots {
@@ -18756,7 +18758,7 @@ button.subnav__tab {
    + 아래에서 올라오는 금빛(#FFC665 20%, 168×54) + 밑줄 2(168, 양끝 투명 #FFC665),
    비선택 = Depth 500(시안 #4C4C4C → 가장 가까운 DS 색). 배너 바로 아래, PC 는 스크롤하면 화면 맨 위에 고정 */
 .hof-kv__tabs {
-  position: sticky; top: 0; z-index: 20; height: 54px;
+  position: sticky; top: 65px; z-index: 20; height: 54px; /* 고정된 GNB 65 아래 */
   display: flex; justify-content: center; gap: 20px;
   background: #272221; /* 2026-12-21 시안 69240:66538 */
 }
@@ -19039,7 +19041,7 @@ button.subnav__tab {
   .hof-kv::before, .hof-kv::after { width: max(calc(100cqw * 300 / 2300), calc(100cqh * 300 / 600)); }
   .hof-kv::before { left: calc(50% - max(50cqw, calc(100cqh * 1150 / 600))); }
   .hof-kv::after { right: calc(50% - max(50cqw, calc(100cqh * 1150 / 600))); }
-  .hof-sec { box-sizing: border-box; min-height: calc(100vh - 54px); justify-content: center; }
+  .hof-sec { box-sizing: border-box; min-height: calc(100vh - 119px); justify-content: center; }
   .hof-top3 { height: auto; padding: 60px 0; }
   .hof-podium { height: 520px; } /* 시상대 상자 619 중 눈에 보이는 끝(월계수 그림자 아래 477 · 빛 막대 444) 기준 */
   .hof-top10 { padding: 60px 0; }
@@ -19065,7 +19067,7 @@ button.subnav__tab {
    위치는 시안 좌표(본문 가운데 1150 기준 --x · 섹션 위 기준 --y). 본문 1144 미만은 위치 대신 세로로 쌓음 [구현 제안] */
 .hof-sec.hof-tg {
   display: block; min-height: 0; height: auto; padding: 0; background: #0e0e14;
-  overflow: clip; scroll-margin-top: 54px; container-type: inline-size; /* clip — 넘친 그림 때문에 옆으로 스크롤되지 않게 */
+  overflow: clip; scroll-margin-top: 119px; container-type: inline-size; /* clip — 넘친 그림 때문에 옆으로 스크롤되지 않게 */
   --tc: #dfe5ed; --cc: #969da8; --dc: #dfe5ed;
 }
 .hof-tg.hof-tg--master { --tc: #efbfd1; --cc: #904059; }
@@ -19148,7 +19150,7 @@ button.subnav__tab {
    배경 그림은 섹션 전체를 덮음(cover · 가운데) — 시안 크기 상자(--h)는 그대로 가운데에 둠. PC 만 */
 @media (min-width: 768px) {
   .hof-sec.hof-tg {
-    display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 54px);
+    display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 119px);
     background: #0e0e14 var(--bg) center / cover no-repeat;
   }
   .hof-tg__in { width: 100%; background: none; }
@@ -19283,7 +19285,7 @@ button.subnav__tab {
    제목(4배) · 패널(테두리 · 모서리 · 2026 연간 최고 후원자 · 반짝이) · Coming Soon 판 · 카드 빛기둥 · 사진 링 · No. 띠는 시안 그림(assets/v2/hof/arc/),
    카드 이름 · 칭호 · XP · 사진은 코드. 시안 이름 · XP 서체(산돌 고든부리)는 4서체 밖이라 S-Core Dream [구현 제안] ===== */
 .hof-sec.hof-arc {
-  padding: 60px 0 120px; scroll-margin-top: 54px; container-type: inline-size;
+  padding: 60px 0 120px; scroll-margin-top: 119px; container-type: inline-size;
   background: #0e0e14 url('assets/v2/hof/arc/bg-pc.webp') center top / max(100%, 1252px) auto no-repeat;
 }
 .hof-arc__head { display: flex; flex-direction: column; align-items: center; }
@@ -19378,7 +19380,7 @@ button.subnav__tab {
    제목(4배) · 노블레스 2 리본 · 카드 제목 4장(3배) · 월계수 · 민트 배경은 시안 그림(assets/v2/hof/my/), 엠블럼은 칭호 갤러리 노블레스 2(em-16) 영상.
    시안 산돌 고든부리 숫자(42위 · 3.62억 · 1,284시간 …)는 4서체 밖이라 S-Core Dream [구현 제안]. 값은 모두 샘플 [서버 연동 전] ===== */
 .hof-sec.hof-my {
-  padding: 60px 0 118px; scroll-margin-top: 54px; container-type: inline-size;
+  padding: 60px 0 118px; scroll-margin-top: 119px; container-type: inline-size;
   background: #0e0c0d url('assets/v2/hof/my/bg-pc.webp') center top / max(100%, 1252px) auto no-repeat;
 }
 .hof-my__hero { display: flex; flex-direction: column; align-items: center; width: 511px; max-width: calc(100% - 32px); }
@@ -19567,8 +19569,8 @@ button.subnav__tab {
 .hof-board { position: relative; isolation: isolate; --hof-sky-t: 0; --hof-sky-rgb: 203, 19, 41; }
 .hof--crew .hof-board { --hof-sky-rgb: 95, 162, 255; }
 .hof-sky {
-  position: sticky; top: 54px; z-index: -1;
-  height: calc(100vh - 54px); margin-bottom: calc(54px - 100vh);
+  position: sticky; top: 119px; z-index: -1; /* GNB 65 + 탭 띠 54 */
+  height: calc(100vh - 119px); margin-bottom: calc(119px - 100vh);
   overflow: hidden; pointer-events: none;
 }
 .hof-sky__auras, .hof-sky__aura, .hof-sky__dust { position: absolute; inset: 0; }
@@ -19948,7 +19950,7 @@ button.subnav__tab {
 .cat-card:nth-child(n + 6) { display: none; }
 @container (min-width: 1100px) { .cats__list { --cat-n: 6; } .cat-card:nth-child(6) { display: block; } }
 @container (min-width: 1280px) { .cats__list { --cat-n: 8; } .cat-card:nth-child(-n + 8) { display: block; } }
-@container (min-width: 1800px) { .cats__list { --cat-n: 10; } .cat-card:nth-child(n) { display: block; } }
+@container (min-width: 1800px) { .cats__list { --cat-n: 10; } .cat-card:nth-child(-n + 10) { display: block; } }
 .cat-card__link { display: block; color: var(--color-text-normal); text-decoration: none; }
 .cat-card__thumb { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--color-bg-400); }
 /* 그림 파일 가장자리에 1~2px 밝은 선이 들어 있는 것(토크/캠방 위 · 버추얼 왼쪽)이 있어 사방 3 씩 넘치게 해 잘라냄 */
@@ -20095,9 +20097,9 @@ button.subnav__tab {
 @media (min-width: 768px) {
   :root:not([data-page="watch"], [data-page="fun-watch"], [data-page="terms"], [data-page="shorts"]) .lnb__content {
     position: sticky;
-    top: 0;
+    top: 65px; /* 고정된 GNB 아래 */
     box-sizing: border-box;
-    height: calc(100vh - var(--gnb-shown, 65px)); /* 화면에 남은 GNB 높이만 뺌 (app.js) */
+    height: calc(100vh - 65px);
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: none;

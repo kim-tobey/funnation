@@ -130,7 +130,7 @@
 .stn .mchip.act .cnt{color:#ffffff}
 .stn .vsep{flex:none;width:1px;height:20px;background:var(--line)}
 .stn .cols{display:block;margin-top:24px}
-.stn .panel{position:sticky;top:16px;background:var(--sidebar);border-radius:12px;padding:12px}
+.stn .panel{position:sticky;top:81px;background:var(--sidebar);border-radius:12px;padding:12px}
 .stn .panel .pg{font-size:12px;font-weight:700;color:var(--text-depth);padding:8px 10px 4px}
 .stn .panel hr{margin:8px 0}
 .stn .mi{display:flex;align-items:center;gap:10px;height:44px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;position:relative}
@@ -538,7 +538,7 @@
 .stn .cols.hasr{display:block}
 .stn .rban{display:none}
 @media (min-width:1240px){.stn .cols.hasr{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:start}
-.stn .rban{display:flex;flex-direction:column;gap:12px;position:sticky;top:16px}
+.stn .rban{display:flex;flex-direction:column;gap:12px;position:sticky;top:81px}
 .stn .rban[hidden]{display:none}
 
 }
