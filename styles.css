@@ -18426,16 +18426,19 @@ button.subnav__tab {
 }
 [data-theme="light"] .quick-cards--slide .quick-card__text strong { color: var(--text-primary); }
 [data-theme="light"] .quick-cards--slide .quick-card__link { color: #2563eb; }
-/* 그림 140×84(이전 120×72, 치지직 배너 참고 · 사용자 요청) — 카드 오른쪽 -2(그림 파일의 투명 여백만큼) · 세로 가운데 */
+/* 그림 124×70(16:9, 새 3D 그림 · 위아래 약 15 남는 처음 크기 — 사용자 요청) — 카드 오른쪽 14(넘김 버튼과 안 닿게) · 세로 가운데. 카드가 약 316 보다 좁으면 글자와 겹치지 않게 108 까지 줄어듦
+   (100cqw = 카드 폭 − 좌우 여백 44 − 선 1) */
+.quick-cards--slide .quick-card { container-type: inline-size; }
 .quick-cards--slide .quick-card img.quick-card__img--v3 {
-  right: -2px;
-  width: 140px;
-  height: 84px;
+  right: clamp(2px, calc(100cqw - 291px), 14px);
+  width: clamp(108px, calc(100cqw - 147px), 124px);
+  height: auto;
+  aspect-ratio: 16 / 9;
   margin-top: 0;
 }
-/* 그림 뒤 후광 — 그림 중심(카드 오른쪽에서 64)에 맞춤, 150 */
+/* 그림 뒤 후광 — 그림 중심(카드 오른쪽에서 76)에 맞춤, 150 */
 .quick-cards--slide .quick-card::before {
-  right: -11px;
+  right: 1px;
   width: 150px;
   height: 150px;
 }
