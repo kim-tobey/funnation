@@ -734,7 +734,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 
   // 로그인 · 로그아웃, 화면 폭이 바뀌면 다시 확인
-  new MutationObserver(function () { sync(); fitTitle(); }).observe(root, { attributes: true, attributeFilter: ["data-auth", "data-view"] });
+  new MutationObserver(function () { sync(); fitTitle(); }).observe(root, { attributes: true, attributeFilter: ["data-auth", "data-view", "data-hl-count"] });
   matchMedia("(min-width: 768px)").addEventListener("change", function () { sync(); fitTitle(); });
 
   render();
@@ -3301,10 +3301,27 @@ window.FunBlock = (function () {
   for (var k = 0; k < items.length; k++) {
     items[k].addEventListener("click", function () {
       for (var j = 0; j < items.length; j++) items[j].setAttribute("aria-checked", items[j] === this ? "true" : "false");
-      var labels = document.querySelectorAll("[data-lang-label]");
-      for (var q = 0; q < labels.length; q++) labels[q].textContent = this.textContent.trim();
+      setLabels(this.textContent.trim());
+      syncMenu(this.lang);
       close();
       owner.focus();
+    });
+  }
+  function setLabels(name) {
+    var labels = document.querySelectorAll("[data-lang-label]");
+    for (var q = 0; q < labels.length; q++) labels[q].textContent = name;
+  }
+  // 내 정보 메뉴의 언어 버튼(한 · EN · 日 · 简 · 繁)과 같은 선택을 씀. 繁 은 이 팝업에 없어 고르면 팝업엔 선택 없음
+  var menuBtns = document.querySelectorAll("[data-me-lang]");
+  function syncMenu(lang) {
+    for (var m = 0; m < menuBtns.length; m++) menuBtns[m].setAttribute("aria-pressed", menuBtns[m].getAttribute("data-me-lang") === lang ? "true" : "false");
+  }
+  for (var b = 0; b < menuBtns.length; b++) {
+    menuBtns[b].addEventListener("click", function () {
+      var lang = this.getAttribute("data-me-lang");
+      for (var j = 0; j < items.length; j++) items[j].setAttribute("aria-checked", items[j].lang === lang ? "true" : "false");
+      setLabels(this.getAttribute("aria-label"));
+      syncMenu(lang);
     });
   }
   document.addEventListener("click", function (e) {
@@ -3863,10 +3880,22 @@ document.addEventListener("click", function (e) {
   }
   function leave(e) {
     if (e.pointerType !== "mouse") return;
-    hovering = false;
+    mx = e.clientX; my = e.clientY;
     clearTimeout(timer);
-    timer = setTimeout(close, 200);
+    timer = setTimeout(leaveCheck, 200);
   }
+  // 테마를 바꾸면 화면 페이드가 잠깐 전체를 덮어 벗어난 것처럼 신호가 옴 → 마우스가 아직 사진 · 메뉴 위면 닫지 않고 다시 확인
+  var mx = 0, my = 0;
+  function inside(el, x, y) {
+    var r = el.getBoundingClientRect();
+    return x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+  }
+  function leaveCheck() {
+    if (!pop.hidden && (inside(btn, mx, my) || inside(pop, mx, my))) { timer = setTimeout(leaveCheck, 200); return; }
+    hovering = false;
+    close();
+  }
+  document.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
   [btn, pop].forEach(function (el) {
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointerleave", leave);
@@ -3879,6 +3908,8 @@ document.addEventListener("click", function (e) {
   document.addEventListener("click", function (e) {
     // 테마 버튼은 LNB 테마 스위치를 코드로 누르므로(isTrusted 아님) 바깥 누름으로 치지 않음
     if (pop.hidden || !e.isTrusted || btn.contains(e.target)) return;
+    // 테마 페이드 중에는 메뉴 안을 눌러도 대상이 html 로 옴 → 위치로 한 번 더 확인
+    if (e.target === root && inside(pop, e.clientX, e.clientY)) return;
     if (!pop.contains(e.target) || e.target.closest("a")) close();
   });
   document.addEventListener("keydown", function (e) {
@@ -3901,6 +3932,22 @@ document.addEventListener("click", function (e) {
   }
   new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   syncTheme();
+
+  // 데모 · 홈 영상 노출 수 — 홈 추천 라이브에 보일 방송 수(플레이어 + 오른쪽 칸), 이 브라우저에 저장. 모양은 styles.css [data-hl-count]
+  var HL_KEY = "funnation-hl-count", hlBtns = pop.querySelectorAll("[data-me-hl]"), hl = null;
+  try { hl = localStorage.getItem(HL_KEY); } catch (e) {}
+  function setHl(v) {
+    root.setAttribute("data-hl-count", v);
+    for (var i = 0; i < hlBtns.length; i++) hlBtns[i].setAttribute("aria-pressed", hlBtns[i].getAttribute("data-me-hl") === v ? "true" : "false");
+  }
+  setHl(/^[0-5]$/.test(hl) ? hl : "5");
+  for (var h = 0; h < hlBtns.length; h++) {
+    hlBtns[h].addEventListener("click", function () {
+      var v = this.getAttribute("data-me-hl");
+      setHl(v);
+      try { localStorage.setItem(HL_KEY, v); } catch (e) {}
+    });
+  }
 
   // 로그아웃 — 내 정보 페이지의 로그아웃과 같게: 로그인 상태만 끄고 홈으로
   pop.querySelector("[data-me-logout]").addEventListener("click", function () {

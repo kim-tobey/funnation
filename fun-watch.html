@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=20261230a">
+<link rel="stylesheet" href="styles.css?v=20261230c">
 </head>
 <!-- 펀네이션 라이브 영상 상세 — 2026-11-25 Figma 새 시안(66132:92982 안 67859:67980) 기준. 2026-11-23 실서비스 기준 구현은 폐기 -->
 <body>
@@ -139,6 +139,7 @@
           <a class="me-pop__item" href="profile.html">내 정보</a>
           <a class="me-pop__item" href="station.html">내 방송국</a>
           <a class="me-pop__item" href="wallet.html">지갑 (펀캐시)</a>
+          <a class="me-pop__item" href="#" data-coming-soon>후원 내역</a>
           <a class="me-pop__item" href="talk.html#noti">알림</a>
           <a class="me-pop__item" href="hall-of-fame-my.html">칭호</a>
           <a class="me-pop__item" href="market.html#my">내 구독</a>
@@ -148,6 +149,23 @@
         <div class="me-pop__seg" role="group" aria-labelledby="me-pop-theme">
           <button type="button" aria-pressed="true" data-me-theme="dark">다크</button>
           <button type="button" aria-pressed="false" data-me-theme="light">라이트</button>
+        </div>
+        <p class="me-pop__label" id="me-pop-lang">언어</p>
+        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-lang">
+          <button type="button" aria-pressed="true" data-me-lang="ko" lang="ko" aria-label="한국어">한</button>
+          <button type="button" aria-pressed="false" data-me-lang="en" lang="en" aria-label="English">EN</button>
+          <button type="button" aria-pressed="false" data-me-lang="ja" lang="ja" aria-label="日本語">日</button>
+          <button type="button" aria-pressed="false" data-me-lang="zh" lang="zh" aria-label="简体中文">简</button>
+          <button type="button" aria-pressed="false" data-me-lang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁</button>
+        </div>
+        <p class="me-pop__label" id="me-pop-hl">데모 · 홈 영상 노출 수</p>
+        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-hl">
+          <button type="button" aria-pressed="false" data-me-hl="0">0</button>
+          <button type="button" aria-pressed="false" data-me-hl="1">1</button>
+          <button type="button" aria-pressed="false" data-me-hl="2">2</button>
+          <button type="button" aria-pressed="false" data-me-hl="3">3</button>
+          <button type="button" aria-pressed="false" data-me-hl="4">4</button>
+          <button type="button" aria-pressed="true" data-me-hl="5">5</button>
         </div>
         <button class="me-pop__item me-pop__out" type="button" data-me-logout>로그아웃</button>
       </div>
@@ -1755,6 +1773,6 @@
   <span class="auth-out">로그인</span>
 </button>
 
-<script src="app.js?v=20261230b"></script>
+<script src="app.js?v=20261230c"></script>
 </body>
 </html>
