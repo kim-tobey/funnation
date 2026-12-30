@@ -633,14 +633,7 @@
   var i = 0;
   var muted = true;
   var loadedId = null;
-  // 자동재생 토글 (2026-12-29 사용자 요청, IA 기획서) — 끄면 영상 대신 정지 그림. 이 브라우저에 저장. 모바일은 토글이 없어 늘 재생
-  var poster = box.querySelector("[data-hl-poster]");
-  var autoSw = box.querySelector("[data-hl-auto]");
-  var AUTO_KEY = "funnation-hero-autoplay";
   var mobileMQ = matchMedia("(max-width: 767px)");
-  var auto = true;
-  try { auto = localStorage.getItem(AUTO_KEY) !== "0"; } catch (e) {}
-  autoSw.checked = auto;
 
   if (blocked) {
     player.hidden = true;
@@ -666,7 +659,6 @@
     tag.hidden = tag.previousElementSibling.hidden = !f.tag;
     box.querySelector("[data-hl-viewers]").textContent = f.viewers;
     box.querySelector("[data-hl-avatar]").src = f.avatar;
-    poster.src = "https://i.ytimg.com/vi/" + f.ytId + "/maxresdefault.jpg";
     sync();
   }
 
@@ -674,11 +666,7 @@
   function sync() {
     if (blocked) return;
     var id = FEATURED[i].ytId;
-    var play = auto || mobileMQ.matches;
-    player.hidden = !play;
-    poster.hidden = play;
-    muteBtn.hidden = !play;
-    if (!visible() || !play) {
+    if (!visible()) {
       if (loadedId) {
         player.removeAttribute("src");
         loadedId = null;
@@ -701,12 +689,6 @@
       var link = box.querySelector("[data-hl-link]");
       if (link) location.href = link.getAttribute("href");
     }
-  });
-
-  autoSw.addEventListener("change", function () {
-    auto = autoSw.checked;
-    try { localStorage.setItem(AUTO_KEY, auto ? "1" : "0"); } catch (e) {}
-    sync();
   });
 
   muteBtn.addEventListener("click", function () {
@@ -5921,4 +5903,189 @@ document.addEventListener("click", function (e) {
     if (c && hover.matches && !calm.matches) start(c);
   });
   document.documentElement.addEventListener("mouseleave", stop);
+})();
+
+/* ============================================================
+   칭호 · 프로필 테두리 변경 (2026-12-30 사용자 요청, IA 기획서) — LNB 프로필 카드의 교환 버튼(data-title-swap)
+   고르면 카드에 바로 미리 보이고, "적용"을 눌러야 저장(이 브라우저 funnation-title · funnation-ring). 취소 · × · 바깥 · Esc 는 원래대로.
+   잠긴 테두리는 미리보기만. 칭호는 명예의 전당 등급 칭호만(사용자 요청), 획득일은 샘플 [서버 연동 전]
+   ============================================================ */
+(function () {
+  var card = document.querySelector(".lnb .profile");
+  var meTitle = document.querySelector(".me-pop__who small");
+  if (!card && !meTitle) return;
+
+  var EM = "assets/v2/hof/tg/em-";
+  var TITLES = [
+    /* 등급 칭호 — 명예의 전당 칭호 갤러리 순서 · XP 구간 그대로, 지금 등급(노블레스 2)까지 획득한 16개. 획득일은 샘플 */
+    { id: "fn", name: "노블레스 2", desc: "5억 이상 ~ 7억 미만 XP", img: EM + "16.webp", got: "2026-12-20" },
+    { id: "g15", name: "노블레스 3", desc: "3억 이상 ~ 5억 미만 XP", img: EM + "15.webp", got: "2026-08-22" },
+    { id: "g14", name: "노블레스 4", desc: "1억 이상 ~ 3억 미만 XP", img: EM + "14.webp", got: "2026-04-11" },
+    { id: "g13", name: "다이아 1", desc: "7,500만 이상 ~ 1억 미만 XP", img: EM + "13.webp", got: "2026-01-17" },
+    { id: "g12", name: "다이아 2", desc: "6,000만 이상 ~ 7,500만 미만 XP", img: EM + "12.webp", got: "2025-11-02" },
+    { id: "g10", name: "다이아 3", desc: "4,500만 이상 ~ 6,000만 미만 XP", img: EM + "10.webp", got: "2025-08-30" },
+    { id: "g11", name: "다이아 4", desc: "3,000만 이상 ~ 4,500만 미만 XP", img: EM + "11.webp", got: "2025-06-14" },
+    { id: "g09", name: "다이아 5", desc: "1,500만 이상 ~ 3,000만 미만 XP", img: EM + "09.webp", got: "2025-04-05" },
+    { id: "g08", name: "골드 1", desc: "900만 이상 ~ 1,500만 미만 XP", img: EM + "08.webp", got: "2025-02-08" },
+    { id: "g07", name: "골드 2", desc: "700만 이상 ~ 900만 미만 XP", img: EM + "07.webp", got: "2024-12-21" },
+    { id: "g06", name: "골드 3", desc: "500만 이상 ~ 700만 미만 XP", img: EM + "06.webp", got: "2024-11-09" },
+    { id: "g05", name: "실버 1", desc: "300만 이상 ~ 500만 미만 XP", img: EM + "05.webp", got: "2024-10-03" },
+    { id: "g04", name: "실버 2", desc: "200만 이상 ~ 300만 미만 XP", img: EM + "04.webp", got: "2024-09-01" },
+    { id: "g03", name: "실버 3", desc: "100만 이상 ~ 200만 미만 XP", img: EM + "03.webp", got: "2024-08-10" },
+    { id: "g02", name: "브론즈", desc: "10만 이상 ~ 100만 미만 XP", img: EM + "02.webp", got: "2024-07-20" },
+    { id: "g01", name: "아이언", desc: "0 이상 ~ 10만 미만 XP", img: EM + "01.webp", got: "2024-07-01" }
+  ];
+  var RINGS = [
+    ["def", "기본", "골드 링 (기본값)"], ["iron", "아이언", "단색 링"],
+    ["flame", "플레임", "타오르는 불꽃 링"], ["galaxy", "갤럭시", "혜성 궤도 링"],
+    ["prime", "프라임", "보랏빛 오라", "프라임 달성 시 해금"], ["dia", "다이아", "크리스탈 링", "다이아 달성 시 해금"], ["season", "시즌 한정", "골드 쉬머 링", "2026 시즌 한정 달성 시 해금"]
+  ];
+  var LOCK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+  function titleOf(id) { return TITLES.filter(function (x) { return x.id === id; })[0]; }
+  function ringOf(id) { return RINGS.filter(function (r) { return r[0] === id; })[0]; }
+  function read(key, def, ok) { try { var v = localStorage.getItem(key); return v && ok(v) ? v : def; } catch (e) { return def; } }
+  function write(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
+  var cur = {
+    title: read("funnation-title", "fn", titleOf),
+    show: read("funnation-title-show", "on", function (v) { return v === "on" || v === "off"; }) !== "off",
+    ring: read("funnation-ring", "def", function (v) { var r = ringOf(v); return r && !r[3]; })
+  };
+
+  /* 화면에 입히기 — LNB 카드의 사진 테두리 · 칭호, GNB 내 정보 메뉴의 칭호 */
+  function paint(s) {
+    var x = titleOf(s.title), r = s.ring, none = !s.show; /* 칭호 표시를 끄면 칭호 줄을 숨김 */
+    if (meTitle) { meTitle.textContent = none ? "" : x.name; meTitle.hidden = none; }
+    if (!card) return;
+    card.querySelector(".profile__pic").setAttribute("data-ring", r);
+    card.querySelector(".profile__title").innerHTML = none ? "" : '<img src="' + x.img + '" height="20" alt=""' + ">" + x.name;
+  }
+  paint(cur);
+
+  var btn = card && card.querySelector("[data-title-swap]");
+  if (!btn) return;
+  var photo = card.querySelector(".profile__pic img").getAttribute("src");
+  var mobile = matchMedia("(max-width: 767px)");
+  var pop = document.createElement("div");
+  pop.className = "tpick";
+  pop.hidden = true;
+  pop.innerHTML = '<div class="tpick__panel" role="dialog" aria-modal="true" aria-label="칭호 · 프로필 테두리 변경" tabindex="-1"></div>';
+  document.body.appendChild(pop);
+  var panel = pop.firstChild;
+  var ui, pick, toastTimer;
+
+  function toast(text, info) {
+    var el = document.querySelector(".st-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "st-toast";
+      el.setAttribute("role", "status");
+      el.innerHTML = '<img src="assets/v2/settings/toast-check-18.svg" width="18" height="18" alt=""><span data-toast-text></span>';
+      document.body.appendChild(el);
+    }
+    var icon = el.querySelector("img");
+    if (icon) icon.style.display = info ? "none" : ""; /* 완료 체크는 저장했을 때만 */
+    (el.querySelector("[data-toast-text]") || el).textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 3000);
+  }
+  function on(v) { return v ? " is-on" : ""; }
+  function row(x) {
+    var sel = x.id === pick.title;
+    return '<button type="button" class="tpick__row' + on(sel) + '" data-tp="title:' + x.id + '" aria-pressed="' + sel + '">' +
+      '<span class="tpick__em">' + '<img src="' + x.img + '" alt=""' + ">" + "</span>" +
+      '<span class="tpick__txt"><b>' + x.name + "</b>" + (x.id === cur.title && cur.show ? "<em>사용 중</em>" : "") + "<small>" + x.desc + "</small></span>" +
+      '<span class="tpick__pill">' + (sel ? "선택됨" : "선택") + "</span></button>";
+  }
+  function tabs(list, key, val, cls) {
+    return '<div class="' + cls + '">' + list.map(function (c) {
+      return '<button type="button" class="' + (c[0] === val ? "is-on" : "") + '" aria-pressed="' + (c[0] === val) + '" data-tp="' + key + ":" + c[0] + '">' + c[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function render(focusKey) {
+    var old = panel.querySelector(".tpick__list"), y = old && focusKey && /^(title:|ring:|show)/.test(focusKey) ? old.scrollTop : 0;
+    var html = '<span class="tpick__grip"></span><div class="tpick__head"><h2>칭호 · 프로필 테두리 변경</h2>' +
+      '<button type="button" class="tpick__x" data-tp="close" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      tabs([["title", "칭호"], ["ring", "프로필 테두리"]], "main", ui.main, "tpick__tabs");
+    if (ui.main === "title") {
+      var list = TITLES.slice();
+      list.sort(ui.sort === "name" ? function (a, b) { return a.name.localeCompare(b.name, "ko", { numeric: true }); } : function (a, b) { return b.got.localeCompare(a.got); });
+      html += '<button type="button" class="tpick__show" role="switch" aria-checked="' + pick.show + '" data-tp="show"><span><b>칭호 표시</b><small>' +
+        (pick.show ? "닉네임과 함께 칭호를 보여줘요" : "칭호를 숨기고 닉네임만 보여줘요") + '</small></span><i aria-hidden="true"></i></button>' +
+        '<div class="tpick__titles"' + (pick.show ? "" : " inert") + '><div class="tpick__sort"><span>획득한 칭호 ' + list.length + "개</span>" + tabs([["date", "획득일순"], ["name", "이름순"]], "sort", ui.sort, "") + "</div>" +
+        '<div class="tpick__list">' + list.map(row).join("") + "</div></div>";
+    } else {
+      html += '<div class="tpick__list tpick__rings">' + RINGS.map(function (r) {
+        var sel = r[0] === pick.ring;
+        return '<button type="button" class="tpick__ring' + on(sel) + (r[3] ? " is-lock" : "") + '" data-tp="ring:' + r[0] + '" aria-pressed="' + sel + '">' +
+          '<span class="profile__pic" data-ring="' + r[0] + '"><img src="' + photo + '" alt=""></span><b>' + r[1] + "</b><small>" + (r[3] ? LOCK + r[3] : r[2]) + "</small></button>";
+      }).join("") + "</div>";
+    }
+    panel.innerHTML = html + '<div class="tpick__foot"><button type="button" data-tp="close">취소</button><button type="button" class="is-primary" data-tp="apply">적용</button></div>';
+    if (y) panel.querySelector(".tpick__list").scrollTop = y;
+    var f = focusKey && panel.querySelector('[data-tp="' + focusKey + '"]');
+    (f || panel).focus({ preventScroll: true });
+  }
+  function open() {
+    ui = { main: "title", sort: "date" };
+    pick = { title: cur.title, ring: cur.ring, show: cur.show };
+    pop.hidden = false;
+    render();
+    if (!mobile.matches) {
+      /* LNB 오른쪽 10, 카드 아래쪽 끝에 맞춤 — 화면 위아래 8 안으로 */
+      var c = card.getBoundingClientRect(), l = document.getElementById("lnb").getBoundingClientRect(), h = panel.offsetHeight;
+      pop.style.left = Math.round(Math.max(8, Math.min(l.right + 10, innerWidth - panel.offsetWidth - 8))) + "px";
+      pop.style.top = Math.round(Math.max(8, Math.min(c.bottom - h, innerHeight - h - 8))) + "px";
+    }
+  }
+  function close(keep) {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    if (!keep) paint(cur);
+    btn.focus({ preventScroll: true });
+  }
+
+  btn.addEventListener("click", function () { if (pop.hidden) open(); else close(); });
+  pop.addEventListener("click", function (e) {
+    if (e.target === pop) { close(); return; }
+    var b = e.target.closest("[data-tp]");
+    if (!b) return;
+    var key = b.getAttribute("data-tp"), k = key.split(":")[0], v = key.split(":")[1];
+    if (k === "close") { close(); return; }
+    if (k === "apply") {
+      var lock = ringOf(pick.ring)[3];
+      if (lock) { toast("아직 열리지 않은 테두리예요 · " + lock, true); return; }
+      cur = pick;
+      write("funnation-title", cur.title);
+      write("funnation-title-show", cur.show ? "on" : "off");
+      write("funnation-ring", cur.ring);
+      close(true);
+      toast("칭호 · 테두리를 저장했어요.");
+      return;
+    }
+    if (k === "show") {
+      pick.show = !pick.show;
+      paint(pick);
+    } else if (k === "title" || k === "ring") {
+      pick[k] = v;
+      paint(pick);
+      if (k === "ring" && ringOf(v)[3]) toast("미리보기예요 · " + ringOf(v)[3], true);
+    } else ui[k] = v;
+    render(key);
+  });
+  /* 바깥을 누르면 닫힘 (다시 그리면 눌린 요소가 사라지므로 누르는 순간에 판단) */
+  document.addEventListener("pointerdown", function (e) {
+    if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (pop.hidden) return;
+    if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+    if (e.key !== "Tab") return;
+    var f = panel.querySelectorAll("button:not([inert] *)"), a = document.activeElement;
+    if (e.shiftKey && (a === f[0] || a === panel)) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }, true);
+  window.addEventListener("resize", function () { if (!mobile.matches) close(); });
+  mobile.addEventListener("change", function () { pop.style.left = pop.style.top = ""; close(); });
 })();

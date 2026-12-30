@@ -1618,9 +1618,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 .hero-live__info,
 .hero-live__bar { z-index: 1; }
 .hero-live__frame[hidden],
-.hero-live__poster[hidden],
 .hero-live__mute[hidden] { display: none; }
-.hero-live__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-live__off {
   margin: 0;
   padding: 120px 24px 0;
@@ -1731,8 +1729,6 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   line-height: 20px;
   color: #fff;
 }
-/* 자동재생 토글 — PC 만(아래 "홈 추천 라이브"), 모바일은 숨김 */
-.hero-live__auto { display: none; }
 
 /* ------------------------------------------------------------
    Hero (63998:5435) — 1120 x 320
@@ -19837,10 +19833,6 @@ button.subnav__tab {
     top: auto; right: 20px; bottom: 20px; left: 20px; width: auto; max-width: none;
     grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 8px;
   }
-  /* 자동재생 토글 — DS 토글 44×24 */
-  .hero-live__auto { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; line-height: 20px; color: #dfe5ed; white-space: nowrap; cursor: pointer; }
-  .hero-live__auto .switch { background: #515e71; }
-  .hero-live__auto .switch:checked { background: #4a92ff; }
   .hero-live__title { display: block; white-space: nowrap; text-overflow: ellipsis; }
 
   .hero-live__grid {
@@ -19901,8 +19893,6 @@ button.subnav__tab {
   :is([data-hl-count="2"], [data-hl-count="3"]) .hero-live__grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
   :is([data-hl-count="2"], [data-hl-count="3"]) .hl-tile { aspect-ratio: auto; }
 }
-/* 플레이어가 좁으면(콘텐츠 1000 미만) "자동재생" 글자는 숨기고 스위치만 [구현 제안] */
-@container (max-width: 999px) { .hero-live__auto > span { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hl-tile__thumb, .hl-tile__media, .hl-tile.is-still .hl-tile__thumb { transition: none; transform: none !important; }
 }
@@ -19991,6 +19981,7 @@ button.subnav__tab {
   line-height: 20px;
   color: var(--color-text-strong);
 }
+.profile__title:empty, .me-pop__who small[hidden] { display: none; }
 .profile__title img { width: auto; height: 20px; }
 .profile__bar { height: 4px; margin-top: 12px; border-radius: 9999px; background: var(--color-border-400); overflow: hidden; }
 .profile__bar span { display: block; height: 100%; border-radius: inherit; background: #4a92ff; }
@@ -20135,3 +20126,122 @@ button.subnav__tab {
 [data-theme="light"] .support-card strong { color: #191b24; }
 [data-theme="light"] .support-card span { color: #515e71; }
 @media (hover: hover) { [data-theme="light"] .support-card:hover { background: #e9edf4; } }
+
+/* ============================================================
+   칭호 · 프로필 테두리 변경 창 (2026-12-30 사용자 요청, IA 기획서 구성 · 디자인은 우리 DS)
+   LNB 프로필 카드 오른쪽 위 교환 버튼 → PC 는 LNB 오른쪽에 뜨는 창, 모바일은 아래 시트. 동작은 app.js 끝
+   ============================================================ */
+.tpick { position: fixed; z-index: 195; }
+.tpick[hidden] { display: none; }
+.tpick__panel {
+  --tp-bg: var(--color-bg-400);
+  --tp-line: var(--color-border-400);
+  --tp-soft: var(--color-bg-cancel);
+  --tp-strong: var(--color-text-strong);
+  --tp-sub: var(--color-text-depth-300);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 380px;
+  height: min(620px, calc(100vh - 16px));
+  padding: 20px;
+  border: 1px solid var(--tp-line);
+  border-radius: 12px;
+  background: var(--tp-bg);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
+  color: var(--color-text-normal);
+  outline: none;
+  animation: notice-pop-in 0.16s ease-out;
+}
+[data-theme="light"] .tpick__panel { --tp-bg: #fff; --tp-line: #e0e5ed; --tp-soft: #e9edf4; --tp-strong: #191b24; --tp-sub: #515e71; color: #191b24; }
+.tpick button { font-family: inherit; cursor: pointer; }
+.tpick button:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
+.tpick__grip { display: none; }
+.tpick__head { display: flex; align-items: center; justify-content: space-between; flex: none; }
+.tpick__head h2 { margin: 0; font-family: var(--font-score); font-size: 19px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; color: var(--tp-strong); }
+.tpick__x { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -6px -8px -6px 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--tp-sub); }
+.tpick__tabs { display: flex; flex: none; margin: 12px -20px 0; padding: 0 20px; border-bottom: 1px solid var(--tp-line); }
+.tpick__tabs button { flex: 1; height: 44px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 14px; font-weight: 500; color: var(--tp-sub); }
+.tpick__tabs button.is-on { border-color: var(--color-brand-primary); font-weight: 700; color: var(--color-brand-primary); }
+/* 칭호 표시 켜고 끄기 — DS 토글 44×24, 끄면 아래 목록은 흐리게 · 눌리지 않음 */
+.tpick__show { display: flex; align-items: center; justify-content: space-between; flex: none; width: 100%; margin-top: 16px; padding: 0 0 16px; border: 0; border-bottom: 1px solid var(--tp-line); background: none; text-align: left; color: inherit; }
+.tpick__show b { display: block; font-size: 14px; font-weight: 700; line-height: 20px; color: var(--tp-strong); }
+.tpick__show small { display: block; font-size: 12px; line-height: 16px; color: var(--tp-sub); }
+.tpick__show i { position: relative; flex: none; width: 44px; height: 24px; border-radius: 9999px; background: var(--color-text-depth-500, #515e71); transition: background 0.2s; }
+.tpick__show i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.tpick__show[aria-checked="true"] i { background: var(--color-brand-primary); }
+.tpick__show[aria-checked="true"] i::after { left: 23px; }
+.tpick__titles { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; }
+.tpick__titles[inert] { opacity: 0.4; }
+.tpick__sort { display: flex; align-items: center; justify-content: space-between; flex: none; margin: 12px 0 8px; font-size: 12px; line-height: 16px; color: var(--tp-sub); }
+.tpick__sort div { display: flex; gap: 12px; }
+.tpick__sort button { height: 24px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; color: var(--tp-sub); }
+.tpick__sort button.is-on { font-weight: 700; color: var(--tp-strong); }
+.tpick__list { flex: 1 1 0; min-height: 0; margin: 0 -8px 0 0; padding-right: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--tp-line) transparent; }
+.tpick__row { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 60px; padding: 7px 11px; border: 1px solid transparent; border-radius: 10px; background: none; text-align: left; color: inherit; }
+.tpick__row.is-on { border-color: var(--color-brand-primary); background: rgba(74, 146, 255, 0.14); }
+.tpick__em { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 44px; }
+.tpick__em img { max-width: 100%; max-height: 100%; }
+.tpick__txt { flex: 1; min-width: 0; }
+.tpick__txt b { font-size: 14px; font-weight: 700; line-height: 20px; color: var(--tp-strong); }
+.tpick__txt em { margin-left: 6px; font-size: 12px; font-style: normal; font-weight: 700; color: var(--color-brand-primary); }
+.tpick__txt small { display: block; overflow: hidden; font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; color: var(--tp-sub); }
+.tpick__pill { flex: none; padding: 4px 10px; border-radius: 9999px; background: var(--tp-soft); font-size: 12px; font-weight: 500; line-height: 16px; }
+.tpick__row.is-on .tpick__pill { background: var(--color-brand-primary); font-weight: 700; color: #fff; }
+.tpick__rings { display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; gap: 8px; margin-top: 16px; }
+.tpick__ring { display: flex; flex-direction: column; align-items: center; box-sizing: border-box; min-width: 0; min-height: 134px; padding: 17px 5px 9px; border: 1px solid var(--tp-line); border-radius: 10px; background: none; color: inherit; }
+.tpick__ring.is-on { border-color: var(--color-brand-primary); background: rgba(74, 146, 255, 0.14); }
+.tpick__ring b { margin-top: 14px; font-size: 13px; font-weight: 700; line-height: 18px; color: var(--tp-strong); }
+.tpick__ring small { font-size: 11px; line-height: 15px; text-align: center; word-break: keep-all; color: var(--tp-sub); }
+.tpick__ring small svg { margin-right: 2px; vertical-align: -1px; }
+.tpick__ring.is-lock .profile__pic { opacity: 0.5; }
+.tpick__foot { display: flex; flex: none; gap: 9px; margin-top: 16px; }
+.tpick__foot button { flex: 1; height: 48px; border: 0; border-radius: 10px; background: var(--tp-soft); font-size: 14px; font-weight: 700; color: var(--tp-strong); }
+.tpick__foot .is-primary { background: var(--color-brand-primary); color: #fff; }
+@media (hover: hover) {
+  .tpick__x:hover { background: var(--tp-soft); }
+  .tpick__row:not(.is-on):hover, .tpick__ring:not(.is-on):hover { background: rgba(124, 133, 148, 0.12); }
+  .tpick__foot .is-primary:hover { background: #3569d1; }
+}
+@media (max-width: 767px) {
+  .tpick { inset: 0 !important; z-index: 200; display: flex; align-items: flex-end; background: rgba(0, 0, 0, 0.65); }
+  .tpick__panel { width: 100%; height: min(620px, calc(100% - 56px)); padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 20px 20px 0 0; }
+  .tpick__grip { display: block; flex: none; width: 40px; height: 4px; margin: 0 auto 16px; border-radius: 9999px; background: var(--tp-line); }
+  .tpick__tabs { margin-inline: -16px; padding: 0 16px; }
+}
+
+/* 프로필 테두리 — 기본은 지금의 골드(.profile__pic). 나머지는 링 색만 바꾸고(사진 크기는 기본과 같음) 바깥 효과를 더함(기획서 원본 그림 assets/v2/ring, 사진보다 20% 큼) */
+.profile__pic[data-ring]:not([data-ring="def"]) { position: relative; isolation: isolate; background: var(--rc); }
+.profile__pic[data-ring="iron"] { --rc: #a2a8b6; }
+.profile__pic[data-ring="flame"] { --rc: #ff5a1f; }
+.profile__pic[data-ring="galaxy"] { --rc: #9b6bff; }
+.profile__pic[data-ring="prime"] { --rc: #9b5cf6; }
+.profile__pic[data-ring="dia"] { --rc: #1fc7b6; }
+.profile__pic[data-ring="season"] { --rc: #f5a524; }
+.profile__pic:is([data-ring="flame"], [data-ring="galaxy"], [data-ring="prime"], [data-ring="dia"], [data-ring="season"])::before,
+.profile__pic:is([data-ring="flame"], [data-ring="galaxy"], [data-ring="dia"], [data-ring="season"])::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  border-radius: 50%;
+  background: center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.profile__pic[data-ring="flame"]::before { background-image: url("assets/v2/ring/flame-out.svg"); filter: drop-shadow(0 0 3px rgba(255, 106, 0, 0.9)); animation: ring-flame 2.4s linear infinite; }
+.profile__pic[data-ring="flame"]::after { background-image: url("assets/v2/ring/flame-in.svg"); animation: ring-flame-in 1.7s linear infinite; }
+.profile__pic[data-ring="galaxy"]::before { inset: -11%; background: conic-gradient(#ff4fd8, #9b6bff, #21d4fd, #1b1f5e, #ff4fd8); -webkit-mask: radial-gradient(circle farthest-side, transparent 82%, #000 85%); mask: radial-gradient(circle farthest-side, transparent 82%, #000 85%); animation: ring-spin 1.8s linear infinite; }
+.profile__pic[data-ring="galaxy"]::after { z-index: 1; background-image: url("assets/v2/ring/galaxy.svg"); filter: drop-shadow(0 0 2px rgba(120, 120, 255, 0.8)); animation: ring-spin 3.2s linear infinite reverse; }
+.profile__pic[data-ring="prime"]::before { inset: -16%; background: radial-gradient(circle, transparent 58%, rgba(155, 92, 246, 0.55) 68%, rgba(155, 92, 246, 0.18) 82%, transparent 100%); animation: ring-breath 3.4s ease-in-out infinite; }
+.profile__pic[data-ring="dia"]::before { inset: -17%; background: conic-gradient(rgba(31, 199, 182, 0) 50%, #1fc7b6 78%, #8ff3ea 90%, rgba(31, 199, 182, 0)); -webkit-mask: radial-gradient(circle farthest-side, transparent 90%, #000 92%); mask: radial-gradient(circle farthest-side, transparent 90%, #000 92%); animation: ring-spin 6s linear infinite; }
+.profile__pic[data-ring="dia"]::after { inset: -12% -12% auto auto; z-index: 1; width: 30%; height: 30%; border-radius: 0; background-image: url("assets/v2/ring/dia-star.svg"); animation: ring-breath 3s ease-in-out infinite; }
+.profile__pic[data-ring="season"]::before { inset: -10%; background: conic-gradient(#ffd54a, #fff6c7, #ff9f1c, #ffe27a, #ffd54a, #fff6c7, #ff9f1c, #ffe27a, #ffd54a); -webkit-mask: radial-gradient(circle farthest-side, transparent 85%, #000 87%); mask: radial-gradient(circle farthest-side, transparent 85%, #000 87%); animation: ring-spin 4.5s linear infinite; }
+.profile__pic[data-ring="season"]::after { inset: 0; border: 2px solid #ffc933; animation: ring-pulse 2.6s ease-out infinite; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@keyframes ring-flame { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(90deg) scale(0.97); } 37% { transform: rotate(133deg) scale(1.08); } 50% { transform: rotate(180deg) scale(1); } 75% { transform: rotate(270deg) scale(0.96); } 87% { transform: rotate(313deg) scale(1.07); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes ring-flame-in { 0% { transform: rotate(360deg) scale(1); } 25% { transform: rotate(270deg) scale(1.08); opacity: 0.7; } 50% { transform: rotate(180deg) scale(0.96); opacity: 1; } 75% { transform: rotate(90deg) scale(1.08); opacity: 0.75; } 100% { transform: rotate(0) scale(1); } }
+@keyframes ring-breath { 0%, 100% { opacity: 0.5; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes ring-pulse { from { opacity: 0.75; transform: scale(1); } to { opacity: 0; transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpick__panel, .profile__pic[data-ring]::before, .profile__pic[data-ring]::after { animation: none !important; }
+}
