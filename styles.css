@@ -18341,11 +18341,11 @@ button.subnav__tab {
 
 /* ===== 홈 공지 배너 슬라이드 (로그아웃, Figma 68734:33897 · 2026-12-09) =====
    글 · 그림은 시안, 모양 · 움직임은 씨미(ci.me) 상단 배너 참고(사용자 요청):
-   카드는 사이 없이 한 띠(모서리 12 · BG 400) + 1px 구분선(사용자 요청), 한 화면 장수는 씨미 기준(2026-12-29) 화면 1600 이상 4 · 1024 이상 3 · 그 아래 2 — JS 가 --qc-per,
+   카드는 사이 없이 한 띠(모서리 12 · BG 400) + 1px 구분선(사용자 요청), 한 화면 장수는 씨미 기준(2026-12-29) 화면 1921 이상 5(2026-12-30 사용자 요청) · 1600 이상 4 · 1024 이상 3 · 그 아래 2 — JS 가 --qc-per,
    5초마다 한 장씩 0.4초 cubic-bezier(0.22, 0.61, 0.36, 1), 끝나면 앞 카드 복제본으로 이어져 끊김 없이 돎,
    마우스 · 포커스 중엔 멈추고 양끝에 넘김 화살표.
    글자는 씨미 크기 — 제목 14/21 · 설명 Medium 13/19.5 한 줄 · 링크 13/19.5, 줄 사이 0. 제목만 S-Core Dream 16, 나머지는 기본 서체(스포카)라
-   씨미 SemiBold 600 은 Bold 700 으로. 색: 제목 Strong · 설명 Depth 300(씨미 #AAB0B6 에 가까운 DS) · 링크 시안 #9B8CFF */
+   씨미 SemiBold 600 은 Bold 700 으로. 색: 제목 Strong · 설명 Depth 300(씨미 #AAB0B6 에 가까운 DS) · 링크 Primary(이전 시안 #9B8CFF) */
 .quick-cards--slide {
   --qc-per: 4;
   position: relative;
@@ -18422,10 +18422,10 @@ button.subnav__tab {
   font-weight: 700;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #9b8cff;
+  color: var(--color-brand-primary); /* 시안 보라 #9B8CFF → Primary(2026-12-30 사용자 요청) */
 }
 [data-theme="light"] .quick-cards--slide .quick-card__text strong { color: var(--text-primary); }
-[data-theme="light"] .quick-cards--slide .quick-card__link { color: #6b5ce7; }
+[data-theme="light"] .quick-cards--slide .quick-card__link { color: #2563eb; }
 /* 그림 120×72(시안 크기 — 96 → 110 → 120, 사용자 요청) — 카드 오른쪽 4 · 세로 가운데 */
 .quick-cards--slide .quick-card img.quick-card__img--v3 {
   right: 4px;

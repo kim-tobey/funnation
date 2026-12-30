@@ -5156,7 +5156,7 @@ document.addEventListener("click", function (e) {
 
 /* 홈 공지 배너 슬라이드 (로그아웃, Figma 68734:33897 · 2026-12-09) — 5초마다 한 장씩 왼쪽으로(씨미 상단 배너 참고).
    앞 카드 몇 장을 뒤에 복제해 두고, 복제본까지 가면 transition 없이 처음 자리로 돌아가 끊김 없이 돎.
-   마우스 · 포커스가 있거나 탭이 숨겨지면 멈춤. 한 화면 장수는 씨미 기준 화면 폭으로 정해 CSS --qc-per 에 넣음(1600 이상 4 · 1024 이상 3 · 그 아래 2) */
+   마우스 · 포커스가 있거나 탭이 숨겨지면 멈춤. 한 화면 장수는 씨미 기준 화면 폭으로 정해 CSS --qc-per 에 넣음(1921 이상 5 · 1600 이상 4 · 1024 이상 3 · 그 아래 2) */
 (function () {
   var box = document.querySelector("[data-quick-slider]");
   if (!box) return;
@@ -5169,8 +5169,8 @@ document.addEventListener("click", function (e) {
   var hold = false;
   var lastW = -1;
 
-  // 가장 많이 보이는 장수(4)만큼 복제 — 읽기 프로그램 · 탭 이동에서는 빠짐
-  cards.slice(0, 4).forEach(function (c) {
+  // 가장 많이 보이는 장수(5)만큼 복제 — 읽기 프로그램 · 탭 이동에서는 빠짐
+  cards.slice(0, 5).forEach(function (c) {
     var k = c.cloneNode(true);
     k.setAttribute("aria-hidden", "true");
     k.setAttribute("tabindex", "-1");
@@ -5202,7 +5202,7 @@ document.addEventListener("click", function (e) {
     if (!w) return; // 숨겨진 동안은 재지 않음
     var vw = window.innerWidth;
     // LNB 를 펼쳐 띠가 860 보다 좁으면 3장이어도 2장 — 카드가 약 280 아래로 줄면 제목이 잘림
-    per = vw >= 1600 ? 4 : vw >= 1024 && w >= 860 ? 3 : 2;
+    per = vw >= 1921 ? 5 : vw >= 1600 ? 4 : vw >= 1024 && w >= 860 ? 3 : 2;
     box.style.setProperty("--qc-per", per);
     go(i % total, false);
   }
