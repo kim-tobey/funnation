@@ -20279,7 +20279,7 @@ button.subnav__tab {
     position: sticky;
     top: 0;
     box-sizing: border-box;
-    height: calc(100vh - 65px);
+    height: calc(100vh - var(--gnb-shown, 65px)); /* 화면에 남은 GNB 높이만 뺌 (app.js) */
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: none;
