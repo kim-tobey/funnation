@@ -742,6 +742,7 @@
 
 /* 추천 라이브 2 × 2 미리보기 (2026-12-29 사용자 요청) — 마우스를 올리거나 키보드 포커스가 오면 그 자리에서 소리 없이 재생, 벗어나면 비움.
    스쳐 지나갈 때 불러오지 않게 0.2초 기다리고, 실제로 재생이 시작된 뒤에 그림 위로 나타냄.
+   늘 영상 처음부터 재생 — 중간부터(start= · seekTo) 틀면 그 자리에서 멈춰 재생이 시작되지 않음(2026-12-30 확인).
    파일로 직접 열면 YouTube 가 막혀(오류 153) 그림만 천천히 확대. 움직임 줄이기 설정이면 재생하지 않음 */
 (function () {
   var tiles = document.querySelectorAll(".hl-tile");
@@ -771,8 +772,7 @@
       f.addEventListener("load", function () {
         if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
       });
-      f.src = "https://www.youtube.com/embed/" + tile.getAttribute("data-yt") + "?autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&enablejsapi=1&start=" +
-        tile.getAttribute("data-start") + "&origin=" + encodeURIComponent(location.origin);
+      f.src = "https://www.youtube.com/embed/" + tile.getAttribute("data-yt") + "?autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
       tile.querySelector(".hl-tile__media").appendChild(f);
     }, 200);
   }
