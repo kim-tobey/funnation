@@ -2019,7 +2019,10 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 }
 /* 그림 한 장(750×80) 가운데, 바탕은 --banner-purple. 전체가 링크 */
 .ad-banner__link { display: flex; justify-content: center; width: 100%; height: 100%; border-radius: inherit; }
-.ad-banner__link img { flex: none; width: 750px; height: 80px; }
+.ad-banner__art { position: relative; flex: none; width: 750px; height: 80px; }
+.ad-banner__art > :first-child { display: block; width: 750px; height: 80px; }
+/* 캐릭터(퍼니 · 정상을 향해) — 글자와 바로가기 사이, 아래 붙임. app.js 가 보일 때 영상으로 바꿈 */
+.ad-banner__char { position: absolute; bottom: 0; left: 348px; width: 187px; height: 80px; }
 .ad-banner__link:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
 /* 광고 표시 — 모바일 프로모 배너에서 씀 */
 .ad-banner__label { padding: 0 4px; border-radius: 4px; background: rgba(0, 0, 0, 0.5); font-size: 10px; font-weight: 700; line-height: 16px; color: rgba(255, 255, 255, 0.7); }
@@ -17941,11 +17944,14 @@ button.subnav__tab {
   margin-top: var(--section-gap);
   padding: 20px 20px 20px 300px;
   border-radius: 12px;
-  background: url("assets/v2/home/rec-box-bg.webp?v=4") 0 0 / auto 440px no-repeat, var(--banner-purple);
+  background: url("assets/v2/home/rec-box-bg.webp?v=5") 0 0 / auto 440px no-repeat, var(--banner-purple);
 }
 /* 제목은 그림 안에 있어 읽기 프로그램용으로만 */
 .rec-box__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .rec-box__main { min-width: 0; }
+/* 캐릭터(퍼니 · 우승의 순간) — 왼쪽 그림 자리(300) 가운데, 제목 아래. 상자 높이에 맞춰 커져 시상대까지 늘 상자 안 */
+.rec-box__char { position: absolute; top: 92px; left: 150px; height: calc((100% - 98px) * 1.033); aspect-ratio: 4 / 3; transform: translateX(-47.9%); pointer-events: none; }
+.rec-box__char > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rec-box__head { display: flex; align-items: center; justify-content: flex-end; height: 32px; margin-bottom: 16px; }
 .rec-box__all { flex: none; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.8); text-decoration: none; }
 .rec-box__all:hover { color: #fff; }
@@ -17982,6 +17988,7 @@ button.subnav__tab {
   [data-ad="hidden"] .rec-box { margin-top: 16px; }
   .rec-box__head { align-items: flex-start; height: 148px; margin-bottom: 0; }
   .rec-box__all { font-size: 13px; }
+  .rec-box__char { top: 59px; left: 92px; height: 138px; }
   .rec-box .catch__track { --catch-gap: 10px; margin: -8px -16px; padding: 8px 16px; scroll-padding: 0 16px; }
   .rec-card { flex-basis: 220px; }
   .catch__nav { display: none; }

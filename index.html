@@ -630,17 +630,18 @@
         </div>
 
         <!-- 띠 광고 배너 (v2.0 64112:13411) — 공지 배너 아래, 본문 폭 전체. "오늘 그만 보기" 로 숨김 -->
-        <!-- 2026-12-30 사용자 요청 — 치지직처럼 가운데 그림 한 장(750×80, 2배 1500×160) + 바탕색. 교체: assets/ad/top-banner.webp 를 같은 크기로 바꾸고, 바탕색은 styles.css 의 --banner-purple (투명 그림이면 비쳐 보임) [샘플 — 보라색 캐릭터는 치지직 그림, 공개 전 교체] -->
+        <!-- 2026-12-30 사용자 요청 — 치지직처럼 가운데 그림 한 장(750×80, 2배 1500×160) + 바탕색. 교체: assets/ad/top-banner.webp 를 같은 크기로 바꾸고, 바탕색은 styles.css 의 --banner-purple (투명 그림이면 비쳐 보임) — 제목 글자만, 캐릭터는 그 위 영상(assets/v2/home/banner/podium) -->
         <section class="ad-banner ad-banner--top" aria-label="광고">
           <a class="ad-banner__link" href="#" data-coming-soon>
-            <img src="assets/ad/top-banner.webp?v=4" width="750" height="80" alt="조블페이 10% 할인 중! 펀캐시 충전, 지금 더 알뜰하게 — 바로가기">
+            <span class="ad-banner__art"><img src="assets/ad/top-banner.webp?v=5" width="750" height="80" alt="조블페이 10% 할인 중! 펀캐시 충전, 지금 더 알뜰하게 — 바로가기"><img class="ad-banner__char" src="assets/v2/home/banner/summit-still.webp" data-reward="assets/v2/home/banner/summit" width="420" height="180" alt=""></span>
           </a>
         </section>
 
         <!-- 추천 라이브 — 치지직 메인 '리더보드' 상자 구성 (2026-12-30 사용자 요청): 배경 그림 한 장(왼쪽 제목 · 캐릭터) + 오른쪽 전체보기 · 라이브 카드.
-             교체: assets/v2/home/rec-box-bg.webp 를 같은 크기(1200×440, 2배 2400×880)로 바꾸고, 바탕색은 styles.css 의 --banner-purple (투명 그림이면 비쳐 보임) [샘플 — 보라색 캐릭터는 치지직 그림, 공개 전 교체] -->
+             교체: assets/v2/home/rec-box-bg.webp 를 같은 크기(1200×440, 2배 2400×880)로 바꾸고, 바탕색은 styles.css 의 --banner-purple (투명 그림이면 비쳐 보임) — 제목 글자만, 캐릭터는 그 위 영상(assets/v2/home/banner/podium) -->
         <section class="rec-box" data-watch="fun-watch.html" aria-labelledby="rec-title">
           <h2 class="rec-box__title" id="rec-title">펀네이션 추천 라이브</h2>
+          <span class="rec-box__char" aria-hidden="true"><img src="assets/v2/home/banner/podium-still.webp" data-reward="assets/v2/home/banner/podium" width="692" height="519" alt=""></span>
           <div class="rec-box__main">
             <div class="rec-box__head">
               <a class="rec-box__all" href="fun-live.html">전체보기</a>

@@ -4370,7 +4370,7 @@ document.addEventListener("click", function (e) {
   var p = v.play(); if (p && p.catch) p.catch(function () { v.remove(); });
 })();
 
-/* 역대 명예의 전당 · 보상 미리보기 — 테두리 4종 움직임 (2026-12-30). 화면에 보일 때만 불러와 재생, 벗어나면 멈춤.
+/* 움직이는 그림(투명 영상) — 역대 명예의 전당 보상 테두리 4종, 홈 띠광고 · 추천 라이브 캐릭터 (2026-12-30). 화면에 보일 때만 불러와 재생, 벗어나면 멈춤.
    움직임 줄이기면 멈춘 그림 그대로, Safari · iOS 는 webm 투명이 안 돼 움직이는 webp 로 */
 (function () {
   var rings = document.querySelectorAll("[data-reward]");
@@ -4384,7 +4384,7 @@ document.addEventListener("click", function (e) {
       if (still) { if (e.isIntersecting) { img.src = img.dataset.reward + ".webp"; io.unobserve(img); } return; }
       if (!v && e.isIntersecting) {
         v = document.createElement("video");
-        v.className = "hof-arc__medal-ring";
+        v.className = img.className;
         v.muted = v.loop = v.playsInline = true;
         v.setAttribute("aria-hidden", "true");
         v.addEventListener("playing", function () { img.style.opacity = 0; }, { once: true });
