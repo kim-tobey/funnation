@@ -6019,7 +6019,7 @@ document.addEventListener("click", function (e) {
       html += '<div class="tpick__list tpick__rings">' + RINGS.map(function (r) {
         var sel = r[0] === pick.ring;
         return '<button type="button" class="tpick__ring' + on(sel) + (r[3] ? " is-lock" : "") + '" data-tp="ring:' + r[0] + '" aria-pressed="' + sel + '">' +
-          '<span class="profile__pic" data-ring="' + r[0] + '"><img src="' + photo + '" alt=""></span><b>' + r[1] + "</b><small>" + (r[3] ? LOCK + r[3] : r[2]) + "</small></button>";
+          '<span class="profile__pic" data-ring="' + r[0] + '"><img src="' + photo + '" alt=""></span><b>' + r[1] + "</b><small>" + (r[3] ? LOCK + "미획득" : r[2]) + "</small></button>";
       }).join("") + "</div>";
     }
     panel.innerHTML = html + '<div class="tpick__foot"><button type="button" data-tp="close">취소</button><button type="button" class="is-primary" data-tp="apply">적용</button></div>';
