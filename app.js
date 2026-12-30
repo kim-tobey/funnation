@@ -606,25 +606,37 @@
 
 /* 추천 라이브 (66498:205419) — 로그인 상태에서 히어로 대신 보이는 플레이어 (2026-11-24 채팅 삭제 · 모바일에도 표시, 사용자 요청).
    보일 때만 YouTube 를 불러오고, 로그아웃으로 바뀌면 src 를 비워 소리 · 재생을 멈춤.
-   자동 넘김 없음 — 2026-11-24 점 · 이전/다음 버튼 삭제(사용자 요청)로 첫 추천 방송만 보임. 넘기기를 다시 넣으려면 FEATURED · i 를 그대로 쓰면 됨.
+   자동 넘김 없음 — 2026-12-30 사용자 요청(kick.com 참고)으로 박스 안 이전 · 다음 버튼으로 넘김(PC).
    ytId: 데모로 영상 상세(watch.html)와 같은 라이브 ID 를 씀 — 실제 추천 라이브 ID 로 바꿔야 함 */
 (function () {
   var root = document.documentElement;
   var box = document.getElementById("hero-live");
   if (!box) return;
 
-  var YT_DEMO = "0sfDth4lMLc";
+  // 박스 안 ‹ › 로 넘기는 추천 방송 — 첫 방송 + 오른쪽 2 × 2 의 4개. 큰 플레이어에 나온 방송의 칸에는 첫 방송이 대신 들어가 겹치지 않음
   var FEATURED = [
-    { name: "나는야민지유", title: "크리스마스 남친대행 구합니다", tag: "토크", viewers: "584", avatar: "assets/v2/home/avatar/hl-main.webp", ytId: YT_DEMO },
-    { name: "YC레이블", title: "YC레이블 21회차, 팀전대결!", viewers: "2,051", avatar: "assets/home/avatar/chatting.png", ytId: YT_DEMO },
-    { name: "[앙엔터] 앙앙~진국 (Jinguk)", title: "[앙스티보이즈 17회차] 일반 회차", viewers: "2,051", avatar: "assets/home/avatar/lol.png", ytId: YT_DEMO },
-    { name: "목격자K", title: "목격자K 나이트 워치", viewers: "857", avatar: "assets/home/avatar/default.svg", ytId: YT_DEMO },
-    { name: "큰별TV", title: "🔴 WORLD CUP SEMIFINAL", viewers: "2,051", avatar: "assets/home/avatar/vtuber-white.png", ytId: YT_DEMO },
-    { name: "리르", title: "NEW리르💙마크 그냥", viewers: "857", avatar: "assets/home/avatar/vtuber-purple.png", ytId: YT_DEMO },
-    { name: "침착맨 원본 박물관", title: "침펄풍 매력적인 악당 월드컵", viewers: "2,051", avatar: "assets/home/avatar/chim.png", ytId: YT_DEMO },
-    { name: "우왁굳의 게임방송", title: "파산게임2 팀전 리턴즈", viewers: "2,051", avatar: "assets/home/avatar/bear.jpg", ytId: YT_DEMO },
-    { name: "견자희의 게임방송", title: "파이널판타지 리버스 데모 플레이", viewers: "20", avatar: "assets/home/avatar/vtuber-blue.png", ytId: YT_DEMO }
+    { name: "나는야민지유", title: "크리스마스 남친대행 구합니다", tag: "토크", viewers: "584", avatar: "assets/v2/hof/av-c10.webp", thumb: "https://i.ytimg.com/vi/0sfDth4lMLc/maxresdefault.jpg", ytId: "0sfDth4lMLc" }
   ];
+  var tiles = Array.prototype.slice.call(box.querySelectorAll(".hl-tile"));
+  tiles.forEach(function (t) {
+    function text(q) { return t.querySelector(q).textContent; }
+    FEATURED.push({
+      name: text(".hl-line__name"), title: text(".hl-tile__title"), tag: text(".hl-line__cat"), viewers: text(".hl-tile__viewers").replace("명 시청", ""),
+      avatar: t.querySelector(".hl-tile__avatar").getAttribute("src"), thumb: t.querySelector(".hl-tile__thumb").getAttribute("src"), ytId: t.getAttribute("data-yt")
+    });
+  });
+  function fillTile(t, f) {
+    if (t.getAttribute("data-yt") === f.ytId) return;
+    t.setAttribute("data-yt", f.ytId);
+    t.querySelector(".hl-tile__thumb").src = f.thumb;
+    t.querySelector(".hl-tile__avatar").src = f.avatar;
+    t.querySelector(".hl-tile__title").textContent = f.title;
+    t.querySelector(".hl-line__name").textContent = f.name;
+    t.querySelector(".hl-line__cat").textContent = f.tag;
+    t.querySelector(".hl-tile__viewers").textContent = f.viewers + "명 시청";
+    t.querySelector(".hl-tile__link").setAttribute("aria-label", f.title + " 방송 보기");
+    t.dispatchEvent(new CustomEvent("hl-swap"));
+  }
 
   var player = box.querySelector("[data-hl-player]");
   var muteBtn = box.querySelector("[data-hl-mute]");
@@ -659,6 +671,8 @@
     tag.hidden = tag.previousElementSibling.hidden = !f.tag;
     box.querySelector("[data-hl-viewers]").textContent = f.viewers;
     box.querySelector("[data-hl-avatar]").src = f.avatar;
+    if (!blocked) player.parentNode.style.backgroundImage = 'url("' + f.thumb + '")';
+    tiles.forEach(function (t, n) { fillTile(t, FEATURED[n + 1 === i ? 0 : n + 1]); });
     sync();
   }
 
@@ -675,11 +689,36 @@
     }
     if (loadedId === id + ":" + i) return;
     loadedId = id + ":" + i;
+    // 재생이 시작될 때까지는 썸네일(플레이어 배경)을 보여줌 — 신호가 안 오면(광고 · 자동재생 막힘) 5초 뒤 그냥 보임
+    player.classList.add("is-wait");
+    lastTime = null;
+    clearTimeout(waitTimer);
+    waitTimer = setTimeout(reveal, 5000);
     player.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&modestbranding=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
   }
 
+  var waitTimer, lastTime = null;
+  function reveal() { clearTimeout(waitTimer); player.classList.remove("is-wait"); }
+  window.addEventListener("message", function (e) {
+    if (typeof e.data !== "string" || e.source !== player.contentWindow || !player.classList.contains("is-wait")) return;
+    var d;
+    try { d = JSON.parse(e.data); } catch (x) { return; }
+    if (d.event === "onError") { clearTimeout(waitTimer); return; } // 외부 재생이 막힌 영상 — 오류 화면 대신 썸네일을 그대로 둠
+    var state = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
+    var now = d.info && d.info.currentTime;
+    if (state === 1 || (typeof now === "number" && lastTime !== null && now > lastTime)) reveal();
+    if (typeof now === "number") lastTime = now;
+  });
+  box.querySelectorAll("[data-hl-go]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      i = (i + Number(b.getAttribute("data-hl-go")) + FEATURED.length) % FEATURED.length;
+      render();
+    });
+  });
+
   // 새 영상을 불러온 뒤에도 소리를 켜 둔 상태면 다시 켬
   player.addEventListener("load", function () {
+    if (player.contentWindow) player.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
     if (!muted) setTimeout(function () { command("unMute"); }, 600);
   });
 
@@ -803,6 +842,8 @@
   tiles.forEach(function (t) {
     t.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") start(t); });
     t.addEventListener("pointerleave", function () { if (on && on.tile === t) stop(); });
+    // 큰 플레이어를 넘겨 칸의 방송이 바뀌면 영상을 새로 불러옴
+    t.addEventListener("hl-swap", function () { if (on && on.tile === t) on = null; drop(item(t)); sync(); });
     t.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) start(t); });
     t.addEventListener("focusout", function () { if (on && on.tile === t && !t.matches(":hover")) stop(); });
   });

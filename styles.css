@@ -19816,6 +19816,10 @@ button.subnav__tab {
    4열 · 사이 12, 플레이어가 2열 × 2줄(16:9, 이전 높이 300 고정 대신). PC 만 — 모바일(<768)은 플레이어만 그대로.
    플레이어 글자 배치는 처음 시안(66498:205419)처럼 시청자 수 왼쪽 위 · 음소거 오른쪽 위 · 정보 아래
    ============================================================ */
+.hero-live__nav { display: none; }
+.hero-live__player { background-position: center; background-size: cover; background-repeat: no-repeat; }
+.hero-live__frame { transition: opacity 0.2s ease; }
+.hero-live__frame.is-wait { opacity: 0; transition: none; }
 .hero-live__grid { display: none; }
 @media (min-width: 768px) {
   .hero-live__player { flex: 0 0 calc(50% - 6px); height: auto; aspect-ratio: 16 / 9; }
@@ -19825,14 +19829,23 @@ button.subnav__tab {
     position: absolute; top: -80px; left: 0; width: 100%; height: calc(100% + 160px);
     border: 0; transform: none; pointer-events: none;
   }
-  .hero-live__player::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0.1) 50%, transparent 100%); }
+  .hero-live__player::after { content: none; }
   .hero-live__off { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px 40px; }
   .hero-live__off[hidden] { display: none; }
   .hero-live__bar { top: 16px; bottom: auto; left: 16px; right: 16px; }
   .hero-live__info {
-    top: auto; right: 20px; bottom: 20px; left: 20px; width: auto; max-width: none;
+    /* 반투명 박스 — kick.com 메인 플레이어 실측(좌우 · 아래 16, 검정 65% + 흐림 20 · 채도 1.7), 안 12/16 · 모서리 12 (2026-12-30 사용자 요청) */
+    top: auto; right: 16px; bottom: 16px; left: 16px; width: auto; max-width: none;
     grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 8px;
+    padding: 12px 16px; border-radius: 12px; background: rgba(0, 0, 0, 0.65);
+    -webkit-backdrop-filter: blur(20px) saturate(1.7); backdrop-filter: blur(20px) saturate(1.7);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.05); text-shadow: none;
   }
+  /* 이전 · 다음 추천 방송 — 32 · 사이 4 · 바탕 없음(kick), hover 흰 10% */
+  .hero-live__nav { display: flex; gap: 4px; margin: 0 -6px 0 4px; }
+  .hero-live__nav button { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: #fff; cursor: pointer; }
+  .hero-live__nav button:hover { background: rgba(255, 255, 255, 0.1); }
+  .hero-live__nav button:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
   .hero-live__title { display: block; white-space: nowrap; text-overflow: ellipsis; }
 
   .hero-live__grid {

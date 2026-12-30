@@ -464,14 +464,18 @@
             <iframe class="hero-live__frame" data-hl-player title="추천 라이브 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <p class="hero-live__off" data-hl-player-off hidden>YouTube 영상은 파일로 직접 열면 재생되지 않아요.<br>로컬 서버(http://localhost)나 실제 도메인에서 열어 주세요.</p>
 
-            <!-- 방송인 정보 — SOOP 메인처럼 사진 왼쪽, 오른쪽에 이름 → 제목(크게) (2026-11-24). PC 는 오른쪽에 자동재생 토글 (2026-12-29) -->
+            <!-- 방송인 정보 — SOOP 메인처럼 사진 왼쪽, 오른쪽에 이름 → 제목(크게) (2026-11-24). PC 는 반투명 박스 안 + 오른쪽 이전 · 다음 버튼 (2026-12-30, kick.com 참고) -->
             <div class="hero-live__info" data-node-id="66498:205439">
               <a class="hero-live__avatar" href="watch.html" data-hl-link>
-                <img src="assets/v2/home/avatar/hl-main.webp" width="40" height="40" alt="" data-hl-avatar>
+                <img src="assets/v2/hof/av-c10.webp" width="40" height="40" alt="" data-hl-avatar>
               </a>
               <div class="hero-live__text">
                 <a class="hero-live__title" href="watch.html" data-hl-link data-hl-title>크리스마스 남친대행 구합니다</a>
                 <div class="hl-line"><a class="hl-line__name" href="watch.html" data-hl-link data-hl-name>나는야민지유</a><span class="hl-line__dot" aria-hidden="true"></span><span class="hl-line__cat" data-hl-tag>토크</span></div>
+              </div>
+              <div class="hero-live__nav">
+                <button type="button" aria-label="이전 추천 방송" data-hl-go="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                <button type="button" aria-label="다음 추천 방송" data-hl-go="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
               </div>
             </div>
 
