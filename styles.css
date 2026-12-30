@@ -18374,7 +18374,7 @@ button.subnav__tab {
 .quick-cards--slide .quick-card {
   flex: 0 0 calc(100% / var(--qc-per));
   height: 96px; /* 씨미 배너 높이 — 101 은 글 묶음(69) 위아래가 16 씩 남아 헐거워 보임(사용자 피드백) → 위아래 13.5 */
-  padding: 0 16px;
+  padding: 0 16px 0 28px; /* 왼쪽 28 — 넘김 버튼(32, 카드 안으로 16 들어옴)과 글자 사이 12 (사용자 요청, 이전 16) */
   border-right: 1px solid var(--color-border-300);
   border-radius: 0;
   background: transparent;
