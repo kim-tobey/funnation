@@ -18426,11 +18426,11 @@ button.subnav__tab {
 }
 [data-theme="light"] .quick-cards--slide .quick-card__text strong { color: var(--text-primary); }
 [data-theme="light"] .quick-cards--slide .quick-card__link { color: #2563eb; }
-/* 그림 120×72(시안 크기 — 96 → 110 → 120, 사용자 요청) — 카드 오른쪽 4 · 세로 가운데 */
+/* 그림 140×84(이전 120×72, 치지직 배너 참고 · 사용자 요청) — 카드 오른쪽 -2(그림 파일의 투명 여백만큼) · 세로 가운데 */
 .quick-cards--slide .quick-card img.quick-card__img--v3 {
-  right: 4px;
-  width: 120px;
-  height: 72px;
+  right: -2px;
+  width: 140px;
+  height: 84px;
   margin-top: 0;
 }
 /* 그림 뒤 후광 — 그림 중심(카드 오른쪽에서 64)에 맞춤, 150 */
