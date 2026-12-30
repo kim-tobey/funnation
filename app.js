@@ -3843,7 +3843,9 @@ document.addEventListener("click", function (e) {
     pop.hidden = false;
     btn.setAttribute("aria-expanded", "true");
     var wrap = pop.offsetParent.getBoundingClientRect(), r = btn.getBoundingClientRect();
-    pop.style.left = Math.max(r.right - pop.offsetWidth, 8) - wrap.left + "px";
+    // 사진 가운데 아래 (언어 팝업과 같음), 화면 밖으로는 8px 안쪽까지
+    var w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+    pop.style.left = Math.max(Math.min(r.left + r.width / 2 - w / 2, vw - w - 8), 8) - wrap.left + "px";
     pop.style.top = r.bottom + 3 - wrap.top + "px";
   }
   // 마우스 — 사진에서 메뉴로 건너가는 틈(3px)에서 닫히지 않게 잠깐 기다렸다 닫음
