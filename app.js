@@ -4370,6 +4370,34 @@ document.addEventListener("click", function (e) {
   var p = v.play(); if (p && p.catch) p.catch(function () { v.remove(); });
 })();
 
+/* 역대 명예의 전당 · 보상 미리보기 — 테두리 4종 움직임 (2026-12-30). 화면에 보일 때만 불러와 재생, 벗어나면 멈춤.
+   움직임 줄이기면 멈춘 그림 그대로, Safari · iOS 는 webm 투명이 안 돼 움직이는 webp 로 */
+(function () {
+  var rings = document.querySelectorAll("[data-reward]");
+  if (!rings.length || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ua = navigator.userAgent;
+  var webkit = /iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua));
+  var still = webkit || !document.createElement("video").canPlayType('video/webm; codecs="vp9"');
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      var img = e.target, v = img.nextElementSibling;
+      if (still) { if (e.isIntersecting) { img.src = img.dataset.reward + ".webp"; io.unobserve(img); } return; }
+      if (!v && e.isIntersecting) {
+        v = document.createElement("video");
+        v.className = "hof-arc__medal-ring";
+        v.muted = v.loop = v.playsInline = true;
+        v.setAttribute("aria-hidden", "true");
+        v.addEventListener("playing", function () { img.style.opacity = 0; }, { once: true });
+        v.src = img.dataset.reward + ".webm";
+        img.after(v);
+      }
+      if (!v) return;
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    });
+  });
+  rings.forEach(function (r) { io.observe(r); });
+})();
+
 /* 이벤트 상세 — 응원 댓글 (2026-12-28 사용자 요청). 스트리머 이름 + 응원 메시지로 남김, 최신순 · 인기순, 좋아요, 내 댓글 삭제.
    [서버 연동 전] 샘플 15개, 내가 쓴 댓글 · 좋아요는 이 브라우저(localStorage funnation-event-ny27)에만 저장 */
 (function () {
@@ -5977,9 +6005,11 @@ document.addEventListener("click", function (e) {
     { id: "g01", name: "아이언", desc: "0 이상 ~ 10만 미만 XP", img: EM + "01.webp", got: "2024-07-01" }
   ];
   var RINGS = [
-    ["def", "기본", "골드 링 (기본값)"], ["iron", "아이언", "단색 링"],
+    ["def", "기본", "골드 링 (기본값)"], ["iron", "아이언", "단색 링"], ["ny27", "새해 카운트다운", "2027 새해 이벤트"],
     ["flame", "플레임", "타오르는 불꽃 링"], ["galaxy", "갤럭시", "혜성 궤도 링"],
-    ["prime", "프라임", "보랏빛 오라", "프라임 달성 시 해금"], ["dia", "다이아", "크리스탈 링", "다이아 달성 시 해금"], ["season", "시즌 한정", "골드 쉬머 링", "2026 시즌 한정 달성 시 해금"]
+    ["prime", "프라임", "보랏빛 오라", "프라임 달성 시 해금"], ["dia", "다이아", "크리스탈 링", "다이아 달성 시 해금"], ["season", "시즌 한정", "골드 쉬머 링", "2026 시즌 한정 달성 시 해금"],
+    ["aw-gold", "어워드 골드", "2026 어워드 1위", "2026 펀네이션 어워즈 1위 보상"], ["aw-silver", "어워드 실버", "2026 어워드 2위", "2026 펀네이션 어워즈 2위 보상"],
+    ["aw-bronze", "어워드 브론즈", "2026 어워드 3위", "2026 펀네이션 어워즈 3위 보상"], ["aw-nickel", "어워드 기본", "2026 어워드 순위권", "2026 펀네이션 어워즈 순위권 보상"]
   ];
   var LOCK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
