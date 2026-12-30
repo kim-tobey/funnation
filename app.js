@@ -3940,7 +3940,7 @@ document.addEventListener("click", function (e) {
     root.setAttribute("data-hl-count", v);
     for (var i = 0; i < hlBtns.length; i++) hlBtns[i].setAttribute("aria-pressed", hlBtns[i].getAttribute("data-me-hl") === v ? "true" : "false");
   }
-  setHl(/^[0-5]$/.test(hl) ? hl : "5");
+  setHl(/^[01235]$/.test(hl) ? hl : "5"); // 4 는 버튼이 없음(예전 저장값이면 5)
   for (var h = 0; h < hlBtns.length; h++) {
     hlBtns[h].addEventListener("click", function () {
       var v = this.getAttribute("data-me-hl");
