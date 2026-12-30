@@ -86,8 +86,7 @@
   var items = document.querySelectorAll(".lnb__item, .creator");
   for (var k = 0; k < items.length; k++) {
     var label = items[k].querySelector(".creator__name") || items[k];
-    var badge = label.querySelector(".lnb__beta"); // BETA 배지는 툴팁에서 뺌
-    items[k].title = label.textContent.replace(badge ? badge.textContent : "", "").trim();
+    items[k].title = label.textContent.trim();
   }
 
   var saved = null;
@@ -5882,7 +5881,7 @@ document.addEventListener("click", function (e) {
   if (!window.matchMedia || !Element.prototype.animate) return;
   var hover = window.matchMedia("(hover: hover)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var CARD = ".card, .vod-card, .hl-tile, .catch-card";
-  var TEXT = ".card__title, .vod-card__title, .card__channel > span, .hl-tile__title, .hl-tile .hl-line__name, .catch-card__sub, .card__meta > span";
+  var TEXT = ".card__title, .vod-card__title, .card__channel > span, .hl-tile__title, .hl-tile .hl-line__name, .catch-card__title, .catch-card__name, .card__meta > span";
   var SPEED = 45, FADE = 16; /* 끝의 흐린 16 만큼 더 가서 마지막 글자까지 또렷하게 */
   var card = null, runs = [];
 

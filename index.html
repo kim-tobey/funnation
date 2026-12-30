@@ -233,7 +233,7 @@
         <nav class="lnb__menu" aria-label="주요 메뉴" data-node-id="63998:5297">
           <div class="lnb__group">
             <a class="lnb__item" href="fun-live.html">
-              <img src="assets/v2/lnb-fun-live.svg" width="24" height="24" alt=""><span class="lnb__label">펀네이션 라이브<span class="lnb__beta">BETA</span></span>
+              <img src="assets/v2/lnb-fun-live.svg" width="24" height="24" alt=""><span class="lnb__label">펀네이션 라이브</span>
             </a>
             <a class="lnb__item" href="live.html">
               <img src="assets/v2/lnb-live.svg" width="24" height="24" alt="">유튜브 라이브
@@ -628,22 +628,16 @@
         </div>
 
         <!-- 띠 광고 배너 (v2.0 64112:13411) — 공지 배너 아래, 본문 폭 전체. "오늘 그만 보기" 로 숨김 -->
-        <!-- 2026-12-30 사용자 요청 — 치지직처럼 가운데 그림 한 장(750×80, 2배 1500×160) + 바탕색. 교체: assets/ad/top-banner.webp 를 같은 크기로 바꾸고, 바탕색이 다르면 --ad-bg 만 고침 [샘플 — 보라색 캐릭터는 치지직 그림, 공개 전 교체] -->
-        <section class="ad-banner ad-banner--top" style="--ad-bg: #006641" aria-label="광고">
+        <!-- 2026-12-30 사용자 요청 — 치지직처럼 가운데 그림 한 장(750×80, 2배 1500×160) + 바탕색. 교체: assets/ad/top-banner.webp 를 같은 크기로 바꾸고, 바탕색은 styles.css 의 --banner-purple (투명 그림이면 비쳐 보임) [샘플 — 보라색 캐릭터는 치지직 그림, 공개 전 교체] -->
+        <section class="ad-banner ad-banner--top" aria-label="광고">
           <a class="ad-banner__link" href="#" data-coming-soon>
-            <img src="assets/ad/top-banner.webp?v=2" width="750" height="80" alt="조블페이 10% 할인 중! 펀캐시 충전, 지금 더 알뜰하게 — 바로가기">
+            <img src="assets/ad/top-banner.webp?v=4" width="750" height="80" alt="조블페이 10% 할인 중! 펀캐시 충전, 지금 더 알뜰하게 — 바로가기">
           </a>
-          <div class="ad-banner__actions">
-            <span class="ad-banner__label">광고</span>
-            <button class="ad-banner__close" type="button" aria-label="오늘 그만 보기" title="오늘 그만 보기" data-ad-close>
-              <img src="assets/imgMenuCloseSm.svg" width="20" height="20" alt="">
-            </button>
-          </div>
         </section>
 
         <!-- 추천 라이브 — 치지직 메인 '리더보드' 상자 구성 (2026-12-30 사용자 요청): 배경 그림 한 장(왼쪽 제목 · 캐릭터) + 오른쪽 전체보기 · 라이브 카드.
-             교체: assets/v2/home/rec-box-bg.webp 를 같은 크기(1200×440, 2배 2400×880)로 바꾸고, 바탕색이 다르면 --rec-bg 만 고침 [샘플 — 보라색 캐릭터는 치지직 그림, 공개 전 교체] -->
-        <section class="rec-box" style="--rec-bg: #006641" data-watch="fun-watch.html" aria-labelledby="rec-title">
+             교체: assets/v2/home/rec-box-bg.webp 를 같은 크기(1200×440, 2배 2400×880)로 바꾸고, 바탕색은 styles.css 의 --banner-purple (투명 그림이면 비쳐 보임) [샘플 — 보라색 캐릭터는 치지직 그림, 공개 전 교체] -->
+        <section class="rec-box" data-watch="fun-watch.html" aria-labelledby="rec-title">
           <h2 class="rec-box__title" id="rec-title">펀네이션 추천 라이브</h2>
           <div class="rec-box__main">
             <div class="rec-box__head">
@@ -1262,19 +1256,18 @@
             <a class="more-all" href="live.html" aria-label="유튜브 라이브 전체보기">전체보기<svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true"><path d="M4 .75v6.5M.75 4h6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
           </div>
 
-          <!-- 인기 Shorts — 제목 줄 + 카드 줄만 (2026-12-30 사용자 요청으로 상자 · 캐릭터 삭제). 쇼츠는 shorts.html#s=번호, 라이브는 영상 상세 [샘플] -->
+          <!-- 인기 Shorts — 제목 줄 + 카드 줄만 (2026-12-30 사용자 요청으로 상자 · 캐릭터 삭제). 모두 쇼츠 — shorts.html#s=번호, 조회수 표시 [샘플] -->
           <div class="section-header"><h2>🎬 인기 Shorts</h2><a href="shorts.html">전체보기</a></div>
           <div class="catch" data-catch>
             <ul class="catch__track" data-catch-track>
               <li class="catch-card">
-                <a class="catch-card__link" href="watch.html">
+                <a class="catch-card__link" href="shorts.html">
                   <div class="catch-card__thumb">
                     <img src="assets/v2/home/shorts/s-01.webp" alt="" loading="lazy">
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">별이 쏟아지는 밤 라디오</p>
-                    <p class="catch-card__sub">이나월드</p>
-                    <p class="catch-card__count">2,051명 시청</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">이나월드</span><span class="catch-card__count">조회 5.2만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1285,8 +1278,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">웃음 참기 1초 컷</p>
-                    <p class="catch-card__sub">하린이</p>
-                    <p class="catch-card__count" aria-label="조회수 4.6만회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>4.6만</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">하린이</span><span class="catch-card__count">조회 4.6만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1297,8 +1289,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">노을 맛집에서 한 컷</p>
-                    <p class="catch-card__sub">안경언니</p>
-                    <p class="catch-card__count" aria-label="조회수 3.8만회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>3.8만</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">안경언니</span><span class="catch-card__count">조회 3.8만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1309,21 +1300,19 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">첫 방송 브이로그</p>
-                    <p class="catch-card__sub">소희</p>
-                    <p class="catch-card__count" aria-label="조회수 2.9만회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>2.9만</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">소희</span><span class="catch-card__count">조회 2.9만회</span></p>
                   </div>
                 </a>
               </li>
               <li class="catch-card">
-                <a class="catch-card__link" href="watch.html">
+                <a class="catch-card__link" href="shorts.html">
                   <div class="catch-card__thumb catch-card__thumb--wide">
                     <img class="catch-card__blur" src="assets/v2/home/shorts/s-05.webp" alt="" loading="lazy" aria-hidden="true">
                     <img class="catch-card__fit" src="assets/v2/home/shorts/s-05.webp" alt="" loading="lazy">
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">롤토체스 1등 가는 판</p>
-                    <p class="catch-card__sub">퀸셀</p>
-                    <p class="catch-card__count">2,051명 시청</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">퀸셀</span><span class="catch-card__count">조회 2.5만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1334,8 +1323,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">키보드 ASMR 들려줄게요</p>
-                    <p class="catch-card__sub">유나</p>
-                    <p class="catch-card__count" aria-label="조회수 2.1만회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>2.1만</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">유나</span><span class="catch-card__count">조회 2.1만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1346,8 +1334,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">고음 파트 원테이크</p>
-                    <p class="catch-card__sub">리아</p>
-                    <p class="catch-card__count" aria-label="조회수 1.8만회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>1.8만</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">리아</span><span class="catch-card__count">조회 1.8만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1358,21 +1345,19 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">배그 치킨 세리머니</p>
-                    <p class="catch-card__sub">하루</p>
-                    <p class="catch-card__count" aria-label="조회수 1.5만회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>1.5만</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">하루</span><span class="catch-card__count">조회 1.5만회</span></p>
                   </div>
                 </a>
               </li>
               <li class="catch-card">
-                <a class="catch-card__link" href="watch.html">
+                <a class="catch-card__link" href="shorts.html">
                   <div class="catch-card__thumb catch-card__thumb--wide">
                     <img class="catch-card__blur" src="assets/v2/home/shorts/s-09.webp" alt="" loading="lazy" aria-hidden="true">
                     <img class="catch-card__fit" src="assets/v2/home/shorts/s-09.webp" alt="" loading="lazy">
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">눈 오는 날 같이 놀아요</p>
-                    <p class="catch-card__sub">디에르</p>
-                    <p class="catch-card__count">2,051명 시청</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">디에르</span><span class="catch-card__count">조회 1.3만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1383,8 +1368,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">양갈래 머리 어때요?</p>
-                    <p class="catch-card__sub">도도</p>
-                    <p class="catch-card__count" aria-label="조회수 1.2만회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>1.2만</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">도도</span><span class="catch-card__count">조회 1.2만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1395,8 +1379,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">새 의상 최초 공개</p>
-                    <p class="catch-card__sub">민지</p>
-                    <p class="catch-card__count" aria-label="조회수 1.1만회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>1.1만</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">민지</span><span class="catch-card__count">조회 1.1만회</span></p>
                   </div>
                 </a>
               </li>
@@ -1407,21 +1390,19 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">신작 게임 첫인상</p>
-                    <p class="catch-card__sub">핑크냥</p>
-                    <p class="catch-card__count" aria-label="조회수 9,800회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>9,800</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">핑크냥</span><span class="catch-card__count">조회 9,800회</span></p>
                   </div>
                 </a>
               </li>
               <li class="catch-card">
-                <a class="catch-card__link" href="watch.html">
+                <a class="catch-card__link" href="shorts.html">
                   <div class="catch-card__thumb catch-card__thumb--wide">
                     <img class="catch-card__blur" src="assets/v2/home/shorts/s-13.webp" alt="" loading="lazy" aria-hidden="true">
                     <img class="catch-card__fit" src="assets/v2/home/shorts/s-13.webp" alt="" loading="lazy">
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">이불 밖은 위험해~</p>
-                    <p class="catch-card__sub">오또지</p>
-                    <p class="catch-card__count">20명 시청</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">오또지</span><span class="catch-card__count">조회 9,200회</span></p>
                   </div>
                 </a>
               </li>
@@ -1432,8 +1413,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">커버곡 하이라이트</p>
-                    <p class="catch-card__sub">새봄</p>
-                    <p class="catch-card__count" aria-label="조회수 8,700회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>8,700</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">새봄</span><span class="catch-card__count">조회 8,700회</span></p>
                   </div>
                 </a>
               </li>
@@ -1444,8 +1424,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">일러스트 작업 과정</p>
-                    <p class="catch-card__sub">새벽결재</p>
-                    <p class="catch-card__count" aria-label="조회수 7,600회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>7,600</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">새벽결재</span><span class="catch-card__count">조회 7,600회</span></p>
                   </div>
                 </a>
               </li>
@@ -1456,8 +1435,7 @@
                   </div>
                   <div class="catch-card__info">
                     <p class="catch-card__title">메이플 보스 막타 순간</p>
-                    <p class="catch-card__sub">댄스듀오</p>
-                    <p class="catch-card__count" aria-label="조회수 6,400회"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true"><path d="M1.500 1.700v8.600L9.500 6z" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/></svg>6,400</p>
+                    <p class="catch-card__sub"><span class="catch-card__name">댄스듀오</span><span class="catch-card__count">조회 6,400회</span></p>
                   </div>
                 </a>
               </li>
