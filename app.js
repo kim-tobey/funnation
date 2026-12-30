@@ -616,7 +616,7 @@
 
   var YT_DEMO = "0sfDth4lMLc";
   var FEATURED = [
-    { name: "YM상사", title: "YM상사 시즌7 7화 팀전", viewers: "584", avatar: "assets/watch/v4/avatar-ymss.jpg", ytId: YT_DEMO },
+    { name: "나는야민지유", title: "크리스마스 남친대행 구합니다", tag: "토크", viewers: "584", avatar: "assets/v2/home/avatar/hl-main.webp", ytId: YT_DEMO },
     { name: "YC레이블", title: "YC레이블 21회차, 팀전대결!", viewers: "2,051", avatar: "assets/home/avatar/chatting.png", ytId: YT_DEMO },
     { name: "[앙엔터] 앙앙~진국 (Jinguk)", title: "[앙스티보이즈 17회차] 일반 회차", viewers: "2,051", avatar: "assets/home/avatar/lol.png", ytId: YT_DEMO },
     { name: "목격자K", title: "목격자K 나이트 워치", viewers: "857", avatar: "assets/home/avatar/default.svg", ytId: YT_DEMO },
@@ -662,6 +662,9 @@
     box.querySelector("[data-hl-name]").textContent = f.name;
     box.querySelector("[data-hl-title]").textContent = f.title;
     fitTitle();
+    var tag = box.querySelector("[data-hl-tag]");
+    tag.textContent = f.tag || "";
+    tag.hidden = tag.previousElementSibling.hidden = !f.tag;
     box.querySelector("[data-hl-viewers]").textContent = f.viewers;
     box.querySelector("[data-hl-avatar]").src = f.avatar;
     poster.src = "https://i.ytimg.com/vi/" + f.ytId + "/maxresdefault.jpg";
@@ -3975,6 +3978,8 @@ document.addEventListener("click", function (e) {
       themeBtns[i].setAttribute("aria-pressed", themeBtns[i].getAttribute("data-me-theme") === root.getAttribute("data-theme") ? "true" : "false");
   }
   for (var i = 0; i < themeBtns.length; i++) {
+    // 라이트는 준비 중 — 누르면 "서비스 준비 중" 알림만, 테마는 안 바뀜 (2026-12-30 사용자 요청). 다시 열려면 이 줄과 continue 를 지우면 됨
+    if (themeBtns[i].getAttribute("data-me-theme") === "light") { themeBtns[i].setAttribute("data-coming-soon", ""); continue; }
     themeBtns[i].addEventListener("click", function () {
       if (this.getAttribute("data-me-theme") !== root.getAttribute("data-theme")) window.FunThemeToggle();
     });
@@ -5145,6 +5150,7 @@ document.addEventListener("click", function (e) {
     });
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    box.addEventListener("catch:update", update);
     update();
   });
 })();
@@ -5876,7 +5882,7 @@ document.addEventListener("click", function (e) {
   if (!window.matchMedia || !Element.prototype.animate) return;
   var hover = window.matchMedia("(hover: hover)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var CARD = ".card, .vod-card, .hl-tile, .catch-card";
-  var TEXT = ".card__title, .vod-card__title, .card__channel > span, .hl-tile__title, .hl-tile__sub, .catch-card__title, .catch-card__sub, .card__meta > span";
+  var TEXT = ".card__title, .vod-card__title, .card__channel > span, .hl-tile__title, .hl-tile .hl-line__name, .catch-card__sub, .card__meta > span";
   var SPEED = 45, FADE = 16; /* 끝의 흐린 16 만큼 더 가서 마지막 글자까지 또렷하게 */
   var card = null, runs = [];
 

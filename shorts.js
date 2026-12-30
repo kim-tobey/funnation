@@ -231,7 +231,7 @@
       '<section class="sh-other"><h2><a href="' + stationHref + '#view=shorts">다른 쇼츠' + ic("right", 14, 2) + "</a></h2>" +
         '<div class="sh-other__wrap"><div class="sh-other__row" data-orow>' + others.map(function (x) {
           return '<button class="sh-ocard" type="button" data-go="' + x.id + '"><img src="' + x.img + '" alt="" loading="lazy"><span>' + esc(x.title) + "</span></button>";
-        }).join("") + '</div><button class="sh-other__nav sh-other__nav--prev" type="button" data-onav="-1" aria-label="이전">' + ic("left", 16, 2) + '</button><button class="sh-other__nav sh-other__nav--next" type="button" data-onav="1" aria-label="다음">' + ic("right", 16, 2) + "</button></div>" +
+        }).join("") + '</div><button class="sh-other__nav sh-other__nav--prev" type="button" data-onav="-1" aria-label="이전">' + ic("left", 20, 2) + '</button><button class="sh-other__nav sh-other__nav--next" type="button" data-onav="1" aria-label="다음">' + ic("right", 20, 2) + "</button></div>" +
       "</section>" +
       '<section class="sh-cmt"><h2>댓글 <b>' + comments(d.id).length + "</b></h2>" + commentsHTML(d) + "</section>";
   }

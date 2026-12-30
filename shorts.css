@@ -251,14 +251,15 @@
 .sh-ocard:hover img { transform: scale(1.05); }
 .sh-ocard::after { content: ""; position: absolute; inset: auto 0 0; height: 50%; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }
 .sh-ocard span { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 16px; color: #fff; text-align: left; }
-.sh-other__nav { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; margin-top: -14px; border: 1px solid var(--color-border-400); border-radius: 50%; background: var(--color-bg-400); color: var(--color-text-normal); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+/* 공지 배너 넘김(.quick-cards__nav)과 같은 규칙 — 32 원 · 테두리 없음 · 마우스를 올리면 나타남 (2026-12-30 사용자 요청) */
+.sh-other__nav { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; margin-top: -16px; padding: 0; border: 0; border-radius: 9999px; background: var(--color-border-400); color: var(--color-text-strong); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .15s ease, background-color .15s ease; }
 .sh-other__nav--prev { left: -10px; }
 .sh-other__nav--next { right: 6px; }
 .sh-other__nav[hidden] { display: none; }
-/* 홈 인기 Shorts 화살표(.catch__nav)와 같은 hover — Primary 바탕 · 테두리 + 흰 아이콘 */
-.sh-other__nav { cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
-.sh-other__nav:hover { border-color: var(--color-brand-primary); background: var(--color-brand-primary); color: #fff; }
-.sh-other__nav:focus-visible { outline: 2px solid var(--color-interaction-focus, #81b3ff); outline-offset: 2px; }
+:hover > .sh-other__nav, :focus-within > .sh-other__nav { opacity: 1; pointer-events: auto; }
+.sh-other__nav:hover, .sh-other__nav:focus-visible { background: var(--color-brand-primary); }
+[data-theme="light"] .sh-other__nav { background: #fff; color: #202938; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+[data-theme="light"] .sh-other__nav:hover { background: var(--color-brand-primary); color: #fff; }
 
 /* 댓글 */
 .sh-cmt { padding: 20px 20px 24px; border-top: 1px solid var(--color-border-100); }

@@ -1715,47 +1715,17 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   flex-direction: column;
   align-items: flex-start;
 }
-.hero-live__avatar {
-  position: relative;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 68px;
-}
-.hero-live__avatar img {
-  width: 64px;
-  height: 64px;
-  border: 4px solid #ff4242; /* 라이브 중 = 크루원 카드 LIVE 와 같은 빨강(BG Label Live), 2026-11-23 사용자 요청 (이전 Primary) */
-  border-radius: 9999px;
-  object-fit: cover;
-}
-.hero-live__badge {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  padding: 4px 6px;
-  border-radius: 4px;
-  background: #ff4242; /* 크루원 카드 LIVE 와 같은 빨강 (2026-11-23, 이전 Brand Secondary #4962ff) */
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 12px;
-  color: #fff;
-  text-shadow: none;
-}
-/* 이름 14 Regular 흰색 (SOOP 실측 14 / 400) */
-.hero-live__name {
-  max-width: 100%;
-  overflow: hidden;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 17px;
-  color: #fff;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
+/* 사진 40 — LIVE 테두리 · 배지 없음 (2026-12-30 사용자 요청) */
+.hero-live__avatar { flex: none; display: block; width: 40px; height: 40px; }
+.hero-live__avatar img { display: block; width: 40px; height: 40px; border-radius: 9999px; object-fit: cover; }
+/* 홈 라이브 카드(.card--rich .card__info)와 같은 규칙 (2026-12-30 사용자 요청) — 사진 40 → 8 → 제목 Bold 16/20 → 2 →
+   채널명 Bold 12/16 · 점 3 · 카테고리 Bold 11/16(자간 0.5) 한 줄, 칩 없음. 큰 플레이어 · 2 × 2 칸 공통.
+   영상 위라 테마와 상관없이 제목 흰색 · 채널명 흰 70% · 카테고리 Normal */
+.hl-line { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; margin-top: 2px; }
+.hl-line__name { flex: 0 1 auto; min-width: 0; margin: 0; overflow: hidden; font-size: 12px; font-weight: 700; line-height: 16px; color: rgba(255, 255, 255, 0.7); white-space: nowrap; text-overflow: ellipsis; }
+.hl-line__dot { flex: none; width: 3px; height: 3px; background: url("assets/v2/home/dot.svg") center / 3px 3px no-repeat; }
+.hl-line__cat { flex: none; font-size: 11px; font-weight: 700; line-height: 16px; letter-spacing: 0.5px; color: #dfe5ed; white-space: nowrap; }
+.hl-line [hidden] { display: none; }
 /* 말줄임 "…" 만 아래 점 글꼴로 — 로컬 설치 맵씨는 가운데 점, GitHub(산돌 웹폰트)는 글자가 없어 아래 점으로 달라 보여 통일 (2026-11-24 사용자 요청).
    U+2026 한 글자만 이 글꼴이 맡고, 나머지 글자는 그대로 맵씨 */
 @font-face {
@@ -1763,20 +1733,15 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   src: local("Pretendard"), local("Pretendard Regular"), local("Apple SD Gothic Neo"), local("Helvetica Neue"), local("Helvetica"), local("Arial");
   unicode-range: U+2026;
 }
-/* 제목 — 로그아웃 히어로 제목(.hero__h1, D1 Sandoll Mapssi)과 같은 서체를 줄여서 30 (2026-11-24 사용자 요청).
-   D1 행간 0.8 은 두 줄이면 겹쳐서 1.2 로 [구현 제안], 두 줄까지. 이름 → 6 */
 .hero-live__title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   max-width: 100%;
-  margin-top: 6px;
   overflow: hidden;
-  font-family: "HL Ellipsis", var(--font-hero);
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
   color: #fff;
 }
 /* 자동재생 토글 — PC 만(아래 "홈 추천 라이브"), 모바일은 숨김 */
@@ -2055,131 +2020,28 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 /* ------------------------------------------------------------
    광고 배너 (63998:5421) — 1180 x 60, full bleed
    ------------------------------------------------------------ */
+/* 2026-12-30 사용자 요청 — 치지직 메인 띠배너 구성: 높이 80 · 모서리 12, 글자 두 줄 / 그림 / 바로가기 */
 .ad-banner {
   position: relative;
-  /* 히어로와 같은 본문 칼럼 폭 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: 60px;
+  height: 80px;
   margin: 30px 0 0;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  border-radius: 12px;
   overflow: hidden;
-  background: #1e0d62;
-}
-.ad-banner__bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.ad-banner__bg img:first-child {
-  position: absolute;
-  top: 0;
-  left: -22.59%;
-  width: 145.48%;
-  height: 100%;
-  max-width: none;
-}
-/* Figma: 이미지 위에 #1e0d62 솔리드, 그 위에 퍼플 그라디언트 이미지가 cover */
-.ad-banner__bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #1e0d62;
-}
-.ad-banner__bg img:last-child {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-}
-.ad-banner__content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  height: 24px;
-  padding-top: 1px;
-}
-.ad-banner__pic {
-  position: relative;
-  flex: none;
-  width: 70px;
-  height: 70px;
-  /* 내용 높이 23 안에서 70px 를 가운데 두면 -23.5px → 1px 여백으로 정수 위치 */
-  margin-top: 1px;
-  overflow: hidden;
-}
-/* 원본(1536x1024)을 표시 크기 1x/2x/3x 로 미리 리샘플 → 브라우저 축소 없음.
-   transform 대신 정수 오프셋으로 배치해야 픽셀 스냅이 적용돼 흐려지지 않는다 */
-.ad-banner__pic img {
-  position: absolute;
-  max-width: none;
-}
-.ad-banner__pic--left img {
-  top: 7px;
-  left: -6px;
-  width: 82px;
-  height: 55px;
-}
-.ad-banner__pic--right img {
-  top: 0;
-  left: -17px;
-  width: 105px;
-  height: 70px;
-}
-.ad-banner__text {
-  font-family: var(--font-display);
-  font-size: 26px;
-  letter-spacing: -0.26px;
+  background: var(--ad-bg, #006641);
   color: #fff;
-  white-space: nowrap;
 }
-.ad-banner__actions {
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  right: 15px;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.ad-banner__label {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--azure);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 16px;
-  letter-spacing: 0.5px;
-  color: #e6eaf5;
-}
-.ad-banner__dismiss {
-  font-size: 14px;
-  font-weight: 700;
-  color: #dadee8;
-  white-space: nowrap;
-}
-.ad-banner__close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  border-radius: 2px;
-}
-.ad-banner__close img {
-  width: 24px;
-  height: 24px;
-}
+/* 그림 한 장(750×80) 가운데, 바깥은 그림과 같은 바탕색(--ad-bg). 전체가 링크 */
+.ad-banner__link { display: flex; justify-content: center; width: 100%; height: 100%; border-radius: inherit; }
+.ad-banner__link img { flex: none; width: 750px; height: 80px; }
+.ad-banner__link:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
+.ad-banner__close:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
+.ad-banner__actions { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 4px; }
+.ad-banner__label { padding: 0 4px; border-radius: 4px; background: rgba(0, 0, 0, 0.5); font-size: 10px; font-weight: 700; line-height: 16px; color: rgba(255, 255, 255, 0.7); }
+.ad-banner__close { display: flex; padding: 0; border-radius: 4px; }
 
 /* ------------------------------------------------------------
    Live section (63998:5471)
@@ -3413,7 +3275,6 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
    (예전 시안 64112:13411 은 좌우 패딩을 넘어 본문 폭 전체 · 모서리 없음이었음) */
 .ad-banner--top {
   margin: 28px 0 0;
-  border-radius: 10px;
 }
 [data-ad="hidden"] .ad-banner--top,
 [data-ad="hidden"] .promo-pill {
@@ -16328,16 +16189,12 @@ button.subnav__tab {
     top: 16px;
     left: 16px;
     grid-template-columns: 40px minmax(0, 1fr);
-    column-gap: 10px;
+    column-gap: 8px;
     width: auto;
     max-width: 50%;
     padding-right: 0;
   }
-  .hero-live__avatar { width: 40px; height: 44px; }
-  .hero-live__avatar img { width: 40px; height: 40px; border-width: 3px; }
-  .hero-live__badge { padding: 2px 4px; font-size: 9px; line-height: 10px; }
-  .hero-live__name { font-size: 12px; line-height: 15px; }
-  .hero-live__title { display: block; margin-top: 4px; overflow: hidden; font-size: 20px; line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; -webkit-line-clamp: unset; }
+  .hero-live__title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; -webkit-line-clamp: unset; }
   .hero-live__bar { left: 16px; right: 16px; bottom: 12px; }
   .hero-live__viewers { height: 24px; font-size: 13px; line-height: 24px; }
   .hero-live__viewers img { width: 14px; height: 14px; }
@@ -17247,31 +17104,6 @@ button.subnav__tab {
 }
 .profile-card__edit > * { visibility: hidden; }
 
-/* 홈 로그인 추천 라이브 방송인 — 컴포넌트에 새로 넣은 Size 64(PC) · 40(모바일) Live (2026-11-25).
-   링 64 → 4 · 40 → 3(사진에 바로 닿음), LIVE 배지 36×18 이 링 아래에 12 걸치고 6 밖으로 → 칸 높이 사진 + 6 */
-.hero-live__avatar { width: 64px; height: 70px; align-items: flex-start; }
-.hero-live__avatar img { box-sizing: border-box; width: 64px; height: 64px; border: 4px solid var(--av-live); background: var(--av-ph); }
-.hero-live__badge {
-  bottom: 0;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  height: 18px;
-  padding: 2px 4px;
-  border-radius: 4px;
-  background: var(--av-live);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 16px;
-}
-@media (max-width: 767px) {
-  .hero-live__avatar { width: 40px; height: 46px; }
-  .hero-live__avatar img { width: 40px; height: 40px; border-width: 3px; }
-  .hero-live__badge { padding: 2px 4px; font-size: 11px; line-height: 16px; }
-}
-
 /* 펀네이션 라이브 상세 채팅 유저 정보 카드 (Figma 67960:87406, 2026-11-25) — 아바타 Size 72 · Gold(링 3 → 띠 3 → 사진), 이전 74×70 테두리 없음 */
 .fuser__pic {
   box-sizing: border-box;
@@ -17966,15 +17798,14 @@ button.subnav__tab {
 /* ------------------------------------------------------------
    홈 인기 Catch (2026-11-27 사용자 요청, SOOP 메인 '인기 Catch' 참고 [구현 제안 · 시안 없음])
    유튜브 라이브 탑 50 ↔ 신입 스트리머 사이. 세로 9:16 카드 가로 줄 + 좌우 화살표.
-   카드 = Figma Card / Shorts 69603:11303 (2026-12-29) — 썸네일 5:8(SOOP 메인 인기 Catch, 시안은 9:16) · 모서리 10 → 10 → 제목 Bold 14/20 → 4 → 채널명 · 조회 Medium 12/16.
-   사이 20, 카드 폭 약 125~208(SOOP)로 두고 폭이 넓어지면 장수를 늘림
+   카드 = 치지직 인기 클립 구조(2026-12-30) — 썸네일 2:3 · 모서리 10, 제목 · 이름 · 조회수는 썸네일 안 아래. 사이 14
    ------------------------------------------------------------ */
 .catch {
   position: relative;
   container: catch / inline-size;
 }
 .catch__track {
-  --catch-gap: 20px;
+  --catch-gap: 14px;
   --catch-n: 2;
   display: flex;
   gap: var(--catch-gap);
@@ -17988,30 +17819,28 @@ button.subnav__tab {
   overscroll-behavior-x: contain;
 }
 .catch__track::-webkit-scrollbar { display: none; }
-/* 한 화면 장수 — 카드 폭을 SOOP 메인 인기 Catch 처럼 약 125~208 로 두고 폭이 넓어지면 장수를 늘림(최대 10) */
-@container catch (min-width: 415px) { .catch__track, .catch__nav { --catch-n: 3; } }
-@container catch (min-width: 560px) { .catch__track, .catch__nav { --catch-n: 4; } }
-@container catch (min-width: 705px) { .catch__track, .catch__nav { --catch-n: 5; } }
-@container catch (min-width: 850px) { .catch__track, .catch__nav { --catch-n: 6; } }
-@container catch (min-width: 995px) { .catch__track, .catch__nav { --catch-n: 7; } }
-@container catch (min-width: 1140px) { .catch__track, .catch__nav { --catch-n: 8; } }
-@container catch (min-width: 1290px) { .catch__track, .catch__nav { --catch-n: 9; } }
-@container catch (min-width: 1430px) { .catch__track, .catch__nav { --catch-n: 10; } }
+/* 한 화면 장수 — 카드 폭 약 200~260 (치지직 인기 클립: 1440 에서 5장 · 218, 1920 부터 7장) */
+@container catch (min-width: 480px) { .catch__track, .catch__nav { --catch-n: 3; } }
+@container catch (min-width: 700px) { .catch__track, .catch__nav { --catch-n: 4; } }
+@container catch (min-width: 960px) { .catch__track, .catch__nav { --catch-n: 5; } }
+@container catch (min-width: 1240px) { .catch__track, .catch__nav { --catch-n: 6; } }
+@container catch (min-width: 1500px) { .catch__track, .catch__nav { --catch-n: 7; } }
+@container catch (min-width: 1880px) { .catch__track, .catch__nav { --catch-n: 8; } }
+@container catch (min-width: 2200px) { .catch__track, .catch__nav { --catch-n: 9; } }
 .catch-card {
   flex: 0 0 calc((100% - (var(--catch-n) - 1) * var(--catch-gap)) / var(--catch-n));
   min-width: 0;
   scroll-snap-align: start;
 }
 .catch-card__link {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  position: relative;
+  display: block;
   color: inherit;
   text-decoration: none;
 }
 .catch-card__thumb {
   position: relative;
-  aspect-ratio: 5 / 8;
+  aspect-ratio: 2 / 3;
   border-radius: 10px;
   background: var(--border-thumb);
   overflow: hidden;
@@ -18053,133 +17882,105 @@ button.subnav__tab {
   margin: auto 0;
 }
 .catch-card__link:hover .catch-card__thumb .catch-card__blur { transform: none; }
-.catch-card__info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+/* 글자는 썸네일 안 아래 — 좌우 · 아래 15, 뒤는 검정으로 어두워짐 (치지직 인기 클립 구조, 2026-12-30 사용자 요청). 그림 위라 테마와 상관없이 흰색 */
+.catch-card__thumb::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 2;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.8));
 }
+.catch-card__info { position: absolute; right: 15px; bottom: 15px; left: 15px; z-index: 3; min-width: 0; color: #fff; }
 .catch-card__title,
-.catch-card__sub {
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+.catch-card__sub,
+.catch-card__count { margin: 0; overflow: hidden; }
 .catch-card__title {
-  font-size: 14px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15px;
   font-weight: 700;
   line-height: 20px;
-  color: var(--color-text-normal);
+  word-break: keep-all;
 }
-.catch-card__sub {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  color: var(--color-text-depth-300);
-}
-/* 라이트 — 홈 라이브 카드 제목 · 채널명과 같은 색 */
-[data-theme="light"] .catch-card__title { color: #191b24; }
-[data-theme="light"] .catch-card__sub { color: #515e71; }
+.catch-card__sub,
+.catch-card__count { font-size: 13px; font-weight: 400; line-height: 16px; color: rgba(255, 255, 255, 0.7); white-space: nowrap; text-overflow: ellipsis; }
+.catch-card__sub { margin-top: 2px; }
+.catch-card__count { display: flex; align-items: center; gap: 3px; margin-top: 6px; }
 
-/* 섹션 상자 (2026-12-29 사용자 요청) — 구성만 IA 기획서 '쇼츠 · 라이브' 참고: 왼쪽 제목 · 아래 캐릭터 / 오른쪽 위 전체보기 · 카드 줄.
-   상자는 DS 값(BG 300 · Border 100 · 모서리 12). 왼쪽 260 + 20 뒤부터 카드 줄 */
-.catch-box {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 20px;
-  padding: 19px;
-  border: 1px solid var(--color-border-100);
-  border-radius: 12px;
-  background: var(--color-bg-300);
-}
-[data-theme="light"] .catch-box { border-color: var(--quick-card-bg-hover); background: var(--quick-card-bg); }
-[data-theme="light"] .catch-box__desc { color: #5f6877; }
-.catch-box__side {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.catch-box__side h2 { white-space: nowrap; }
-.catch-box__desc {
-  margin: 8px 0 0;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--color-text-depth-300);
-}
-.catch-box__mascot {
-  display: block;
-  width: 220px;
-  margin: auto auto 0;
-}
-.catch-box__mascot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-}
-.catch-box__main { min-width: 0; }
-.catch-box__all {
-  justify-content: flex-end;
-  margin-bottom: 16px;
-}
-/* 좌우 화살표 — 썸네일 세로 가운데, 줄 바깥으로 반쯤(본문 좌우 여백 28 안). 끝이면 숨김 */
+/* 좌우 화살표 — 공지 배너 넘김(.quick-cards__nav)과 같은 규칙(2026-12-30 사용자 요청): 32 원 · 테두리 · 그림자 없음 · Border 400 바탕 · 흰 화살표 20,
+   줄 끝에 가운데가 걸치고 마우스를 올리면 0.15초 나타남, hover Primary. 썸네일 세로 가운데, 끝이면 숨김 */
 .catch__nav {
   position: absolute;
   top: 0;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  /* 카드 폭 × 8/5 = 썸네일 높이, 그 가운데 */
-  margin-top: calc((100cqw - (var(--catch-n, 4) - 1) * 20px) / var(--catch-n, 4) * 4 / 5 - 20px);
-  border: 1px solid var(--color-border-400);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  /* 카드 폭 × 3/2 = 썸네일 높이, 그 가운데 */
+  margin-top: calc((100cqw - (var(--catch-n, 4) - 1) * 14px) / var(--catch-n, 4) * 3 / 4 - 16px);
+  padding: 0;
+  border: 0;
   border-radius: 9999px;
-  background: var(--color-bg-400);
-  color: var(--color-text-normal, #dfe5ed);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  background: var(--color-border-400);
+  color: var(--color-text-strong);
   cursor: pointer;
-  transition: opacity 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;
-}
-.catch__nav--prev { left: -20px; }
-.catch__nav--next { right: -20px; }
-.catch__nav:hover {
-  border-color: var(--color-brand-primary, #4a92ff);
-  background: var(--color-brand-primary, #4a92ff);
-  color: #fff;
-}
-.catch__nav:focus-visible {
-  outline: 2px solid var(--color-interaction-focus, #81b3ff);
-  outline-offset: 2px;
-}
-.catch__nav:disabled {
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
 }
+.catch__nav--prev { left: -16px; }
+.catch__nav--next { right: -16px; }
+.catch:hover .catch__nav:not(:disabled),
+.catch:focus-within .catch__nav:not(:disabled) { opacity: 1; pointer-events: auto; }
+.catch__nav:hover,
+.catch__nav:focus-visible { background: var(--color-brand-primary); }
+[data-theme="light"] .catch__nav { background: #fff; color: #202938; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+[data-theme="light"] .catch__nav:hover { background: var(--color-brand-primary); color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .catch__track { scroll-behavior: auto; }
   .catch-card__thumb img, .catch__nav { transition: none; }
 }
 
-/* 추천 라이브 상자 — 인기 Shorts 상자와 같은 틀, 카드만 홈 라이브 카드(16:9, 태그 없음). 카드 폭 약 230~310 */
-.catch-box--rec .catch__track,
-.catch-box--rec .catch__nav { --catch-n: 2; }
-@container catch (min-width: 720px) { .catch-box--rec :is(.catch__track, .catch__nav) { --catch-n: 3; } }
-@container catch (min-width: 1000px) { .catch-box--rec :is(.catch__track, .catch__nav) { --catch-n: 4; } }
-@container catch (min-width: 1400px) { .catch-box--rec :is(.catch__track, .catch__nav) { --catch-n: 5; } }
-@container catch (min-width: 1700px) { .catch-box--rec :is(.catch__track, .catch__nav) { --catch-n: 6; } }
-/* hover · 포커스 테두리(바깥 2 + 파란 빛 약 16)가 줄의 넘침 자르기에 걸리지 않게 둘레에 여유 — 카드 자리는 그대로(음수 여백으로 상쇄) */
-@media (min-width: 768px) {
-  .catch-box--rec .catch__track { margin: -8px -16px; padding: 8px 16px; scroll-padding: 0 16px; }
+/* 홈 섹션 간격 규칙 (2026-12-30 사용자 요청) — 섹션과 섹션 사이는 모두 이 값(PC 28 · 모바일 24).
+   .live-section 안쪽 섹션은 기본 gap(PC 20 · 모바일 16)에 모자란 만큼만 더함 */
+.page--home { --section-gap: 28px; --section-inner: 20px; }
+@media (max-width: 767px) { .page--home { --section-gap: 24px; --section-inner: 16px; } }
+.section-header--gap { margin-top: calc(var(--section-gap) - var(--section-inner)); }
+
+/* 추천 라이브 (2026-12-30 사용자 요청, 치지직 메인 '리더보드' 상자 구성) — 배경 그림 한 장(1200×440, 왼쪽 위 맞춤 · 제목 · 캐릭터 포함) + 바탕색(--rec-bg).
+   왼쪽 280 은 그림 자리, 오른쪽 전체보기 → 16 → 홈 라이브 카드(.card--rich) 가로 줄. 바탕이 색이라 글자는 테마와 상관없이 흰색 계열 */
+.rec-box + .live-section { margin-top: var(--section-gap); }
+.rec-box {
+  position: relative;
+  box-sizing: border-box;
+  margin-top: var(--section-gap);
+  padding: 20px 20px 20px 300px;
+  border-radius: 12px;
+  background: var(--rec-bg, #006641) url("assets/v2/home/rec-box-bg.webp?v=2") 0 0 / auto 440px no-repeat;
 }
-.catch-box--rec .catch__nav {
-  /* 카드 폭 × 9/16 = 썸네일 높이, 그 가운데 */
-  margin-top: calc((100cqw - (var(--catch-n) - 1) * 20px) / var(--catch-n) * 9 / 32 - 20px);
-}
-@media (min-width: 768px) { .catch-box--rec .catch-box__mascot { width: 180px; } }
+/* 제목은 그림 안에 있어 읽기 프로그램용으로만 */
+.rec-box__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rec-box__main { min-width: 0; }
+.rec-box__head { display: flex; align-items: center; justify-content: flex-end; height: 32px; margin-bottom: 16px; }
+.rec-box__all { flex: none; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.8); text-decoration: none; }
+.rec-box__all:hover { color: #fff; }
+.page--home .rec-box .card--rich .card__title,
+.page--home .rec-box .card--rich .card__cat { color: #fff; }
+.page--home .rec-box .card--rich .card__channel { color: rgba(255, 255, 255, 0.7); }
+[data-theme="light"] .rec-box .card__line .card__dot { background-image: url("assets/v2/home/dot.svg"); }
+/* 줄 둘레 위아래 8 · 좌우 4 여유 — hover 테두리(바깥 2)가 넘김 줄에 잘리지 않게, 음수 여백으로 상쇄 */
+.rec-box .catch__track { --catch-gap: 20px; margin: -8px -4px; padding: 8px 4px; scroll-padding: 0 4px; }
+.rec-box .catch__track,
+.rec-box .catch__nav { --rec-n: 2; }
+@container catch (min-width: 640px) { .rec-box .catch__track, .rec-box .catch__nav { --rec-n: 3; } }
+@container catch (min-width: 1000px) { .rec-box .catch__track, .rec-box .catch__nav { --rec-n: 4; } }
+@container catch (min-width: 1300px) { .rec-box .catch__track, .rec-box .catch__nav { --rec-n: 5; } }
+@container catch (min-width: 1700px) { .rec-box .catch__track, .rec-box .catch__nav { --rec-n: 6; } }
+.rec-card { flex: 0 0 calc((100% - (var(--rec-n) - 1) * var(--catch-gap)) / var(--rec-n)); min-width: 0; scroll-snap-align: start; }
+/* 화살표 — 16:9 썸네일 세로 가운데 */
+.rec-box .catch__nav { margin-top: calc((100cqw - (var(--rec-n) - 1) * 20px) / var(--rec-n) * 9 / 32 - 16px); }
 
 /* 모바일(<768) — 화살표 없이 손가락으로 넘김, 화면 끝까지(후원 컨텐츠 줄과 같은 방식). 카드 132 · 사이 10 */
 @media (max-width: 767px) {
@@ -18189,14 +17990,15 @@ button.subnav__tab {
     padding: 0 16px;
     scroll-padding: 0 16px;
   }
-  .catch-card { flex: 0 0 132px; }
-  .catch-box--rec .catch-card { flex-basis: 240px; }
-  /* 상자: 제목 · 캐릭터 한 줄 → 전체보기 → 카드 줄(상자 끝까지) */
-  .catch-box { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; overflow: hidden; }
-  .catch-box__side { flex-direction: row; align-items: center; gap: 8px; }
-  .catch-box__desc { margin: 0; }
-  .catch-box__mascot { width: 64px; margin: -8px 0 -8px auto; }
-  .catch-box__all { margin-bottom: 12px; }
+  .catch-card { flex: 0 0 150px; }
+  .catch-card__info { right: 12px; bottom: 12px; left: 12px; }
+  /* 추천 라이브 — 같은 그림을 0.6배(높이 264)로 위 160 에 깔고 그 아래 카드 줄, 전체보기는 오른쪽 위 */
+  .rec-box { margin-top: 0; padding: 12px 16px 16px; background-size: auto 264px; overflow: hidden; }
+  [data-ad="hidden"] .rec-box { margin-top: 16px; }
+  .rec-box__head { align-items: flex-start; height: 148px; margin-bottom: 0; }
+  .rec-box__all { font-size: 13px; }
+  .rec-box .catch__track { --catch-gap: 10px; margin: -8px -16px; padding: 8px 16px; scroll-padding: 0 16px; }
+  .rec-card { flex-basis: 220px; }
   .catch__nav { display: none; }
 }
 
@@ -20041,13 +19843,13 @@ button.subnav__tab {
   .hero-live__bar { top: 16px; bottom: auto; left: 16px; right: 16px; }
   .hero-live__info {
     top: auto; right: 20px; bottom: 20px; left: 20px; width: auto; max-width: none;
-    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 8px;
   }
   /* 자동재생 토글 — DS 토글 44×24 */
   .hero-live__auto { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; line-height: 20px; color: #dfe5ed; white-space: nowrap; cursor: pointer; }
   .hero-live__auto .switch { background: #515e71; }
   .hero-live__auto .switch:checked { background: #4a92ff; }
-  .hero-live__title { -webkit-line-clamp: 1; margin-top: 4px; font-size: clamp(20px, 2cqw, 30px); }
+  .hero-live__title { display: block; white-space: nowrap; text-overflow: ellipsis; }
 
   .hero-live__grid {
     flex: 1 1 0; min-width: 0; margin: 0; padding: 0; list-style: none;
@@ -20072,12 +19874,10 @@ button.subnav__tab {
 .hl-tile__live { background: #ff4242; font-weight: 700; }
 .hl-tile__viewers { background: rgba(18, 18, 18, 0.7); }
 .hl-tile__info { position: absolute; right: 10px; bottom: 10px; left: 10px; z-index: 1; display: flex; align-items: center; gap: 8px; }
-.hl-tile__avatar { flex: none; width: 28px; height: 28px; border-radius: 9999px; object-fit: cover; background: #1f212e; }
+.hl-tile__avatar { flex: none; width: 40px; height: 40px; border-radius: 9999px; object-fit: cover; background: #1f212e; }
 .hl-tile__text { min-width: 0; }
-.hl-tile__title,
-.hl-tile__sub { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.hl-tile__title { font-size: 14px; font-weight: 700; line-height: 20px; color: #fff; }
-.hl-tile__sub { font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, 0.7); }
+.hl-tile__title { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hl-tile__title { font-size: 16px; font-weight: 700; line-height: 20px; color: #fff; }
 @media (hover: hover) {
   .hl-tile:hover .hl-tile__thumb { transform: scale(1.03); }
   /* 파일로 직접 열면 YouTube 가 막혀 영상 대신 그림을 천천히 확대 */
