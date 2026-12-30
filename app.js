@@ -740,61 +740,93 @@
   render();
 })();
 
-/* 추천 라이브 2 × 2 미리보기 (2026-12-29 사용자 요청) — 마우스를 올리거나 키보드 포커스가 오면 그 자리에서 소리 없이 재생, 벗어나면 비움.
-   스쳐 지나갈 때 불러오지 않게 0.2초 기다리고, 실제로 재생이 시작된 뒤에 그림 위로 나타냄.
-   늘 영상 처음부터 재생. 실제 사이트에서는 YouTube 앞 광고가 먼저 나올 수 있음(2026-12-30 확인).
+/* 추천 라이브 2 × 2 미리보기 (2026-12-29 사용자 요청) — 마우스를 올리거나 키보드 포커스가 오면 그 자리에서 소리 없이 재생, 벗어나면 썸네일.
+   2026-12-30 사용자 요청: 올리자마자 나오게 — 페이지가 뜬 뒤 영상 4개를 가려진 채 미리 불러와 첫 화면에서 멈춰 두고, 올리면 이어서 재생 · 벗어나면 멈춤.
+   보이지 않는 칸(로그아웃 · 모바일 · 영상 노출 수)은 불러오지 않고, 데이터 절약 모드면 올렸을 때 불러옴.
    파일로 직접 열면 YouTube 가 막혀(오류 153) 그림만 천천히 확대. 움직임 줄이기 설정이면 재생하지 않음 */
 (function () {
-  var tiles = document.querySelectorAll(".hl-tile");
+  var tiles = Array.prototype.slice.call(document.querySelectorAll(".hl-tile"));
   if (!tiles.length) return;
   var blocked = location.protocol === "file:" || !location.hostname;
   var still = matchMedia("(prefers-reduced-motion: reduce)");
-  var on = null, frame = null, timer = 0, base = null;
+  var saver = navigator.connection && navigator.connection.saveData;
+  var on = null, loaded = false;
+  // 칸마다 { frame, last(마지막 재생 시간) }
+  var items = tiles.map(function (t) { return { tile: t, frame: null, last: null }; });
 
-  function stop() {
-    clearTimeout(timer);
-    base = null;
-    if (on) on.classList.remove("is-playing", "is-still");
-    if (frame) frame.remove();
-    on = frame = null;
+  function item(tile) { return items[tiles.indexOf(tile)]; }
+  function post(it, msg) {
+    if (it.frame && it.frame.contentWindow) it.frame.contentWindow.postMessage(JSON.stringify(msg), "*");
+  }
+  function cmd(it, func) { post(it, { event: "command", func: func, args: [] }); }
+  function load(it) {
+    if (it.frame) return;
+    var f = it.frame = document.createElement("iframe");
+    f.title = "방송 미리보기";
+    f.tabIndex = -1;
+    f.allow = "autoplay; encrypted-media";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.addEventListener("load", function () { post(it, { event: "listening", id: 1, channel: "widget" }); });
+    f.src = "https://www.youtube.com/embed/" + it.tile.getAttribute("data-yt") + "?autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    it.tile.querySelector(".hl-tile__media").appendChild(f);
+  }
+  function drop(it) {
+    if (it.frame) it.frame.remove();
+    it.frame = it.last = null;
+    it.tile.classList.remove("is-playing", "is-still");
+  }
+  // 보이는 칸은 미리 불러오고, 가려진 칸은 비움
+  function sync() {
+    items.forEach(function (it) {
+      if (!it.tile.offsetParent || still.matches) {
+        if (on === it) on = null;
+        drop(it);
+      } else if (loaded && !blocked && !saver) load(it);
+    });
   }
   function start(tile) {
-    if (on === tile) return;
+    var it = item(tile);
+    if (on === it || still.matches) return;
     stop();
-    if (still.matches) return;
-    on = tile;
-    timer = setTimeout(function () {
-      if (blocked) { tile.classList.add("is-still"); return; }
-      var f = frame = document.createElement("iframe");
-      f.title = "방송 미리보기";
-      f.tabIndex = -1;
-      f.allow = "autoplay; encrypted-media";
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      f.addEventListener("load", function () {
-        if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
-      });
-      f.src = "https://www.youtube.com/embed/" + tile.getAttribute("data-yt") + "?autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
-      tile.querySelector(".hl-tile__media").appendChild(f);
-    }, 200);
+    on = it;
+    if (blocked) { tile.classList.add("is-still"); return; }
+    if (it.frame) cmd(it, "playVideo");
+    else load(it);
+  }
+  function stop() {
+    if (!on) return;
+    on.tile.classList.remove("is-playing", "is-still");
+    cmd(on, "pauseVideo");
+    on = null;
   }
   window.addEventListener("message", function (e) {
-    if (!frame || e.source !== frame.contentWindow || typeof e.data !== "string") return;
+    if (typeof e.data !== "string") return;
+    var it = items.filter(function (x) { return x.frame && x.frame.contentWindow === e.source; })[0];
+    if (!it) return;
     var d;
     try { d = JSON.parse(e.data); } catch (x) { return; }
+    // 앞 광고가 나오는 동안은 재생 중(1) 신호가 오지 않으므로, 재생 시간이 흐르는지도 봄
     var state = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
-    // 앞 광고가 나오는 동안은 재생 중(1) 신호가 오지 않으므로, 재생 시간이 흐르기 시작해도 보여 줌
     var t = d.info && d.info.currentTime;
-    if (typeof t === "number" && base === null) base = t;
-    if (state === 1 || (typeof t === "number" && t > base + 0.1)) on.classList.add("is-playing");
+    var runs = state === 1 || (typeof t === "number" && it.last !== null && t > it.last);
+    if (typeof t === "number") it.last = t;
+    if (!runs) return;
+    if (on === it) it.tile.classList.add("is-playing");
+    else cmd(it, "pauseVideo"); // 미리 불러온 칸은 첫 화면에서 멈춰 둠
   });
-  Array.prototype.forEach.call(tiles, function (t) {
+  tiles.forEach(function (t) {
     t.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") start(t); });
-    t.addEventListener("pointerleave", function () { if (on === t) stop(); });
+    t.addEventListener("pointerleave", function () { if (on && on.tile === t) stop(); });
     t.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) start(t); });
-    t.addEventListener("focusout", function () { if (on === t && !t.matches(":hover")) stop(); });
+    t.addEventListener("focusout", function () { if (on && on.tile === t && !t.matches(":hover")) stop(); });
   });
-  // 로그아웃 · 화면 전환으로 추천 라이브가 가려지면 재생도 멈춤
-  new MutationObserver(function () { if (on && !on.offsetParent) stop(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-auth", "data-view"] });
+  function ready() { loaded = true; sync(); }
+  if (document.readyState === "complete") ready();
+  else window.addEventListener("load", ready);
+  // 로그인 · 화면 전환 · 영상 노출 수 · 화면 폭이 바뀌면 다시 맞춤
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-auth", "data-view", "data-hl-count"] });
+  matchMedia("(max-width: 767px)").addEventListener("change", sync);
+  still.addEventListener("change", sync);
 })();
 
 /* 히어로 배경 효과 — Predictive Arc (Originkit) 를 바닐라 WebGL 로 옮김.

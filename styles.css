@@ -20061,7 +20061,7 @@ button.subnav__tab {
 .hl-tile__thumb,
 .hl-tile__media { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hl-tile__thumb { object-fit: cover; transition: transform 0.3s ease; }
-.hl-tile__media { opacity: 0; overflow: hidden; transition: opacity 0.3s ease; }
+.hl-tile__media { opacity: 0; overflow: hidden; transition: opacity 0.12s ease; }
 .hl-tile.is-playing .hl-tile__media { opacity: 1; }
 .hl-tile::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
