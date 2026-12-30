@@ -19829,29 +19829,34 @@ button.subnav__tab {
     position: absolute; top: -80px; left: 0; width: 100%; height: calc(100% + 160px);
     border: 0; transform: none; pointer-events: none;
   }
-  .hero-live__player::after { content: none; }
+  .hero-live__player::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0.1) 50%, transparent 100%); }
   .hero-live__off { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px 40px; }
   .hero-live__off[hidden] { display: none; }
   .hero-live__bar { top: 16px; bottom: auto; left: 16px; right: 16px; }
   .hero-live__info {
-    /* 반투명 박스 — kick.com 메인 플레이어 실측(좌우 · 아래 16, 검정 65% + 흐림 20 · 채도 1.7), 안 16 · 모서리 14 (2026-12-30 사용자 요청) */
+    /* 박스 없이 영상 위에 — 좌우 · 아래 16 (2026-12-30 사용자 요청, 반투명 박스 삭제) */
     top: auto; right: 16px; bottom: 16px; left: 16px; width: auto; max-width: none;
     grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 8px;
-    padding: 16px; border-radius: 14px; background: rgba(0, 0, 0, 0.65);
-    -webkit-backdrop-filter: blur(20px) saturate(1.7); backdrop-filter: blur(20px) saturate(1.7);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.05); text-shadow: none;
   }
-  /* 이전 · 다음 추천 방송 — 32 · 사이 4 · 바탕 없음(kick), hover 흰 10% */
-  .hero-live__nav { display: flex; gap: 4px; margin: 0 -6px 0 4px; }
-  .hero-live__nav button { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: #fff; cursor: pointer; }
-  .hero-live__nav button:hover { background: rgba(255, 255, 255, 0.1); }
-  .hero-live__nav button:focus-visible { outline: 2px solid #81b3ff; outline-offset: -2px; }
+  /* 이전 · 다음 추천 방송 — 음소거와 같은 유리 버튼(.hl-glass) 36 · 모서리 4 · 사이 8 */
+  .hero-live__nav { display: flex; gap: 8px; margin-left: 12px; }
+  .hero-live__nav button { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 4px; color: #fff; cursor: pointer; }
+  .hero-live__nav button:hover { filter: brightness(1.25); }
+  .hero-live__nav button:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
   .hero-live__title { display: block; white-space: nowrap; text-overflow: ellipsis; }
 
   .hero-live__grid {
     flex: 1 1 0; min-width: 0; margin: 0; padding: 0; list-style: none;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px;
   }
+}
+/* 큰 화면(콘텐츠 1400 이상, 1920 부터) — 사진 48 → 12 → 제목 18/22 → 2 → 채널 14/20. 그보다 좁으면 사진 40 · 제목 16 (2026-12-30 사용자 요청) */
+@container (min-width: 1400px) {
+  .hero-live__info { grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 12px; }
+  .hero-live__avatar, .hero-live__avatar img { width: 48px; height: 48px; }
+  .hero-live__title { font-size: 18px; line-height: 22px; }
+  .hero-live__text .hl-line__name { font-size: 14px; line-height: 20px; }
+  .hero-live__text .hl-line__cat { font-size: 13px; line-height: 20px; }
 }
 .hl-tile { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 8px; background: #12131a; }
 .hl-tile__thumb,
@@ -20223,7 +20228,8 @@ button.subnav__tab {
   .tpick__tabs { margin-inline: -16px; padding: 0 16px; }
 }
 
-/* 프로필 테두리 — 기본은 지금의 골드(.profile__pic). 나머지는 링 색만 바꾸고(사진 크기는 기본과 같음) 바깥 효과를 더함(기획서 원본 그림 assets/v2/ring, 사진보다 20% 큼) */
+/* 프로필 테두리 — 기본은 지금의 골드(.profile__pic). 나머지는 링 색만 바꾸고(사진 크기는 기본과 같음) 바깥 효과를 더함(기획서 원본 그림 assets/v2/ring).
+   검은 띠 바깥부터 링 3 + 효과를 모두 합쳐 8px 안(움직임 · 빛 번짐 포함, 링 56 밖 5), 사진 둘레 검은 띠 3px 은 가리지 않음 (2026-12-30 사용자 요청) */
 .profile__pic[data-ring]:not([data-ring="def"]) { position: relative; isolation: isolate; background: var(--rc); }
 .profile__pic[data-ring="iron"] { --rc: #a2a8b6; }
 .profile__pic[data-ring="flame"] { --rc: #ff5a1f; }
@@ -20241,20 +20247,20 @@ button.subnav__tab {
   background: center / 100% 100% no-repeat;
   pointer-events: none;
 }
-.profile__pic[data-ring="flame"]::before { background-image: url("assets/v2/ring/flame-out.svg"); filter: drop-shadow(0 0 3px rgba(255, 106, 0, 0.9)); animation: ring-flame 2.4s linear infinite; }
-.profile__pic[data-ring="flame"]::after { background-image: url("assets/v2/ring/flame-in.svg"); animation: ring-flame-in 1.7s linear infinite; }
-.profile__pic[data-ring="galaxy"]::before { inset: -11%; background: conic-gradient(#ff4fd8, #9b6bff, #21d4fd, #1b1f5e, #ff4fd8); -webkit-mask: radial-gradient(circle farthest-side, transparent 82%, #000 85%); mask: radial-gradient(circle farthest-side, transparent 82%, #000 85%); animation: ring-spin 1.8s linear infinite; }
-.profile__pic[data-ring="galaxy"]::after { z-index: 1; background-image: url("assets/v2/ring/galaxy.svg"); filter: drop-shadow(0 0 2px rgba(120, 120, 255, 0.8)); animation: ring-spin 3.2s linear infinite reverse; }
-.profile__pic[data-ring="prime"]::before { inset: -16%; background: radial-gradient(circle, transparent 58%, rgba(155, 92, 246, 0.55) 68%, rgba(155, 92, 246, 0.18) 82%, transparent 100%); animation: ring-breath 3.4s ease-in-out infinite; }
-.profile__pic[data-ring="dia"]::before { inset: -17%; background: conic-gradient(rgba(31, 199, 182, 0) 50%, #1fc7b6 78%, #8ff3ea 90%, rgba(31, 199, 182, 0)); -webkit-mask: radial-gradient(circle farthest-side, transparent 90%, #000 92%); mask: radial-gradient(circle farthest-side, transparent 90%, #000 92%); animation: ring-spin 6s linear infinite; }
-.profile__pic[data-ring="dia"]::after { inset: -12% -12% auto auto; z-index: 1; width: 30%; height: 30%; border-radius: 0; background-image: url("assets/v2/ring/dia-star.svg"); animation: ring-breath 3s ease-in-out infinite; }
-.profile__pic[data-ring="season"]::before { inset: -10%; background: conic-gradient(#ffd54a, #fff6c7, #ff9f1c, #ffe27a, #ffd54a, #fff6c7, #ff9f1c, #ffe27a, #ffd54a); -webkit-mask: radial-gradient(circle farthest-side, transparent 85%, #000 87%); mask: radial-gradient(circle farthest-side, transparent 85%, #000 87%); animation: ring-spin 4.5s linear infinite; }
+.profile__pic[data-ring="flame"]::before { background-image: url("assets/v2/ring/flame-out.svg"); inset: -5%; filter: drop-shadow(0 0 1.5px rgba(255, 106, 0, 0.9)); animation: ring-flame 2.4s linear infinite; }
+.profile__pic[data-ring="flame"]::after { background-image: url("assets/v2/ring/flame-in.svg"); inset: -11%; animation: ring-flame-in 1.7s linear infinite; }
+.profile__pic[data-ring="galaxy"]::before { inset: -5%; background: conic-gradient(#ff4fd8, #9b6bff, #21d4fd, #1b1f5e, #ff4fd8); animation: ring-spin 1.8s linear infinite; }
+.profile__pic[data-ring="galaxy"]::after { inset: -6.5%; background-image: url("assets/v2/ring/galaxy.svg"); filter: drop-shadow(0 0 1px rgba(120, 120, 255, 0.8)); animation: ring-spin 3.2s linear infinite reverse; }
+.profile__pic[data-ring="prime"]::before { inset: -5.5%; background: radial-gradient(circle, transparent 58%, rgba(155, 92, 246, 0.55) 68%, rgba(155, 92, 246, 0.18) 82%, transparent 100%); animation: ring-breath 3.4s ease-in-out infinite; }
+.profile__pic[data-ring="dia"]::before { inset: -7%; background: conic-gradient(rgba(31, 199, 182, 0) 50%, #1fc7b6 78%, #8ff3ea 90%, rgba(31, 199, 182, 0)); -webkit-mask: radial-gradient(circle farthest-side, transparent 90%, #000 92%); mask: radial-gradient(circle farthest-side, transparent 90%, #000 92%); animation: ring-spin 6s linear infinite; }
+.profile__pic[data-ring="dia"]::after { inset: 6.3% auto auto 78.3%; width: 15.4%; height: 15.4%; border-radius: 0; background: url("assets/v2/ring/dia-star.svg") 98.7% 3.85% / 455% 455% no-repeat; animation: ring-breath 3s ease-in-out infinite; }
+.profile__pic[data-ring="season"]::before { inset: -7%; background: conic-gradient(#ffd54a, #fff6c7, #ff9f1c, #ffe27a, #ffd54a, #fff6c7, #ff9f1c, #ffe27a, #ffd54a); -webkit-mask: radial-gradient(circle farthest-side, transparent 85%, #000 87%); mask: radial-gradient(circle farthest-side, transparent 85%, #000 87%); animation: ring-spin 4.5s linear infinite; }
 .profile__pic[data-ring="season"]::after { inset: 0; border: 2px solid #ffc933; animation: ring-pulse 2.6s ease-out infinite; }
 @keyframes ring-spin { to { transform: rotate(360deg); } }
-@keyframes ring-flame { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(90deg) scale(0.97); } 37% { transform: rotate(133deg) scale(1.08); } 50% { transform: rotate(180deg) scale(1); } 75% { transform: rotate(270deg) scale(0.96); } 87% { transform: rotate(313deg) scale(1.07); } 100% { transform: rotate(360deg) scale(1); } }
-@keyframes ring-flame-in { 0% { transform: rotate(360deg) scale(1); } 25% { transform: rotate(270deg) scale(1.08); opacity: 0.7; } 50% { transform: rotate(180deg) scale(0.96); opacity: 1; } 75% { transform: rotate(90deg) scale(1.08); opacity: 0.75; } 100% { transform: rotate(0) scale(1); } }
+@keyframes ring-flame { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(90deg) scale(0.97); } 37% { transform: rotate(133deg) scale(1.03); } 50% { transform: rotate(180deg) scale(1); } 75% { transform: rotate(270deg) scale(0.96); } 87% { transform: rotate(313deg) scale(1.03); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes ring-flame-in { 0% { transform: rotate(360deg) scale(1); } 25% { transform: rotate(270deg) scale(1.03); opacity: 0.7; } 50% { transform: rotate(180deg) scale(0.96); opacity: 1; } 75% { transform: rotate(90deg) scale(1.03); opacity: 0.75; } 100% { transform: rotate(0) scale(1); } }
 @keyframes ring-breath { 0%, 100% { opacity: 0.5; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.05); } }
-@keyframes ring-pulse { from { opacity: 0.75; transform: scale(1); } to { opacity: 0; transform: scale(1.2); } }
+@keyframes ring-pulse { from { opacity: 0.75; transform: scale(1); } to { opacity: 0; transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) {
   .tpick__panel, .profile__pic[data-ring]::before, .profile__pic[data-ring]::after { animation: none !important; }
 }

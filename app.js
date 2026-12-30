@@ -606,14 +606,14 @@
 
 /* 추천 라이브 (66498:205419) — 로그인 상태에서 히어로 대신 보이는 플레이어 (2026-11-24 채팅 삭제 · 모바일에도 표시, 사용자 요청).
    보일 때만 YouTube 를 불러오고, 로그아웃으로 바뀌면 src 를 비워 소리 · 재생을 멈춤.
-   자동 넘김 없음 — 2026-12-30 사용자 요청(kick.com 참고)으로 박스 안 이전 · 다음 버튼으로 넘김(PC).
+   자동 넘김 없음 — 2026-12-30 사용자 요청(kick.com 참고)으로 이전 · 다음 버튼으로 넘김(PC).
    ytId: 데모로 영상 상세(watch.html)와 같은 라이브 ID 를 씀 — 실제 추천 라이브 ID 로 바꿔야 함 */
 (function () {
   var root = document.documentElement;
   var box = document.getElementById("hero-live");
   if (!box) return;
 
-  // 박스 안 ‹ › 로 넘기는 추천 방송 — 첫 방송 + 오른쪽 2 × 2 의 4개. 큰 플레이어에 나온 방송의 칸에는 첫 방송이 대신 들어가 겹치지 않음
+  // ‹ › 로 넘기는 추천 방송 — 첫 방송 + 오른쪽 2 × 2 의 4개. 큰 플레이어에 나온 방송의 칸에는 첫 방송이 대신 들어가 겹치지 않음
   var FEATURED = [
     { name: "나는야민지유", title: "크리스마스 남친대행 구합니다", tag: "토크", viewers: "584", avatar: "assets/v2/hof/av-c10.webp", thumb: "https://i.ytimg.com/vi/0sfDth4lMLc/maxresdefault.jpg", ytId: "0sfDth4lMLc" }
   ];
