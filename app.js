@@ -742,17 +742,18 @@
 
 /* 추천 라이브 2 × 2 미리보기 (2026-12-29 사용자 요청) — 마우스를 올리거나 키보드 포커스가 오면 그 자리에서 소리 없이 재생, 벗어나면 비움.
    스쳐 지나갈 때 불러오지 않게 0.2초 기다리고, 실제로 재생이 시작된 뒤에 그림 위로 나타냄.
-   늘 영상 처음부터 재생 — 중간부터(start= · seekTo) 틀면 그 자리에서 멈춰 재생이 시작되지 않음(2026-12-30 확인).
+   늘 영상 처음부터 재생. 실제 사이트에서는 YouTube 앞 광고가 먼저 나올 수 있음(2026-12-30 확인).
    파일로 직접 열면 YouTube 가 막혀(오류 153) 그림만 천천히 확대. 움직임 줄이기 설정이면 재생하지 않음 */
 (function () {
   var tiles = document.querySelectorAll(".hl-tile");
   if (!tiles.length) return;
   var blocked = location.protocol === "file:" || !location.hostname;
   var still = matchMedia("(prefers-reduced-motion: reduce)");
-  var on = null, frame = null, timer = 0;
+  var on = null, frame = null, timer = 0, base = null;
 
   function stop() {
     clearTimeout(timer);
+    base = null;
     if (on) on.classList.remove("is-playing", "is-still");
     if (frame) frame.remove();
     on = frame = null;
@@ -781,7 +782,10 @@
     var d;
     try { d = JSON.parse(e.data); } catch (x) { return; }
     var state = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
-    if (state === 1) on.classList.add("is-playing");
+    // 앞 광고가 나오는 동안은 재생 중(1) 신호가 오지 않으므로, 재생 시간이 흐르기 시작해도 보여 줌
+    var t = d.info && d.info.currentTime;
+    if (typeof t === "number" && base === null) base = t;
+    if (state === 1 || (typeof t === "number" && t > base + 0.1)) on.classList.add("is-playing");
   });
   Array.prototype.forEach.call(tiles, function (t) {
     t.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") start(t); });
