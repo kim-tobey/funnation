@@ -224,137 +224,91 @@
     <aside class="lnb" id="lnb" data-node-id="63998:5233">
       <div class="lnb__content">
 
-        <!-- 프로필 -->
-        <div class="profile auth-in" data-node-id="63998:5235">
-          <div class="profile__pic">
-            <img src="assets/imgWhiteBg-photo.png" width="57" height="57" alt="">
-            <img src="assets/imgBorder.svg" width="57" height="57" alt="">
-          </div>
-          <div class="profile__body">
-            <div class="profile__row1">
-              <span class="tag">닉네임</span>
-              <span class="profile__name">텔레토비</span>
-            </div>
-            <div class="profile__row2">
-              <span class="profile__yt"><img src="assets/imgGroup1321315348.svg" width="16" height="11.2002" alt=""></span>
-              <span class="profile__mail">kimiljoo@gmail.com</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 버튼 2개 -->
-        <div class="lnb__btn-row auth-in" data-node-id="63998:5262">
-          <a class="btn-outline btn-outline--accent" href="station.html">
-            내 방송국
-            <img src="assets/imgComponent1.svg" width="15" height="15" alt="">
-          </a>
-          <button class="btn-outline btn-outline--accent" type="button">
-            연결 계정
-            <img src="assets/imgComponent1.svg" width="15" height="15" alt="">
-          </button>
-          <!-- 모바일(<768) 로그인 상태 — 앱바 언어 아이콘을 이 줄로 옮김 (2026-11-26 사용자 요청) -->
-          <button class="btn-outline lnb__lang" type="button" aria-label="언어 설정" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-pop" data-lang-btn>
-            <img src="assets/mo/appbar-lang.svg" width="20" height="20" alt="">
-          </button>
-        </div>
-
-        <!-- 등급 카드 -->
-        <div class="grade auth-in" data-node-id="64073:7513">
-          <div class="grade__head">
-            <div class="grade__title">
-              <span class="grade__name">VIP</span>
-              <span class="grade__recent">최근 30일 300,000원</span>
-            </div>
-            <img class="grade__badge" src="assets/grade/vip.png" width="52" height="47" alt="">
-          </div>
-          <div class="grade__bar"><div class="grade__bar-fill"></div></div>
-          <p class="grade__next">다음 등급까지 999,000원 필요</p>
-          <button class="btn-ghost-accent" type="button">
-            다음 등급 미리 보기
-          </button>
-        </div>
-
-        <!-- 메뉴 -->
-        <nav class="lnb__menu" data-node-id="63998:5297">
-          <!-- 로그아웃 상태 : 63998:4842 -->
-          <!-- 펀캐시 (라이트 시안 64021:3377) -->
-          <div class="cash auth-in">
-            <div class="cash__info">
-              <span class="cash__label">펀캐시</span>
-              <span class="cash__amount">9억 9,999만원</span>
-            </div>
-            <a class="cash__charge" href="wallet.html">충전</a>
-          </div>
-          <button class="btn-outline btn-outline--accent lnb__start auth-out" type="button">
-            방송 시작하기
-            <img src="assets/imgComponent1.svg" width="15" height="15" alt="">
-          </button>
-          <div class="lnb__rule auth-in"></div>
-
+        <!-- 2026-12-30 사용자 요청 — IA 기획서 LNB 배치: 메뉴 4개 → 프로필 · 칭호 → 명예의 전당 → 팔로우 중 LIVE → 펀캐시 → 추천 → 카카오 -->
+        <nav class="lnb__menu" aria-label="주요 메뉴" data-node-id="63998:5297">
           <div class="lnb__group">
-            <p class="lnb__caption">펀네이션</p>
-            <a class="lnb__item" href="index.html">
-              <img src="assets/icHome.svg" width="24" height="24" alt="">홈
-            </a>
             <a class="lnb__item" href="fun-live.html">
               <img src="assets/v2/lnb-fun-live.svg" width="24" height="24" alt=""><span class="lnb__label">펀네이션 라이브<span class="lnb__beta">BETA</span></span>
             </a>
             <a class="lnb__item" href="live.html">
               <img src="assets/v2/lnb-live.svg" width="24" height="24" alt="">유튜브 라이브
             </a>
-            <a class="lnb__item" href="creators.html">
-              <img src="assets/v2/lnb-creator.svg" width="24" height="24" alt="">크리에이터 찾기
-            </a>
-            <!-- 크리에이터 랭킹 (65183:62112) — 페이지 준비 전이라 누르면 "서비스 준비 중입니다." 알림 -->
-            <a class="lnb__item" href="#" data-coming-soon>
-              <img src="assets/v2/lnb-ranking.svg" width="24" height="24" alt="">크리에이터 랭킹
-            </a>
             <a class="lnb__item" href="favorites.html">
               <img src="assets/v2/lnb-follow.svg" width="24" height="24" alt="">팔로우
             </a>
-            <!-- 채팅톡 (2026-11-23, LNB - M 67727:84590 · 선택 67727:84584) — 화면 준비 전이라 누르면 "서비스 준비 중입니다." 알림. 선택 아이콘 assets/v2/lnb-talk-active.svg -->
-            <a class="lnb__item lnb__item--active" href="talk.html" aria-current="page">
-              <span class="lnb__item-icon"><img src="assets/v2/lnb-talk-active.svg" width="24" height="24" alt=""></span>채팅톡
+            <a class="lnb__item" href="support.html">
+              <img src="assets/imgComponent7.svg" width="24" height="24" alt="">고객지원
             </a>
           </div>
+        </nav>
 
-          <div class="lnb__rule"></div>
+        <div class="lnb__rule"></div>
 
+        <!-- 프로필 · 칭호 — 사진 / 닉네임(두 줄까지) / 칭호 아이콘 + 이름 / 다음 칭호까지 (값은 나의 랭킹과 같은 샘플) -->
+        <div class="profile auth-in" data-node-id="63998:5235">
+          <a class="profile__link" href="hall-of-fame-my.html" aria-label="나의 랭킹"></a>
+          <button class="profile__swap" type="button" aria-label="칭호 · 테두리 변경" title="칭호 · 테두리 변경" data-coming-soon>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg>
+          </button>
+          <span class="profile__top">
+            <span class="profile__pic">
+              <img src="assets/imgWhiteBg-photo.png" width="57" height="57" alt="">
+            </span>
+            <span class="profile__body">
+              <span class="profile__name">텔레토비</span>
+              <span class="profile__title"><img src="assets/v2/hof/tg/em-16.webp" height="20" alt="">노블레스 2</span>
+            </span>
+          </span>
+          <span class="profile__bar" aria-hidden="true"><span style="width: 31%"></span></span>
+          <span class="profile__next"><span>다음 칭호까지 <strong>1.38억 XP</strong></span><span>31%</span></span>
+        </div>
+
+        <button class="btn-outline btn-outline--accent lnb__start auth-out" type="button">
+          방송 시작하기
+          <img src="assets/imgComponent1.svg" width="15" height="15" alt="">
+        </button>
+
+        <nav class="lnb__menu" aria-label="명예의 전당">
           <div class="lnb__group">
-            <p class="lnb__caption">고객지원</p>
-            <a class="lnb__item" href="events.html">
-              <img src="assets/imgComponent5.svg" width="24" height="24" alt="">이벤트
-            </a>
             <a class="lnb__item" href="hall-of-fame.html">
               <img src="assets/imgComponent6.svg" width="24" height="24" alt="">명예의 전당
             </a>
-            <!-- 고객센터 (65522:103235) — 외부 도움말 사이트로 같은 탭에서 이동, 이름 옆에 바로가기 아이콘 -->
-            <a class="lnb__item" href="https://help.funnation.co.kr/">
-              <img src="assets/imgComponent7.svg" width="24" height="24" alt=""><span class="lnb__label lnb__label--ext">고객센터<img class="lnb__ext" src="assets/v2/lnb-external.svg" width="16" height="16" alt="외부 사이트"></span>
-            </a>
-            <a class="lnb__item" href="about.html">
-              <img src="assets/icTag.svg" width="24" height="24" alt="">서비스 소개
-            </a>
-            <button class="lnb__item lnb__item--toggle" type="button"
-                    id="theme-toggle" role="switch" aria-checked="false">
-              <span class="lnb__item-left">
-                <img src="assets/imgComponent8.svg" width="24" height="24" alt="">밝은 테마
-              </span>
-              <span class="toggle" aria-hidden="true"><span class="toggle__knob"></span></span>
-            </button>
-            <a class="lnb__item" href="settings.html">
-              <img src="assets/imgIconServiceIntro1.svg" width="24" height="24" alt="">설정
-            </a>
           </div>
-
-          <div class="lnb__rule"></div>
         </nav>
 
-        <!-- 카카오 배너 -->
-        <!-- 시안 64073:7640 을 통짜 이미지(3x)로 사용 — 문구·서체(네모니2) 수정은 Figma 에서 다시 내보내 교체 -->
-        <a class="kakao-banner auth-in" href="#" data-node-id="64073:7640">
-          <img src="assets/kakao-banner.jpg" width="228" height="261" alt="카카오톡에서 바로 해결하세요! 카카오톡 채널 @펀네이션">
-        </a>
+        <div class="lnb__rule"></div>
+
+        <!-- 팔로우 중 LIVE — 방송 중 3명 · 오프라인 2명 고정 샘플 [서버 연동 전] -->
+        <section class="lnb-fol auth-in" aria-labelledby="lnb-fol-title">
+          <p class="lnb-fol__head" id="lnb-fol-title">팔로우 중 LIVE <span class="lnb-fol__count">3명</span></p>
+          <ul>
+            <li><a class="lnb-fol__item is-live" href="station.html" title="채이"><span class="lnb-fol__pic"><img src="assets/v2/favorites/fav2-chaei.png" width="40" height="40" alt=""><span class="lnb-fol__live">LIVE</span></span><span class="lnb-fol__text"><span class="lnb-fol__name">채이</span><span class="lnb-fol__sub">2,051명 시청 중</span></span></a></li>
+            <li><a class="lnb-fol__item is-live" href="station.html" title="김예슬"><span class="lnb-fol__pic"><img src="assets/v2/favorites/fav2-kimyeseul.png" width="40" height="40" alt=""><span class="lnb-fol__live">LIVE</span></span><span class="lnb-fol__text"><span class="lnb-fol__name">김예슬</span><span class="lnb-fol__sub">1,853명 시청 중</span></span></a></li>
+            <li><a class="lnb-fol__item is-live" href="station.html" title="한량왕자"><span class="lnb-fol__pic"><img src="assets/v2/favorites/fav2-hanryang.png" width="40" height="40" alt=""><span class="lnb-fol__live">LIVE</span></span><span class="lnb-fol__text"><span class="lnb-fol__name">한량왕자</span><span class="lnb-fol__sub">1,204명 시청 중</span></span></a></li>
+            <li><a class="lnb-fol__item" href="station.html" title="송피아"><span class="lnb-fol__pic"><img src="assets/v2/favorites/fav2-songpia.png" width="40" height="40" alt=""></span><span class="lnb-fol__text"><span class="lnb-fol__name">송피아</span><span class="lnb-fol__sub">오프라인</span></span></a></li>
+            <li><a class="lnb-fol__item" href="station.html" title="부아앙"><span class="lnb-fol__pic"><img src="assets/v2/favorites/fav2-buaang.png" width="40" height="40" alt=""></span><span class="lnb-fol__text"><span class="lnb-fol__name">부아앙</span><span class="lnb-fol__sub">오프라인</span></span></a></li>
+          </ul>
+        </section>
+
+        <div class="cash auth-in">
+          <div class="cash__info">
+            <span class="cash__label">펀캐시</span>
+            <span class="cash__amount">9억 9,999만원</span>
+          </div>
+          <a class="cash__charge" href="wallet.html">충전</a>
+        </div>
+
+        <!-- 추천 크리에이터 (로그인 상태) [샘플] -->
+        <section class="lnb-fol lnb-fol--rec auth-in" aria-labelledby="lnb-rec-title">
+          <p class="lnb-fol__head" id="lnb-rec-title">추천 크리에이터 <span class="lnb-fol__count">LIVE</span></p>
+          <ul>
+            <li><a class="lnb-fol__item is-live" href="station.html"><span class="lnb-fol__pic"><img src="assets/logout/avatar1.png" width="40" height="40" alt=""><span class="lnb-fol__live">LIVE</span></span><span class="lnb-fol__text"><span class="lnb-fol__name">나해은</span><span class="lnb-fol__sub">1,251명 시청 중</span></span></a></li>
+            <li><a class="lnb-fol__item is-live" href="station.html"><span class="lnb-fol__pic"><img src="assets/logout/avatar3.png" width="40" height="40" alt=""><span class="lnb-fol__live">LIVE</span></span><span class="lnb-fol__text"><span class="lnb-fol__name">더크라운레이블</span><span class="lnb-fol__sub">10,343명 시청 중</span></span></a></li>
+            <li><a class="lnb-fol__item is-live" href="station.html"><span class="lnb-fol__pic"><img src="assets/logout/avatar4.png" width="40" height="40" alt=""><span class="lnb-fol__live">LIVE</span></span><span class="lnb-fol__text"><span class="lnb-fol__name">SM상사</span><span class="lnb-fol__sub">780명 시청 중</span></span></a></li>
+            <li><a class="lnb-fol__item is-live" href="station.html"><span class="lnb-fol__pic"><img src="assets/logout/avatar5.png" width="40" height="40" alt=""><span class="lnb-fol__live">LIVE</span></span><span class="lnb-fol__text"><span class="lnb-fol__name">MS레이블</span><span class="lnb-fol__sub">982명 시청 중</span></span></a></li>
+            <li><a class="lnb-fol__item is-live" href="station.html"><span class="lnb-fol__pic"><img src="assets/logout/avatar2.png" width="40" height="40" alt=""><span class="lnb-fol__live">LIVE</span></span><span class="lnb-fol__text"><span class="lnb-fol__name">YM상사</span><span class="lnb-fol__sub">2,454명 시청 중</span></span></a></li>
+          </ul>
+        </section>
 
         <!-- 추천 크리에이터 (로그아웃 상태) : 63998:4967 -->
         <div class="creator-list auth-out" data-node-id="63998:4967">
@@ -410,6 +364,12 @@
             </li>
           </ul>
         </div>
+
+        <!-- 카카오 배너 -->
+        <!-- 시안 64073:7640 을 통짜 이미지(3x)로 사용 — 문구·서체(네모니2) 수정은 Figma 에서 다시 내보내 교체 -->
+        <a class="kakao-banner auth-in" href="#" data-node-id="64073:7640">
+          <img src="assets/kakao-banner.jpg" width="228" height="261" alt="카카오톡에서 바로 해결하세요! 카카오톡 채널 @펀네이션">
+        </a>
 
       </div>
     </aside>

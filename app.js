@@ -43,7 +43,7 @@
 
   function apply(theme) {
     root.setAttribute("data-theme", theme);
-    btn.setAttribute("aria-checked", theme === "light" ? "true" : "false");
+    if (btn) btn.setAttribute("aria-checked", theme === "light" ? "true" : "false");
   }
 
   var saved = null;
@@ -53,7 +53,8 @@
   apply(forced === "light" || forced === "dark" ? forced
         : saved === "light" ? "light" : "dark");
 
-  btn.addEventListener("click", function () {
+  // LNB 스위치는 2026-12-30 에 뺌 — 내 정보 메뉴의 화면 테마가 부름
+  window.FunThemeToggle = function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
     try { localStorage.setItem(KEY, next); } catch (e) {}
     // 지원 브라우저에선 이전·다음 화면을 교차 페이드 (그라디언트 배경·아이콘 교체까지 부드럽게)
@@ -62,7 +63,8 @@
     } else {
       apply(next);
     }
-  });
+  };
+  if (btn) btn.addEventListener("click", window.FunThemeToggle);
 })();
 
 /* LNB 열기 / 접기 — GNB 햄버거 버튼
@@ -3956,14 +3958,14 @@ document.addEventListener("click", function (e) {
   }, true);
   window.addEventListener("resize", close);
 
-  // 화면 테마 — LNB 의 테마 스위치와 같은 값
+  // 화면 테마 — 이 브라우저에 저장
   function syncTheme() {
     for (var i = 0; i < themeBtns.length; i++)
       themeBtns[i].setAttribute("aria-pressed", themeBtns[i].getAttribute("data-me-theme") === root.getAttribute("data-theme") ? "true" : "false");
   }
   for (var i = 0; i < themeBtns.length; i++) {
     themeBtns[i].addEventListener("click", function () {
-      if (this.getAttribute("data-me-theme") !== root.getAttribute("data-theme")) document.getElementById("theme-toggle").click();
+      if (this.getAttribute("data-me-theme") !== root.getAttribute("data-theme")) window.FunThemeToggle();
     });
   }
   new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
