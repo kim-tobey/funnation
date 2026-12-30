@@ -19866,9 +19866,6 @@ button.subnav__tab {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px;
   }
 }
-/* 이전 · 다음 · 음소거 버튼 — 어두운 유리 그대로, 바탕만 더 투명하게 65% → 35% (2026-12-30 사용자 요청) */
-.hero-live__nav .hl-glass,
-.hero-live__mute.hl-glass { background: rgba(0, 0, 0, 0.35); }
 /* 큰 화면(콘텐츠 1400 이상, 1920 부터) — 사진 48 → 12 → 제목 18/22 → 2 → 채널 14/20. 그보다 좁으면 사진 40 · 제목 16 (2026-12-30 사용자 요청) */
 @container (min-width: 1400px) {
   .hero-live__info { grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 12px; }
