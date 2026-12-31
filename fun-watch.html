@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 화면이 그려지기 전에 저장된 테마 적용 — 다크로 번쩍이지 않게 (규칙은 app.js 와 같음, 2026-12-31) -->
+<script>(function(){var t=null;try{t=localStorage.getItem("funnation-theme")}catch(e){}var q=/[?&]theme=(light|dark)(?:&|$)/.exec(location.search);if((q?q[1]:t)==="light")document.documentElement.setAttribute("data-theme","light")})();</script>
 <title>FUNNATION — 펀네이션 라이브</title>
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
@@ -10,7 +12,7 @@
 <link rel="icon" href="assets/favicon/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=20261230h">
+<link rel="stylesheet" href="styles.css?v=20261231a">
 </head>
 <!-- 펀네이션 라이브 영상 상세 — 2026-11-25 Figma 새 시안(66132:92982 안 67859:67980) 기준. 2026-11-23 실서비스 기준 구현은 폐기 -->
 <body>
@@ -142,11 +144,7 @@
           <a class="me-pop__item" href="market.html#my">내 구독</a>
           <a class="me-pop__item" href="settings.html">설정</a>
         </nav>
-        <p class="me-pop__label" id="me-pop-theme">화면 테마</p>
-        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-theme">
-          <button type="button" aria-pressed="true" data-me-theme="dark">다크</button>
-          <button type="button" aria-pressed="false" data-me-theme="light">라이트</button>
-        </div>
+        <button class="me-pop__item me-pop__theme" type="button" role="switch" aria-checked="true" data-me-theme>다크 모드</button>
         <p class="me-pop__label" id="me-pop-lang">언어</p>
         <div class="me-pop__seg" role="group" aria-labelledby="me-pop-lang">
           <button type="button" aria-pressed="true" data-me-lang="ko" lang="ko" aria-label="한국어">한</button>
@@ -236,7 +234,7 @@
             <a class="lnb__item" href="favorites.html">
               <img src="assets/v2/lnb-follow.svg" width="24" height="24" alt="">팔로우
             </a>
-            <a class="lnb__item" href="support.html">
+            <a class="lnb__item" href="https://help.funnation.co.kr/">
               <img src="assets/imgComponent7.svg" width="24" height="24" alt="">고객지원
             </a>
           </div>
@@ -1734,6 +1732,6 @@
   <span class="auth-out">로그인</span>
 </button>
 
-<script src="app.js?v=20261230h"></script>
+<script src="app.js?v=20261231a"></script>
 </body>
 </html>

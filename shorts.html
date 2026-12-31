@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 화면이 그려지기 전에 저장된 테마 적용 — 다크로 번쩍이지 않게 (규칙은 app.js 와 같음, 2026-12-31) -->
+<script>(function(){var t=null;try{t=localStorage.getItem("funnation-theme")}catch(e){}var q=/[?&]theme=(light|dark)(?:&|$)/.exec(location.search);if((q?q[1]:t)==="light")document.documentElement.setAttribute("data-theme","light")})();</script>
 <title>FUNNATION — 쇼츠</title>
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
@@ -13,8 +15,8 @@
 <!-- 산돌구름 웹폰트 (Sandoll Mapssi · Sandoll Gyeokdonggulim, 둘 다 400) — 등록 도메인(funnation.co.kr · kim-tobey.github.io)에서만 로드, 로컬은 설치 폰트로 표시 -->
 <link rel="preconnect" href="https://o6cdhdutve.execute-api.ap-northeast-2.amazonaws.com">
 <link rel="stylesheet" href="https://o6cdhdutve.execute-api.ap-northeast-2.amazonaws.com/v1/api/css/drop_fontstream_css/?sid=gAAAAABq4sdeUvN_k3MsbvmMbZ_hBQFXfvEFSB2urLi1zybsfs0w_bksF-xrdzoNI69oxk_6Hv077SoP0M2EzWJCT3KGRbt5qdq9vhMcW010SeUDh5R02FT8iGpCI5xOjMvgScgXjRxcMcwj8Jo8ZvH4AE903t3kwE6qp7f6jM47d9dtp77LGtu6LAOFROE9J4kMMclS5je4qcppj1EPJJmQq0oUEN6FFF_ggb35Gkx0vhXI1AbrJ0xF6e_eenerTiwRE-Nlu49u" charset="utf-8" referrerpolicy="origin">
-<link rel="stylesheet" href="styles.css?v=20261230i">
-<link rel="stylesheet" href="shorts.css?v=20261230i">
+<link rel="stylesheet" href="styles.css?v=20261231a">
+<link rel="stylesheet" href="shorts.css?v=20261231a">
 </head>
 <body>
 
@@ -145,11 +147,7 @@
           <a class="me-pop__item" href="market.html#my">내 구독</a>
           <a class="me-pop__item" href="settings.html">설정</a>
         </nav>
-        <p class="me-pop__label" id="me-pop-theme">화면 테마</p>
-        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-theme">
-          <button type="button" aria-pressed="true" data-me-theme="dark">다크</button>
-          <button type="button" aria-pressed="false" data-me-theme="light">라이트</button>
-        </div>
+        <button class="me-pop__item me-pop__theme" type="button" role="switch" aria-checked="true" data-me-theme>다크 모드</button>
         <p class="me-pop__label" id="me-pop-lang">언어</p>
         <div class="me-pop__seg" role="group" aria-labelledby="me-pop-lang">
           <button type="button" aria-pressed="true" data-me-lang="ko" lang="ko" aria-label="한국어">한</button>
@@ -233,7 +231,7 @@
             <a class="lnb__item" href="favorites.html">
               <img src="assets/v2/lnb-follow.svg" width="24" height="24" alt="">팔로우
             </a>
-            <a class="lnb__item" href="support.html">
+            <a class="lnb__item" href="https://help.funnation.co.kr/">
               <img src="assets/imgComponent7.svg" width="24" height="24" alt="">고객지원
             </a>
           </div>
@@ -720,7 +718,7 @@
 </button>
 
 <script src="app.js"></script>
-<script src="shorts.js?v=20261230i"></script>
+<script src="shorts.js?v=20261231a"></script>
 
 </body>
 </html>

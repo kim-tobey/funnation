@@ -207,7 +207,7 @@
   color: #fff;
   text-align: center;
 }
-.talk-row__fail { flex: none; font-size: 12px; font-weight: 600; color: #ff6363; }
+.talk-row__fail { flex: none; font-size: 12px; font-weight: 600; color: var(--red-text); }
 
 /* 알림 줄 — 대화 요청(수락 · 거절) · 안내 */
 .talk-noti { display: flex; gap: 12px; padding: 14px 12px; border-radius: 10px; }
@@ -220,7 +220,7 @@
   height: 44px;
   border-radius: 50%;
   background: var(--color-bg-400);
-  color: var(--color-brand-primary);
+  color: var(--brand-text);
 }
 .talk-noti__body { flex: 1; min-width: 0; }
 .talk-noti__text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--color-text-normal); }
@@ -260,7 +260,7 @@
 }
 .talk-btn--pri { background: var(--color-brand-primary); color: #fff; }
 .talk-btn--pri:hover { background: var(--color-interaction-hovered, #3569d1); }
-.talk-btn--sec { background: #2a2d3f; color: var(--color-text-normal); } /* BG Cancel */
+.talk-btn--sec { background: var(--color-bg-cancel, #2a2d3f); color: var(--color-text-normal); } /* BG Cancel */
 .talk-btn--danger { background: #cd0c0c; color: #fff; }
 .talk-btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
 
@@ -362,7 +362,7 @@ a.talk-room__who:hover .talk-room__name b span { text-decoration: underline; tex
 .talk-msg--me .talk-bubble { border-radius: 16px 4px 16px 16px; background: var(--color-brand-primary); color: #fff; }
 .talk-msg.is-fail .talk-bubble { background: transparent; border: 1px solid #cd0c0c; color: var(--color-text-normal); }
 .talk-msg__meta { display: flex; align-items: center; gap: 8px; font-size: 11px; line-height: 14px; color: var(--color-text-depth-500); }
-.talk-msg__meta .is-fail { font-weight: 600; color: #ff6363; }
+.talk-msg__meta .is-fail { font-weight: 600; color: var(--red-text); }
 .talk-msg__meta button { font-size: 11px; font-weight: 600; color: var(--color-text-depth-300); text-decoration: underline; text-underline-offset: 2px; }
 .talk-msg__meta button:hover { color: var(--color-text-normal); }
 
@@ -422,7 +422,7 @@ a.talk-room__who:hover .talk-room__name b span { text-decoration: underline; tex
   color: #fff;
 }
 .talk-send:hover:not(:disabled) { background: var(--color-interaction-hovered, #3569d1); }
-.talk-send:disabled { background: #2a2d3f; color: var(--color-text-depth-500); cursor: default; }
+.talk-send:disabled { background: var(--color-bg-cancel, #2a2d3f); color: var(--color-text-depth-500); cursor: default; }
 
 /* 더보기 메뉴 */
 .talk-menu {
@@ -450,8 +450,8 @@ a.talk-room__who:hover .talk-room__name b span { text-decoration: underline; tex
   color: var(--color-text-normal);
   text-align: left;
 }
-.talk-menu button:hover, .talk-menu a:hover { background: #2a2d3f; }
-.talk-menu .is-danger { color: #ff6363; }
+.talk-menu button:hover, .talk-menu a:hover { background: var(--color-bg-cancel, #2a2d3f); }
+.talk-menu .is-danger { color: var(--red-text); }
 
 /* 확인 모달 — DS Alert 363 */
 .talk-modal {
@@ -559,7 +559,7 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
 /* 아바타 공통 규칙(2026-11-25, Figma 68060:29928 채팅톡) — 대화 목록 44 · 대화방 머리 36 · 메시지 32 모두 Default(링 없음, 사진 없으면 BG 400) */
 .talk-av.is-live img,
 .talk-room__who .talk-av.is-live img { box-shadow: none; }
-.talk-msg__av img { background: #1f212e; }
+.talk-msg__av img { background: var(--color-bg-400, #1f212e); }
 
 /* ============================================================
    알림 탭 (2026-12-14 사용자 요청 — 실서비스 /donor/notifications 의 내용을 채팅톡 틀로) [구현 제안 · 시안 없음]
@@ -577,7 +577,7 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
   height: 28px;
   padding: 6px 12px;
   border-radius: 24px;
-  background: #2a2d3f; /* BG Cancel */
+  background: var(--color-bg-cancel, #2a2d3f); /* BG Cancel */
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -621,8 +621,8 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
   color: var(--color-text-depth-300);
 }
 .talk-av.talk-nicon { background: none; }
-.talk-nicon--donate { color: var(--color-brand-primary); }
-.talk-nicon--talk { color: var(--color-brand-primary); }
+.talk-nicon--donate { color: var(--brand-text); }
+.talk-nicon--talk { color: var(--brand-text); }
 .talk-nicon--live { color: #ff4242; }
 .talk-nrow__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .talk-nrow__top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
@@ -636,7 +636,7 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
   font-size: 11px;
   font-weight: 600;
   line-height: 20px;
-  color: #6ca6ff;
+  color: var(--azure-text, #6ca6ff);
 }
 .talk-nrow__time { margin-left: auto; font-size: 12px; line-height: 16px; color: var(--color-text-depth-500); white-space: nowrap; }
 .talk-nrow__title {
@@ -677,7 +677,7 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
 }
 .talk-nrow:hover .talk-nrow__del, .talk-nrow__del:focus-visible { opacity: 1; }
 .talk-nrow:hover .talk-ndot { opacity: 0; }
-.talk-nrow__del:hover { background: #2a2d3f; color: #fff; }
+.talk-nrow__del:hover { background: var(--color-bg-cancel, #2a2d3f); color: var(--color-text-strong); }
 .talk-nrow .talk-noti__acts { margin: -4px 0 0 64px; padding-bottom: 12px; }
 @media (hover: none) { .talk-nrow__del { display: none; } .talk-nrow:hover .talk-ndot { opacity: 1; } }
 
@@ -708,12 +708,12 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
 .talk-pickbar__n { flex: 1; font-size: 13px; color: var(--color-text-depth-300); white-space: nowrap; }
 .talk-pickbar__n b { font-weight: 700; color: var(--color-text-strong); }
 .talk-pickbar button { height: 36px; padding: 0 10px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--color-text-normal); white-space: nowrap; }
-.talk-pickbar button:hover:not(:disabled) { background: #2a2d3f; }
+.talk-pickbar button:hover:not(:disabled) { background: var(--color-bg-cancel, #2a2d3f); }
 .talk-pickbar button:disabled { color: var(--color-text-depth-500); cursor: default; }
-.talk-pickbar .is-danger:not(:disabled) { color: #ff6363; }
+.talk-pickbar .is-danger:not(:disabled) { color: var(--red-text); }
 
 /* 오른쪽 — 알림 상세 */
-.talk-nlink { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--color-brand-primary); }
+.talk-nlink { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--brand-text); }
 .talk-nlink:hover { text-decoration: underline; text-underline-offset: 3px; }
 .talk-nd__cat { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
 .talk-nd__cat .talk-nicon { width: 36px; height: 36px; }

@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 화면이 그려지기 전에 저장된 테마 적용 — 다크로 번쩍이지 않게 (규칙은 app.js 와 같음, 2026-12-31) -->
+<script>(function(){var t=null;try{t=localStorage.getItem("funnation-theme")}catch(e){}var q=/[?&]theme=(light|dark)(?:&|$)/.exec(location.search);if((q?q[1]:t)==="light")document.documentElement.setAttribute("data-theme","light")})();</script>
 <title>FUNNATION — 명예의 전당</title>
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
@@ -144,11 +146,7 @@
           <a class="me-pop__item" href="market.html#my">내 구독</a>
           <a class="me-pop__item" href="settings.html">설정</a>
         </nav>
-        <p class="me-pop__label" id="me-pop-theme">화면 테마</p>
-        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-theme">
-          <button type="button" aria-pressed="true" data-me-theme="dark">다크</button>
-          <button type="button" aria-pressed="false" data-me-theme="light">라이트</button>
-        </div>
+        <button class="me-pop__item me-pop__theme" type="button" role="switch" aria-checked="true" data-me-theme>다크 모드</button>
         <p class="me-pop__label" id="me-pop-lang">언어</p>
         <div class="me-pop__seg" role="group" aria-labelledby="me-pop-lang">
           <button type="button" aria-pressed="true" data-me-lang="ko" lang="ko" aria-label="한국어">한</button>
@@ -232,7 +230,7 @@
             <a class="lnb__item" href="favorites.html">
               <img src="assets/v2/lnb-follow.svg" width="24" height="24" alt="">팔로우
             </a>
-            <a class="lnb__item" href="support.html">
+            <a class="lnb__item" href="https://help.funnation.co.kr/">
               <img src="assets/imgComponent7.svg" width="24" height="24" alt="">고객지원
             </a>
           </div>
@@ -881,22 +879,21 @@
           <nav class="footer__links">
             <a href="terms.html">크리에이터 이용약관</a>
             <a href="terms.html">유료서비스 이용약관</a>
-            <a href="terms.html">개인정보 처리방침</a>
+            <a href="terms.html"><strong>개인정보 처리방침</strong></a>
             <a href="terms.html">청소년보호정책</a>
             <a href="terms.html">수수료 안내</a>
-          </nav>
-          <nav class="footer__links">
             <a href="#">Youtube API 서비스 이용약관</a>
             <a href="#">Youtube 서비스 이용약관</a>
             <a href="#">구글 개인정보처리방침</a>
             <a href="#">구글 계정 접근 권한 해제</a>
           </nav>
         </div>
-        <p>(주)펀네이션 대표: 이용성 사업자등록번호: 228-86-03894 통신판매업신고: 제 2026-경기김포-2192호<br>
-          주소: 경기도 김포시 풍무1로 69, 4층 4116호(풍무동) 카카오톡 : funn77 (상담시간 : 09시~22시)</p>
-        <p>Funnation은 YouTube 서드파티 사이트로 YouTube에서 운영하는 사이트가 아닙니다. 'YouTube' 및 '유튜브'는<br>
-          YouTube, LLC의 등록상표입니다. Funnation 이용 시 YouTube 서비스 약관에 동의한 것으로 여깁니다.</p>
-        <p>© 2026 Funnation. All rights reserved.</p>
+        <p class="footer__info">
+          <span class="footer__row"><span>(주)펀네이션</span><span>대표: 이용성</span><span>사업자등록번호: 228-86-03894</span><span>통신판매업신고: 제 2026-경기김포-2192호</span></span>
+          <span class="footer__row"><span>주소: 경기도 김포시 풍무1로 69, 4층 4116호(풍무동)</span><span>카카오톡 : funn77 (상담시간 : 09시~22시)</span></span>
+        </p>
+        <p class="footer__note">Funnation은 YouTube 서드파티 사이트로 YouTube에서 운영하는 사이트가 아닙니다. 'YouTube' 및 '유튜브'는 YouTube, LLC의 등록상표입니다. Funnation 이용 시 YouTube 서비스 약관에 동의한 것으로 여깁니다.</p>
+        <p class="footer__copy">© 2026 Funnation. All rights reserved.</p>
       </footer>
     </main>
 

@@ -2979,14 +2979,14 @@ window.FunBlock = (function () {
     if (u.role === "creator") return '<span class="lw-msg__badge lw-msg__badge--creator">크리에이터</span>';
     if (!u.grade) return "";
     var g = u.grade < 10 ? "0" + u.grade : String(u.grade);
-    return '<span class="lw-msg__badge" style="color:' + colorOf(GRADES[u.grade] || "") + '"><img src="assets/v2/station/grade/grade-' + g + '-s.webp" alt="">' + esc(GRADES[u.grade] || "") + "</span>";
+    return '<span class="lw-msg__badge" style="--nc:' + colorOf(GRADES[u.grade] || "") + '"><img src="assets/v2/station/grade/grade-' + g + '-s.webp" alt="">' + esc(GRADES[u.grade] || "") + "</span>";
   }
   function add(m) {
     var li = document.createElement("li");
     var u = CUSERS[m.name] || {};
     li.setAttribute("data-user", m.name);
     var time = '<time class="fmsg__time">' + now() + "</time>";
-    var who = '<button type="button" class="lw-msg__name" data-fuser' + (m.me || u.role === "creator" ? "" : ' style="color:' + colorOf(m.name) + '"') + ">" + esc(m.name) + "</button>";
+    var who = '<button type="button" class="lw-msg__name" data-fuser' + (m.me || u.role === "creator" ? "" : ' style="--nc:' + colorOf(m.name) + '"') + ">" + esc(m.name) + "</button>";
     if (m.amount) {
       pinDonation(m);
       li.className = "lw-dono";
@@ -3913,7 +3913,7 @@ document.addEventListener("click", function (e) {
   var btn = document.querySelector("[data-me-btn]"), pop = document.getElementById("me-pop");
   if (!btn || !pop) return;
   var root = document.documentElement;
-  var themeBtns = pop.querySelectorAll("[data-me-theme]");
+  var themeBtn = pop.querySelector("[data-me-theme]");
 
   function close() {
     pop.hidden = true;
@@ -3983,18 +3983,11 @@ document.addEventListener("click", function (e) {
   }, true);
   window.addEventListener("resize", close);
 
-  // 화면 테마 — 이 브라우저에 저장
+  // 다크 모드 토글(켜짐 = 다크 · 꺼짐 = 라이트) — 이 브라우저에 저장
   function syncTheme() {
-    for (var i = 0; i < themeBtns.length; i++)
-      themeBtns[i].setAttribute("aria-pressed", themeBtns[i].getAttribute("data-me-theme") === root.getAttribute("data-theme") ? "true" : "false");
+    themeBtn.setAttribute("aria-checked", root.getAttribute("data-theme") === "light" ? "false" : "true");
   }
-  for (var i = 0; i < themeBtns.length; i++) {
-    // 라이트는 준비 중 — 누르면 "서비스 준비 중" 알림만, 테마는 안 바뀜 (2026-12-30 사용자 요청). 다시 열려면 이 줄과 continue 를 지우면 됨
-    if (themeBtns[i].getAttribute("data-me-theme") === "light") { themeBtns[i].setAttribute("data-coming-soon", ""); continue; }
-    themeBtns[i].addEventListener("click", function () {
-      if (this.getAttribute("data-me-theme") !== root.getAttribute("data-theme")) window.FunThemeToggle();
-    });
-  }
+  themeBtn.addEventListener("click", function () { window.FunThemeToggle(); });
   new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   syncTheme();
 
