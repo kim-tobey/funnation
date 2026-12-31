@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark" data-page="about">
+<html data-device-chrome="off" lang="ko" data-theme="dark" data-page="about">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -186,15 +186,6 @@
       <a class="mo-appbar__btn mo-appbar__crown" href="market.html#membership" aria-label="잡화점"><img src="assets/v2/gnb/market.svg" width="24" height="24" alt=""></a>
       <button class="mo-appbar__btn" type="button" aria-label="언어 설정" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-pop" data-lang-btn>
         <img src="assets/mo/appbar-lang.svg" width="24" height="24" alt="">
-      </button>
-      <button class="mo-appbar__btn" type="button" id="lnb-toggle-mo" aria-label="메뉴 열기" aria-expanded="false" aria-controls="lnb">
-        <!-- PC 메뉴 버튼과 같은 아이콘 — 닫힘은 막대 셋, 드로어가 열리면 화살표 모양으로 -->
-        <svg class="menu-toggle-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <rect class="menu-toggle-icon__bar menu-toggle-icon__bar--1" x="4" y="6" width="16" height="2" rx="1"/>
-          <rect class="menu-toggle-icon__bar menu-toggle-icon__bar--2" x="4" y="11" width="16" height="2" rx="1"/>
-          <rect class="menu-toggle-icon__bar menu-toggle-icon__bar--3" x="4" y="16" width="16" height="2" rx="1"/>
-          <path class="menu-toggle-icon__arrow" d="M14.5996 12L19.5996 17L20.9996 15.6L17.3996 12L20.9996 8.4L19.5996 7L14.5996 12Z"/>
-        </svg>
       </button>
     </div>
   </header>
@@ -919,26 +910,29 @@
       <img src="assets/icHome.svg" width="24" height="24" alt="">홈
     </a>
     <a class="bottom-nav__item" href="live.html">
-      <img src="assets/mo/nav-live.svg" width="24" height="24" alt="">라이브
-    </a>
-    <!-- 쇼츠 (2026-11-27, DS Bottom Navigation 속성 1=쇼츠 67723:56227 · 68184:36065 — 크리에이터 자리 교체) — 쇼츠 페이지(shorts.html) -->
-    <a class="bottom-nav__item" href="shorts.html">
-      <img src="assets/mo/nav-shorts.svg" width="24" height="24" alt="">쇼츠
-    </a>
-    <!-- 채팅톡 (2026-11-23, 시안 67727:84583 — 랭킹 자리 교체) — talk.html. 선택 아이콘 assets/mo/nav-talk-active.svg -->
-    <a class="bottom-nav__item" href="talk.html">
-      <img src="assets/mo/nav-talk.svg" width="24" height="24" alt="">채팅톡
+      <img src="assets/mo/nav-camera.svg" width="24" height="24" alt="">라이브
     </a>
     <a class="bottom-nav__item" href="favorites.html">
       <img src="assets/mo/nav-follow.svg" width="24" height="24" alt="">팔로우
     </a>
-    <!-- 내 정보 (v2.0 64085:89486) — 로그아웃 상태면 로그인 화면을 연다 -->
+    <a class="bottom-nav__item" href="talk.html">
+      <img src="assets/mo/nav-talk.svg" width="24" height="24" alt="">채팅톡
+    </a>
     <a class="bottom-nav__item" href="#login" id="bn-account">
       <!-- 로그아웃은 사람 아이콘, 로그인은 프로필 사진 (65183:65641) — 라벨은 둘 다 "내 정보" -->
       <img class="auth-out" src="assets/mo/nav-user-out.svg" width="24" height="24" alt="">
       <img class="bottom-nav__avatar auth-in" src="assets/mo/nav-avatar.png" width="24" height="24" alt="">
       내 정보
     </a>
+    <!-- 메뉴 — 앱바 오른쪽 위에 있던 버튼을 옮김 (2026-12-31 사용자 요청). 누르면 LNB 드로어 -->
+    <button class="bottom-nav__item" type="button" id="lnb-toggle-mo" aria-label="메뉴 열기" aria-expanded="false" aria-controls="lnb">
+      <svg class="menu-toggle-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <rect class="menu-toggle-icon__bar menu-toggle-icon__bar--1" x="4" y="6" width="16" height="2" rx="1"/>
+        <rect class="menu-toggle-icon__bar menu-toggle-icon__bar--2" x="4" y="11" width="16" height="2" rx="1"/>
+        <rect class="menu-toggle-icon__bar menu-toggle-icon__bar--3" x="4" y="16" width="16" height="2" rx="1"/>
+        <path class="menu-toggle-icon__arrow" d="M14.5996 12L19.5996 17L20.9996 15.6L17.3996 12L20.9996 8.4L19.5996 7L14.5996 12Z"/>
+      </svg>메뉴
+    </button>
   </div>
   <!-- 홈 인디케이터 (시안 재현용) -->
   <span class="bottom-nav__indicator" aria-hidden="true"></span>

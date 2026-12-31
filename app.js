@@ -165,7 +165,7 @@
     }
     render();
   });
-  // 모바일 헤더 우측 메뉴 버튼 — 드로어 열기/닫기
+  // 모바일 하단 내비 "메뉴" 버튼 — 드로어 열기/닫기
   btnMo.addEventListener("click", function () {
     drawerOpen = !drawerOpen;
     render();
@@ -346,39 +346,6 @@
   new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["data-auth"] });
   render();
   if (!view.hidden) window.scrollTo(0, 0);
-})();
-
-/* [테스트용] 모바일 기기 표시(상태바 · 홈 인디케이터) 켜기/끄기 — 로그아웃 플로팅 버튼 위 */
-(function () {
-  var KEY = "funnation-device-chrome";
-  var root = document.documentElement;
-  var auth = document.getElementById("auth-btn");
-  if (!auth) return;
-
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "fab-auth fab-chrome";
-  btn.id = "chrome-btn";
-  btn.innerHTML =
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5.5h4"/><path d="M10 18.5h4"/></svg>' +
-    '<span class="chrome-on">상태바 숨기기</span><span class="chrome-off">상태바 보이기</span>';
-  auth.parentNode.insertBefore(btn, auth);
-
-  function apply(state) {
-    if (state === "off") root.setAttribute("data-device-chrome", "off");
-    else root.removeAttribute("data-device-chrome");
-    btn.setAttribute("aria-pressed", state === "off" ? "true" : "false");
-  }
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved === "off" ? "off" : "on");
-
-  btn.addEventListener("click", function () {
-    var next = root.getAttribute("data-device-chrome") === "off" ? "on" : "off";
-    apply(next);
-    try { localStorage.setItem(KEY, next); } catch (e) {}
-  });
 })();
 
 /* 검색(64162:201098)·알림(64162:200698) 화면 — 모바일 시안. 로그인 화면처럼 주소 #search · #notice 로 열고
@@ -3232,21 +3199,24 @@ window.FunBlock = (function () {
 })();
 
 /* 하단 내비 "내 정보" (65183:65641) — 로그인/로그아웃 × 선택/선택 안 됨 4가지.
-   선택: 로그아웃이면 로그인 · 회원가입 화면, 로그인이면 "내 정보"로 여는 모바일 메뉴 드로어가 열려 있을 때.
+   선택: 내 정보 · 설정 페이지이거나 로그인 · 회원가입 화면일 때.
    "내 정보"가 선택되면 지금 페이지 메뉴(홈 · 라이브 · 크리에이터)의 선택 표시는 끔 */
 (function () {
   var root = document.documentElement;
   var account = document.getElementById("bn-account");
   if (!account) return;
+  var menu = document.getElementById("lnb-toggle-mo");
   var current = document.querySelector(".bottom-nav__item.is-active:not(#bn-account)");
   var mobile = matchMedia("(max-width: 767px)");
   function sync() {
     var view = root.getAttribute("data-view");
     // data-current: "내 정보" 자체가 지금 페이지 (설정)
-    var on = (account.hasAttribute("data-current") && !view) || view === "login" || view === "signup" ||
-      (root.getAttribute("data-auth") !== "out" && mobile.matches && root.getAttribute("data-drawer") === "open");
+    // 메뉴 드로어가 열려 있으면 "메뉴"만 선택 (2026-12-31 — 메뉴 버튼이 하단 내비로 옮겨짐)
+    var open = mobile.matches && root.getAttribute("data-drawer") === "open";
+    var on = !open && ((account.hasAttribute("data-current") && !view) || view === "login" || view === "signup");
     account.classList.toggle("is-active", on);
-    if (current) current.classList.toggle("is-active", !on);
+    if (menu) menu.classList.toggle("is-active", open);
+    if (current) current.classList.toggle("is-active", !on && !open);
   }
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-view", "data-auth", "data-drawer"] });
   mobile.addEventListener("change", sync);
@@ -6096,4 +6066,23 @@ document.addEventListener("click", function (e) {
   }, true);
   window.addEventListener("resize", function () { if (!mobile.matches) close(); });
   mobile.addEventListener("change", function () { pop.style.left = pop.style.top = ""; close(); });
+})();
+
+/* 모바일 푸터 접기 (2026-12-31 사용자 요청) — 기본 접힘, "법적고지 ⌄" 를 누르면 펼침. PC 는 버튼을 숨기고 늘 펼친 그대로 */
+(function () {
+  var foot = document.querySelector(".page .footer");
+  if (!foot) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "footer__toggle";
+  btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = '법적고지<svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  foot.insertBefore(btn, foot.firstChild);
+  foot.classList.add("is-fold");
+  btn.addEventListener("click", function () {
+    var open = foot.classList.toggle("is-fold") === false;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    // 푸터는 맨 아래라 펼친 내용이 화면 밖에 생김 — 보이게 내려 줌
+    if (open) foot.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
 })();

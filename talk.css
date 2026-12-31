@@ -646,9 +646,8 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
-  color: var(--color-text-depth-300);
+  color: var(--color-text-strong); /* 읽은 알림도 진하게 — 읽음 구분은 빨간 점 · 본문 색 (2026-12-31 사용자 요청) */
 }
-.talk-nrow.is-unread .talk-nrow__title { color: var(--color-text-strong); }
 .talk-nrow__text {
   display: -webkit-box;
   overflow: hidden;

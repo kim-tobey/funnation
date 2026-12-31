@@ -318,7 +318,7 @@ body:has(.page--shorts) .fab-auth { bottom: 112px; }
   body:has(.page--shorts) { background: #000; overflow: hidden; }
   /* 위 줄 = 사이트 공통 모바일 앱바(뒤로 · 제목 · 왕관 · 언어 · 메뉴) 그대로, 영상 위에 겹치게 바탕색 · 아래 1px 선만 없앰 (2026-11-27 사용자 요청) */
   body:has(.page--shorts) .mo-appbar { position: fixed; left: 0; right: 0; top: var(--mo-statusbar-h, 0px); background: none; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  body:has(.page--shorts) .mo-appbar__title, body:has(.page--shorts) #lnb-toggle-mo { color: #fff; }
+  body:has(.page--shorts) .mo-appbar__title { color: #fff; }
   /* 오른쪽(왕관 · 언어 · 메뉴)은 숨김 — 뒤로 · 쇼츠만 (같은 날 사용자 요청) */
   body:has(.page--shorts) .mo-appbar > .mo-appbar__side:last-child { display: none; }
   body:has(.page--shorts) .mo-appbar img, body:has(.page--shorts) .mo-appbar svg, body:has(.page--shorts) .mo-appbar__title { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .45)); }
