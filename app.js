@@ -3309,7 +3309,7 @@ window.FunBlock = (function () {
     var labels = document.querySelectorAll("[data-lang-label]");
     for (var q = 0; q < labels.length; q++) labels[q].textContent = name;
   }
-  // 내 정보 메뉴의 언어 버튼(한 · EN · 日 · 简 · 繁)과 같은 선택을 씀. 繁 은 이 팝업에 없어 고르면 팝업엔 선택 없음
+  // 내 정보 메뉴의 언어 버튼(한 · EN · 日 · 简 · 繁)과 같은 선택을 씀
   var menuBtns = document.querySelectorAll("[data-me-lang]");
   function syncMenu(lang) {
     for (var m = 0; m < menuBtns.length; m++) menuBtns[m].setAttribute("aria-pressed", menuBtns[m].getAttribute("data-me-lang") === lang ? "true" : "false");
