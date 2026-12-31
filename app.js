@@ -4878,12 +4878,11 @@ document.addEventListener("click", function (e) {
   function count() {
     var s;
     try { s = JSON.parse(localStorage.getItem("funnation-talk")); } catch (e) { s = null; }
-    notiCount = !s || s.nv !== 2 ? 7 : (s.notis || []).filter(function (x) { return !x.read; }).length;
-    if (!s || s.v !== 1 || !s.convs) return DEFAULT;
+    notiCount = !s || s.nv !== 3 ? 7 : (s.notis || []).filter(function (x) { return !x.read; }).length;
+    if (!s || s.v !== 1 || !s.convs || s.nv !== 3) return DEFAULT; /* nv 가 옛 값이면 채팅톡을 열 때 샘플 안 읽음이 되살아남 */
     var n = 0;
     s.convs.forEach(function (c) { if (!c.mute && !c.blocked) n += c.unread || 0; });
-    if (s.nv !== 2) n += 7; /* 채팅톡을 아직 안 연 저장 — 새 알림 샘플(안 읽음 7)로 바뀔 예정 */
-    else (s.notis || []).forEach(function (x) { if (!x.read) n++; });
+    (s.notis || []).forEach(function (x) { if (!x.read) n++; });
     return n;
   }
   function render() {

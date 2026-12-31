@@ -1,6 +1,6 @@
-/* 기본 UI 서체 = Pretendard — 2026-12-31 사용자 결정으로 스포카 한 산스 Neo(12-09 ~ 12-31)에서 되돌림.
-   그래픽 서체(S-Core Dream · 산돌)는 그대로 */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+/* 기본 UI 서체 = Wanted Sans(원티드 산스) — 2026-12-31 사용자 요청으로 Pretendard 대신. 그래픽 서체(S-Core Dream · 산돌)는 그대로.
+   되돌리려면 아래 import 를 pretendard@v1.3.9/dist/web/static/pretendard.css 로, --font-base 맨 앞을 "Pretendard" 로 */
+@import url("https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css");
 
 /* ============================================================
    FUNNATION — 전체 방송 (Figma 63998:5230)
@@ -122,7 +122,7 @@
   --chip-alt: #2a3340;
   --chip-text: #dadee8;
 
-  --font-base: "Pretendard", "Pretendard Variable", -apple-system,
+  --font-base: "Wanted Sans Variable", "Wanted Sans", "Pretendard", "Pretendard Variable", -apple-system,
     BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   /* 산돌구름 설치 폰트 — 패밀리명이 한글이라 한글명으로 지정해야 매칭됨.
      미설치 환경에서는 Pretendard 로 폴백 */
@@ -16121,7 +16121,10 @@ button.subnav__tab {
   background: #ff4242;
   font-size: 11px;
   font-weight: 700;
+  /* 숫자 모양(대문자 높이) 기준 세로 가운데 — 서체 · 브라우저마다 줄 안 위치가 달라 줄 높이로는 어긋남 (2026-12-31). 미지원 브라우저는 줄 높이로 */
   line-height: 20px;
+  align-content: center;
+  text-box: trim-both cap alphabetic;
   letter-spacing: 0;
   color: #fff;
   text-align: center;

@@ -129,7 +129,13 @@
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
   if (!S || S.v !== 1 || !S.convs) S = seed();
   /* 알림 샘플을 종류 · 제목이 있는 새 모양으로 (2026-12-14). 대화 목록은 그대로 둠 */
-  if (S.nv !== 2) { S.notis = seedNotis(Date.now()); S.nv = 2; save(); } /* save 가 talk:change 를 보내 메뉴 숫자도 바로 맞춤 */
+  /* nv 3 (2026-12-31 사용자 요청): 다 읽어 숫자가 사라진 브라우저에 샘플 안 읽음(대화 4 + 알림 7)을 한 번 되살림 — 주고받은 대화는 그대로 */
+  if (S.nv !== 3) {
+    S.notis = seedNotis(Date.now());
+    S.convs.forEach(function (c) { if (c.id === "funsangsa") c.unread = 3; else if (c.id === "ymss") c.unread = 1; });
+    S.nv = 3;
+    save();
+  } /* save 가 talk:change 를 보내 메뉴 숫자도 바로 맞춤 */
   /* 차단은 방송인 팝오버와 같은 목록(app.js FunBlock)을 따름 */
   if (window.FunBlock) S.convs.forEach(function (c) { c.blocked = FunBlock.has(c.n); });
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} document.dispatchEvent(new Event("talk:change")); }
