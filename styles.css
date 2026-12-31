@@ -4531,10 +4531,9 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   [data-view="login"] .mo-appbar--home .mo-appbar__search {
     display: none;
   }
-  /* 홈 앱바 (65562:21635) — 왼쪽 검색 · 언어 / 오른쪽 VIP 왕관 · 메뉴.
+  /* 홈 앱바 (65562:21635) — 왼쪽 검색 / 오른쪽 잡화점 · 메뉴 (언어는 2026-12-31 사용자 요청으로 홈에서 뺌).
      검색 · 알림 · 로그인 등 다른 화면(65183:135804)은 왼쪽 뒤로 · 제목 / 오른쪽 왕관 · 언어 · 메뉴 */
-  :root:not([data-view]) .mo-appbar--home .mo-appbar__lang-r,
-  [data-view] .mo-appbar--home .mo-appbar__lang-l {
+  :root:not([data-view]) .mo-appbar--home .mo-appbar__lang-r {
     display: none;
   }
   /* 라이브 방송 앱바 — 제목 왼쪽 정렬, 오른쪽 버튼 3개(144px) 앞까지 */

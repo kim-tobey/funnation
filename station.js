@@ -24,7 +24,7 @@ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
 menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
 home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+crown:'<path d="M3.05 11.34A1.5 1.5 0 0 1 5.72 10.12L6.29 10.9A1.1 1.1 0 0 0 8.18 10.71L10.64 5.36A1.5 1.5 0 0 1 13.36 5.36L15.82 10.71A1.1 1.1 0 0 0 17.71 10.9L18.28 10.12A1.5 1.5 0 0 1 20.95 11.34L19.62 17.32A2.4 2.4 0 0 1 17.28 19.2L6.72 19.2A2.4 2.4 0 0 1 4.38 17.32z"/>',
 video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
 star:'<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/>',
@@ -81,7 +81,23 @@ P.lcal='<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><path d="M16 2v4
 P.linfo='<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>';
 /* 접힌 LNB 게시판 아이콘 — 실서비스 방송국 LNB '커뮤니티'와 같은 모양(lucide messages-square, 2026-12-16) */
 P.lmsg='<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>';
-const ic=(n,s=20)=>icV(n,s);
+/* 왕관 14 · 18 은 좌우 대칭으로 직접 그려 가면으로 — 작은 벡터는 브라우저가 좌우 가장자리를 다르게 그려 끝이 달라 보임 (2026-12-31 사용자 요청) */
+const ic=(n,s=20)=>n==='crown'&&(s===14||s===18)?`<span class="ic ic-crown ic-crown--${s}" aria-hidden="true"></span>`:icV(n,s);
+/* 화면 배율(1 · 1.25 · 2배 …)의 실제 픽셀 크기로 그린 뒤 왼쪽 절반을 오른쪽에 뒤집어 붙임 — 배율이 바뀌면 다시 그림 */
+let crownD=0;
+const crownFit=()=>{
+  const d=window.devicePixelRatio||1;if(d===crownD)return;crownD=d;
+  const path=new Path2D(P.crown.match(/ d="([^"]+)"/)[1]),root=document.documentElement.style;
+  [14,18].forEach(s=>{
+    const n=Math.round(s*d),c=document.createElement('canvas');c.width=c.height=n;
+    const x=c.getContext('2d');x.scale(n/24,n/24);x.lineWidth=1.8;x.lineJoin=x.lineCap='round';x.stroke(path);
+    const im=x.getImageData(0,0,n,n),p=im.data;
+    for(let r=0;r<n;r++)for(let l=0;l<n>>1;l++)p[(r*n+n-1-l)*4+3]=p[(r*n+l)*4+3];
+    x.putImageData(im,0,0);
+    root.setProperty('--cm'+s,`url(${c.toDataURL()})`);root.setProperty('--cw'+s,Math.ceil(n/d*64)/64+'px');
+  });
+};
+crownFit();window.addEventListener('resize',crownFit);
 const icV=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
 const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return h};
 const PROFILE='assets/v2/station/profile.jpg';
@@ -983,6 +999,7 @@ function renderTop(){
    <div class="pi"><h1>${D.name}${modeBadge()}</h1><button class="favn" data-act="nav" data-arg="subfans" data-qa="B-09" title="팔로워 보기"><img src="assets/watch/v4/viewers.svg" width="16" height="16" alt=""><span>팔로워 <b>${fmt(S.favCount)}</b>명</span></button></div>
    <div class="btns${(!S.favorite&&S.ui.alAnim!=='out')||S.ui.alAnim==='in'?' no-al':''}">
      <button class="btn pri" id="donBtn" data-act="donate" data-qa="B-05">${ic('gift',18)}<span class="bl">후원하기</span>${donDotHTML()}</button>
+     <button class="btn pri" data-act="vodSoon" data-qa="B-11" title="방송국 칭호">${ic('crown',18)}<span class="bl">방송국 칭호</span></button>
      <a class="btn out sub" href="market.html?q=${encodeURIComponent(D.name)}&amp;av=${encodeURIComponent(PROFILE)}#subs" data-qa="B-10">${ic('ticket',18)}<span class="bl">구독권 구매</span></a>
      <button class="btn out ico" data-act="talk" data-qa="B-08" title="채팅톡">${ic('talk',18)}<span class="bl">채팅톡</span></button>
      <button class="btn out ico fav${S.favorite?' on':''}" data-act="fav" data-qa="B-04" aria-pressed="${S.favorite}" title="${S.favorite?'팔로잉':'팔로우'}">${S.favorite?`<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${P.heart}</svg><span class="bl">팔로잉</span>`:ic('heart',18)+'<span class="bl">팔로우</span>'}</button>
@@ -1804,15 +1821,16 @@ function openCrewSched(){
   openModal({title:'크루 합방 일정',body:l.length?`<table class="kv"><tr><th>일시</th><th>제목</th></tr>${l.map(e=>`<tr><td>${dkLabel(e.date)} ${e.start}</td><td>${esc(e.title)}</td></tr>`).join('')}</table>`:'<div class="emptyb">예정된 합방 일정이 없어요</div>'});
 }
 /* ---------- shorts ---------- */
-const SHORTS=[['칼퇴 5초 전 룰렛 대참사','0:58',46000,'2026.11.03'],['대표님 결재 도장 소리','0:32',38200,'2026.11.02'],['복사기 고장 난 대리의 표정','0:47',29100,'2026.10.31'],['직급전 1위 발표 순간','0:55',21400,'2026.10.29'],['탕비실 간식 쟁탈전','0:41',18700,'2026.10.27'],['신입사원 첫 출근 인사','0:36',15200,'2026.10.25'],['퇴근 도장 쾅','0:29',12900,'2026.10.23'],['야근 3시간 차 팀장 목소리','0:44',11200,'2026.10.20'],['인턴 정규직 전환 눈물','0:23',9800,'2026.10.17'],['회식 건배사 실패','0:58',8700,'2026.10.14'],['엑셀표 순위 역전 3초','0:19',7600,'2026.10.11'],['월요일 출근 리액션','0:51',6400,'2026.10.08']].map((a,i)=>({id:i,title:a[0],len:a[1],v:a[2],date:a[3]}));
+const SHORTS=[['별이 쏟아지는 밤 라디오','0:58',52000,'2026.11.05'],['웃음 참기 1초 컷','0:32',46000,'2026.11.04'],['노을 맛집에서 한 컷','0:47',38000,'2026.11.03'],['첫 방송 브이로그','0:55',29000,'2026.11.02'],['롤토체스 1등 가는 판','0:41',25000,'2026.10.31',1],['키보드 ASMR 들려줄게요','0:36',21000,'2026.10.30'],['고음 파트 원테이크','0:29',18000,'2026.10.29'],['배그 치킨 세리머니','0:44',15000,'2026.10.27'],['눈 오는 날 같이 놀아요','0:23',13000,'2026.10.25',1],['양갈래 머리 어때요?','0:58',12000,'2026.10.23'],['새 의상 최초 공개','0:19',11000,'2026.10.20'],['신작 게임 첫인상','0:51',9800,'2026.10.17'],['이불 밖은 위험해~','0:38',9200,'2026.10.14',1],['커버곡 하이라이트','0:52',8700,'2026.10.11'],['일러스트 작업 과정','0:45',7600,'2026.10.08'],['메이플 보스 막타 순간','0:33',6400,'2026.10.05']].map((a,i)=>({id:i,title:a[0],len:a[1],v:a[2],date:a[3],wide:!!a[4]}));
 const vs=n=>n>=10000?(n/10000).toFixed(1)+'만':fmt(n);
 const shBg=i=>`linear-gradient(165deg,hsl(${(i*53+210)%360} 52% 36%),hsl(${(i*53+250)%360} 48% 14%))`;
-/* 쇼츠 썸네일 샘플 — SOOP Catch 세로 영상 썸네일(9:16, 단일 컷) 12장, assets/v2/station/shorts (2026-11-13, 시안용 샘플) */
-const shImg=i=>`assets/v2/station/shorts/short-${String(((i%12)+12)%12+1).padStart(2,'0')}.webp`;
-const shCard=s=>`<button class="shc" data-act="short" data-arg="${s.id}"><div class="sht" style="background:center/cover no-repeat url('${shImg(s.id)}'),${shBg(s.id)}"><span class="shbd">SHORTS</span><span class="shv">${ic('play',12)} ${vs(s.v)}</span><span class="shl">${s.len}</span></div><b>${esc(s.title)}</b><small>조회 ${vs(s.v)}회 · ${s.date.slice(5)}</small></button>`;
+/* 쇼츠 카드 = 메인 인기 Shorts 카드 그대로(styles.css .catch-card) — 그림 · 제목 · 조회수도 메인과 같은 16장, 채널명만 방송국 이름 (2026-12-31 사용자 요청) [샘플 — 공개 전 교체].
+   wide = 가로 원본(가운데 그대로 + 뒤 흐림). 누르면 방송국 쇼츠 재생 */
+const shImg=i=>`assets/v2/home/shorts/s-${String(i+1).padStart(2,'0')}.webp`;
+const shCard=(s,tag)=>{const g=shImg(s.id),t=tag==='li'?'li':'div';return `<${t} class="catch-card"><button class="catch-card__link" type="button" data-act="short" data-arg="${s.id}"><span class="catch-card__thumb${s.wide?' catch-card__thumb--wide':''}">${s.wide?`<img class="catch-card__blur" src="${g}" alt="" loading="lazy"><img class="catch-card__fit" src="${g}" alt="" loading="lazy">`:`<img src="${g}" alt="" loading="lazy">`}</span><span class="catch-card__info"><span class="catch-card__title">${esc(s.title)}</span><span class="catch-card__sub"><span class="catch-card__name">펀상사</span><span class="catch-card__count">조회 ${vs(s.v)}회</span></span></span></button></${t}>`};
 function shortsView(){
   const u=S.ui;const l=SHORTS.slice().sort((a,b)=>u.shSort==='new'?(a.date<b.date?1:-1):b.v-a.v);
-  return `<div data-qa="L-09"><div class="vh"><h2>쇼츠 ${SHORTS.length}</h2><p>짧고 굵은 하이라이트 모음이에요</p></div><div class="s-chips"><button class="chip${u.shSort==='new'?' act':''}" data-act="shSort" data-arg="new">최신순</button><button class="chip${u.shSort==='pop'?' act':''}" data-act="shSort" data-arg="pop">인기순</button></div><div class="shgrid">${l.map(shCard).join('')}</div></div>`;
+  return `<div data-qa="L-09"><div class="vh"><h2>쇼츠 ${SHORTS.length}</h2><p>짧고 굵은 하이라이트 모음이에요</p></div><div class="s-chips"><button class="chip${u.shSort==='new'?' act':''}" data-act="shSort" data-arg="new">최신순</button><button class="chip${u.shSort==='pop'?' act':''}" data-act="shSort" data-arg="pop">인기순</button></div><div class="shgrid">${l.map(x=>shCard(x)).join('')}</div></div>`;
 }
 Object.assign(A,{shSort(el,a){S.ui.shSort=a;renderView()}});
 /* ---------- signature ---------- */
@@ -1856,7 +1874,7 @@ itemInfo=function(id){
   if(id==='hotfans')return {name:'랭커',cnt:'20'};
   if(id==='subfans')return {name:'팔로워',cnt:fmt(S.favCount)};
   if(id==='replay')return {name:'다시보기',cnt:'8'};
-  if(id==='shorts')return {name:'쇼츠',cnt:'12'};
+  if(id==='shorts')return {name:'쇼츠',cnt:String(SHORTS.length)};
   return {name:bnm(id),cnt:''};
 };
 renderView=function(){
@@ -2520,29 +2538,20 @@ function calHTML(){
   return `<div class="calw" data-qa="SCH-cal"><div class="cal-h"><button class="ib sm" data-act="calPrev" aria-label="이전 달">${ic('chevL',16)}</button><b class="cal-t">${c.y}년 ${c.m+1}월</b><button class="ib sm" data-act="calNext" aria-label="다음 달">${ic('chevR',16)}</button><button class="chip" data-act="calToday">오늘</button><span class="sp"></span><span class="cal-leg"><i class="kn"></i>정규<i class="kz"></i>직급전<i class="kj"></i>합방<i class="ks"></i>특집</span></div>
   <div class="cal-b"><div class="cal-g"><div class="cal-w">${DOWN.map((d,i)=>`<span class="${i===0?'su':i===6?'sa':''}">${d}</span>`).join('')}</div><div class="cal-c">${cells.join('')}</div></div><div class="cal-d" data-qa="SCH-detail"><div class="cal-dh">${sel?dkLabel(sel):(c.m+1)+'월 스케줄'}</div>${detail}</div></div></div>`;
 };
-/* ---- 쇼츠 슬라이드 ---- */
-const SHN=10;
+/* ---- 쇼츠 줄 — 메인 인기 Shorts 와 같은 구성(.catch): 가로 스크롤 + 마우스를 올리면 나오는 좌우 버튼 32, 한 화면씩 넘김 ---- */
 function shSlider(){
-  return `<div class="shs" data-qa="SHO-01"><div class="shvp" id="shvp"><div class="shtrack" id="shtrack">${SHORTS.slice(0,SHN).map(shCard).join('')}</div></div><button class="shnav prev" data-act="shPrev" data-qa="SHO-prev" aria-label="이전 쇼츠">${ic('chevL',22)}</button><button class="shnav next" data-act="shNext" data-qa="SHO-next" aria-label="다음 쇼츠">${ic('chevR',22)}</button></div>`;
+  const nv=(k,act,lb,d)=>`<button class="catch__nav catch__nav--${k}" type="button" data-act="${act}" data-qa="SHO-${k}" aria-label="${lb}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  return `<div class="catch" data-qa="SHO-01"><ul class="catch__track" id="shtrack">${SHORTS.map(s=>shCard(s,'li')).join('')}</ul>${nv('prev','shPrev','이전 쇼츠','M15 5l-7 7 7 7')}${nv('next','shNext','다음 쇼츠','M9 5l7 7-7 7')}</div>`;
 }
-const shN=()=>{const t=$('#shtrack');if(!t)return 6;void t.offsetWidth;void t.getBoundingClientRect();const n=parseInt(getComputedStyle(t).getPropertyValue('--n'));return n>0?n:6};
-function shApply(noAnim){
+/* 끝이면 그쪽 버튼 숨김 · 다시 그려도 보던 자리 유지(S.ui.shIdx = 스크롤 위치) */
+function shApply(){
   const t=$('#shtrack');if(!t)return;
-  const n=shN(),mx=Math.max(0,SHN-n),i=Math.min(Math.max(S.ui.shIdx,0),mx);S.ui.shIdx=i;
-  if(noAnim){t.style.transition='none'}
-  t.style.setProperty('--i',i);
-  if(noAnim){void t.offsetWidth;t.style.transition=''}
-  const p=$('[data-act=shPrev]'),x=$('[data-act=shNext]');
-  if(p){p.disabled=i<=0}if(x){x.disabled=i>=mx}
-  const g=$('#shpg');if(g)g.textContent=(i+1)+'–'+Math.min(SHN,i+n)+' / '+SHN;
+  const upd=()=>{const mx=t.scrollWidth-t.clientWidth,p=$('[data-act=shPrev]'),x=$('[data-act=shNext]');if(p)p.disabled=t.scrollLeft<=2;if(x)x.disabled=t.scrollLeft>=mx-2};
+  if(!t._sh){t._sh=1;if(S.ui.shIdx){t.style.scrollBehavior='auto';t.scrollLeft=S.ui.shIdx;t.style.scrollBehavior=''}t.addEventListener('scroll',()=>{S.ui.shIdx=t.scrollLeft;upd()},{passive:true})}
+  upd();
 }
-Object.assign(A,{
- shNext(){S.ui.shIdx=Math.min(SHN-shN(),S.ui.shIdx+shN());shApply()},
- shPrev(){S.ui.shIdx=Math.max(0,S.ui.shIdx-shN());shApply()}
-});
-let shTx=null;
-document.addEventListener('touchstart',e=>{const v=e.target.closest&&e.target.closest('.shvp');shTx=v&&e.touches[0]?e.touches[0].clientX:null},{passive:true});
-document.addEventListener('touchend',e=>{if(shTx===null)return;const dx=(e.changedTouches[0]?e.changedTouches[0].clientX:shTx)-shTx;shTx=null;if(Math.abs(dx)>40)(dx<0?A.shNext:A.shPrev)()},{passive:true});
+const shMove=d=>{const t=$('#shtrack');if(t)t.scrollBy({left:d*(t.clientWidth+(parseFloat(getComputedStyle(t).columnGap)||0))})};
+Object.assign(A,{shNext(){shMove(1)},shPrev(){shMove(-1)}});
 window.addEventListener('resize',()=>shApply(true));
 /* ---- 홈 / 뷰 ---- */
 function homeView(){
@@ -2957,7 +2966,7 @@ function playView(){
       <button class="plnav" data-act="plGoS" data-arg="${nx?nx.id:''}" ${nx?'':'disabled'} aria-label="다음 쇼츠" data-qa="PLAY-next">${ic('chevR',22)}</button></div>
      <div class="plinfo"><h1 class="plt">${esc(it.title)}</h1><div class="plmeta">조회 ${it.views}회 · ${it.date} · ${it.len}</div>${acts}</div>
      ${cmBox}
-     <div class="pl-more"><h3>다른 쇼츠</h3><div class="shgrid pl">${SHORTS.filter(s=>s.id!==it.id).slice(0,6).map(shCard).join('')}</div></div></div>`;
+     <div class="pl-more"><h3>다른 쇼츠</h3><div class="shgrid pl">${SHORTS.filter(s=>s.id!==it.id).slice(0,6).map(x=>shCard(x)).join('')}</div></div></div>`;
   }
   const list=it.kind==='replay'?REPLAYS:VIDEOS;
   const rel=list.filter(x=>x.id!==it.id).slice(0,8).map(x=>relItem(it.kind,x)).join('');
@@ -4076,7 +4085,7 @@ A.vodSoon=()=>toast('서비스 준비 중입니다.');
 const SH_SORT=[['new','최신순'],['pop','인기순']];
 shortsView=function(){
   const srt=S.ui.shSort||'new';const l=SHORTS.slice().sort((a,b)=>srt==='new'?(a.date<b.date?1:-1):b.v-a.v);
-  return `<div class="rpv" data-qa="L-09">${vodBar('shorts',SH_SORT,srt,'shSort')}<div class="shgrid">${l.map(shCard).join('')}</div></div>`;
+  return `<div class="rpv" data-qa="L-09">${vodBar('shorts',SH_SORT,srt,'shSort')}<div class="shgrid">${l.map(x=>shCard(x)).join('')}</div></div>`;
 };
 replayView=function(){
   const srt=S.ui.repSort||'new';

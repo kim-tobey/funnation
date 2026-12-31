@@ -776,16 +776,6 @@ body.admm .stn #toasts{bottom:76px}
 .stn .cal-next{font-size:13px;color:var(--text-meta)}
 .stn .cal-next b{color:var(--brand-text)}
 /* shorts */
-.stn .shrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.stn .shrow .shc{flex:none;width:156px;scroll-snap-align:start}
-.stn .shc{display:block;text-align:left}
-.stn .sht{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:25px;font-weight:700;text-align:center;padding:8px;transition:box-shadow .15s}
-.stn .shc:hover .sht{box-shadow:var(--accent-glow)}
-.stn .sht .shbd{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#ffffff;font-size:10px;font-weight:700;border-radius:4px;padding:0 6px;line-height:18px}
-.stn .sht .shv{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;color:#ffffff;display:flex;align-items:center;gap:3px}
-.stn .sht .shl{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);color:#ffffff;border-radius:4px;padding:0 5px}
-.stn .shc b{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--text-chip);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stn .shc small{font-size:12px;color:var(--text-inactive)}
 .stn .shgrid{display:grid;gap:24px 14px;grid-template-columns:repeat(5,minmax(0,1fr))}
 .stn .modal.shm{width:340px}
 .stn .shp{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;max-height:60vh;margin:0 auto;display:flex;align-items:center;justify-content:center}
@@ -872,7 +862,6 @@ body.admm .stn #toasts{bottom:76px}
 .stn .calw{padding:14px 12px}
 .stn .cd{min-height:48px;padding:4px 2px}
 .stn .cd .dt{display:none}
-.stn .shrow .shc{width:132px}
 .stn .shgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
 .stn .sigtool{flex-direction:column;align-items:stretch}
 .stn .sigprice{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
@@ -1111,27 +1100,6 @@ body.admm .stn #toasts{bottom:76px}
 
 }
 /* ===== 쇼츠 슬라이드 ===== */
-.stn .shs{position:relative;container:shs/inline-size}
-.stn .shvp{overflow:hidden;touch-action:pan-y;padding:2px 2px 0;margin:-2px -2px 0}/* hover 링(2px, accent-glow)이 잘리지 않게 — 여유만큼 바깥 여백을 빼 위치는 그대로 */
-.stn .shtrack{--g:12px;--n:2;--i:0;display:flex;gap:var(--g);transform:translateX(calc(var(--i)*(100% + var(--g))/var(--n)*-1));transition:transform .4s cubic-bezier(.3,.7,.2,1)}
-.stn .shtrack .shc{flex:0 0 calc((100% - (var(--n) - 1)*var(--g))/var(--n));min-width:0}
-.stn .shtrack .sht{font-size:30px}
-.stn .shtrack .shc b{font-size:14px;margin-top:10px}
-@container shs (min-width:496px){.stn .shtrack{--n:3}}
-@container shs (min-width:664px){.stn .shtrack{--n:4}}
-@container shs (min-width:830px){.stn .shtrack{--n:5}}
-@container shs (min-width:1000px){.stn .shtrack{--n:6}}
-.stn .shnav{position:absolute;top:calc(50% - 44px);width:42px;height:42px;border-radius:50%;background:rgba(14,14,20,.86);border:1px solid var(--surface-3);display:flex;align-items:center;justify-content:center;color:#ffffff;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.55)}
-.stn .shnav.prev{left:-14px}
-.stn .shnav.next{right:-14px}
-.stn .shnav:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
-.stn .shnav:disabled{opacity:.28;cursor:default}
-.stn .shpg{text-align:center;font-size:12px;color:var(--text-meta);margin-top:8px}
-@media (max-width:767px){.stn .shnav{width:38px;height:38px}
-.stn .shnav.prev{left:4px}
-.stn .shnav.next{right:4px}
-.stn .shtrack .sht{font-size:25px}
-}
 /* ===== 12차: 모바일 최적화 ===== */
 .stn .gkpl.compact{display:none}
 .stn .gkel{display:inline-flex;align-items:center;justify-content:center;width:20px;color:var(--text-meta)}
@@ -1198,7 +1166,6 @@ body.admm .stn #toasts{bottom:76px}
 .stn .gkpg{gap:8px 6px}
 .stn .gkpg .gkpl.compact{order:-1}
 /* 쇼츠 */
-.stn .shnav{width:44px;height:44px}
 /* 스케줄 */
 .stn .cd{min-height:52px}
 .stn .cal-h .ib.sm{width:44px;height:44px}
@@ -1222,7 +1189,6 @@ body.admm .stn #toasts{bottom:76px}
 @media (min-width:768px) and (max-width:959px){.stn .btn{min-height:40px}
 .stn .gkpod{gap:10px}
 .stn .cd{min-height:84px}
-.stn .shnav{width:44px;height:44px}
 .stn .mtab{min-height:44px}
 
 }
@@ -1972,8 +1938,6 @@ body.wire .stn .banner.def,body.wire .stn .rbi.def,body.wire .stn .mban.def .mb-
 .stn .tb.tg img{flex:none;width:16px;height:16px}
 
 /* 2026-11-13 — 쇼츠 카드: 영상 썸네일 위 글자 가독성(아래 그라데이션) */
-.stn .sht::after{content:'';position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
-.stn .sht .shbd,.stn .sht .shv,.stn .sht .shl{z-index:1}
 /* 시그니처: 실서비스 배너 비율 720×390 그대로 (정사각 크롭 X) */
 .stn .sgc .sq{aspect-ratio:720/390;border-radius:8px}
 /* 시그니처 카드 금액: 배너 글자를 가리지 않게 왼쪽 아래 작은 어두운 배지 (실서비스 시그니처 목록과 같은 자리 감각) — 후원 금액 버튼(.amt) 기본 스타일 상속 끊음 */
@@ -2620,3 +2584,32 @@ html.is-sdon{overflow:hidden}
 [data-theme="light"] .stn .sbmsg:not(.dirty,.bad){color:var(--color-text-depth-300)}
 [data-theme="light"] .sdov .sdtab.is-on{color:var(--brand-text)}
 [data-theme="light"] .stn .nb[style*="surface-3"]{color:var(--color-text-normal)}
+
+/* ===== 쇼츠 = 메인 인기 Shorts 그대로 (2026-12-31 사용자 요청) =====
+   모양 · 버튼은 styles.css .catch 것. 여기는 방송국 초기화(.stn * · .stn button)가 덮는 여백 · 바탕만 되돌림 */
+.stn .catch-card__link{position:relative;display:block;width:100%;text-align:left}
+.stn .catch-card__link:focus-visible{outline:none}
+.stn .catch-card__thumb,.stn .catch-card__title,.stn .catch-card__name{display:block}
+.stn .catch-card__fit{margin:auto 0}
+.stn .catch-card__sub{margin-top:4px}
+.stn .catch-card__count::before{margin:0 3px}
+.stn .catch__nav{margin-top:calc(var(--catch-h)/2 - 16px);background:var(--color-border-400);color:var(--color-text-strong)}
+.stn .catch__nav:hover,.stn .catch__nav:focus-visible{background:var(--color-brand-primary);color:#fff}
+[data-theme="light"] .stn .catch__nav:not(:hover,:focus-visible){background:#fff;color:#202938}
+@container catch (min-width:880px){.stn .catch__track{--catch-n:6}}
+@container catch (min-width:1100px){.stn .catch__track{--catch-n:7}}
+/* 쇼츠 목록 · 다른 쇼츠 — 같은 카드를 여러 줄로(2:3) */
+.stn .shgrid{gap:14px}
+.stn .shgrid .catch-card__thumb{height:auto;aspect-ratio:2/3}
+@media (min-width:768px){.stn .shgrid:not(.pl){grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
+@media (min-width:1700px){.stn .shgrid:not(.pl){grid-template-columns:repeat(auto-fill,minmax(156px,1fr))}}
+@media (max-width:767px){
+.stn .catch__track{margin:0 -16px;padding:0 16px}
+.stn .shgrid{gap:10px}
+.stn .shgrid:not(.pl){grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.stn .shgrid .catch-card__thumb{aspect-ratio:3/4}
+}
+/* 왕관 아이콘 14 · 18 — station.js crownFit 이 화면 배율에 맞춰 그린 좌우 대칭 그림을 가면으로, 색은 글자색 */
+.stn .ic-crown{flex:none;background:currentColor;-webkit-mask:var(--cm) 0 0/100% 100% no-repeat;mask:var(--cm) 0 0/100% 100% no-repeat;image-rendering:pixelated}
+.stn .ic-crown--14{--cm:var(--cm14);width:var(--cw14,14px);height:var(--cw14,14px)}
+.stn .ic-crown--18{--cm:var(--cm18);width:var(--cw18,18px);height:var(--cw18,18px)}
