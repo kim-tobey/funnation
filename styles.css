@@ -596,7 +596,7 @@ ul {
 /* 열려 있는 동안 유튜브 영상(iframe)이 마우스를 가로채면 벗어난 것을 알 수 없어 안 닫힘 → 잠깐 통과시킴 */
 html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 /* 열려 있는 동안 홈 시작 팝업(190)보다 위, 모달(200~)보다 아래 (2026-12-30 사용자 요청) */
-.top-nav:has(.me-pop:not([hidden])) { z-index: 195; }
+.top-nav:has(.me-pop:not([hidden]), .lang-pop:not([hidden])) { z-index: 195; } /* 언어 변경 팝업도 같게 (2027-01-01 사용자 요청) */
 @media (max-width: 767px) { .me-pop { display: none; } }
 @media (prefers-reduced-motion: reduce) { .me-pop { animation: none; } }
 
@@ -18547,6 +18547,16 @@ button.subnav__tab {
   animation: start-pop-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .start-pop[hidden] { display: none; }
+/* 모바일 — 메뉴(드로어) · 앱바 언어 팝업이 열려 있는 동안 시작 팝업보다 위 (2027-01-01 사용자 요청).
+   앱바 · 하단 메뉴 · 로그인 버튼은 서로의 앞뒤 순서가 그대로이게 같이 올림, 모달(200~)보다는 아래 */
+@media (max-width: 767px) {
+  .mo-appbar:has(.lang-pop:not([hidden])) { z-index: 196; }
+  html[data-drawer="open"]:has(.start-pop:not([hidden])) .layout { z-index: 195; }
+  html[data-drawer="open"]:has(.start-pop:not([hidden])) .mo-appbar { z-index: 196; }
+  html[data-drawer="open"]:has(.start-pop:not([hidden])) .mo-statusbar { z-index: 197; }
+  html[data-drawer="open"]:has(.start-pop:not([hidden])) .bottom-nav { z-index: 198; }
+  html[data-drawer="open"]:has(.start-pop:not([hidden])) .fab-auth { z-index: 199; }
+}
 .start-pop__media {
   position: relative;
   aspect-ratio: 2 / 3;
