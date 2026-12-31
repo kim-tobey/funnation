@@ -20411,3 +20411,7 @@ button.subnav__tab {
   .page--hof-my { --hof-end: #0e0c0d; }
   .page--hof-tg { --hof-end: linear-gradient(90deg, #473f29, #5a4b27 17%, #6d5a25 33%, #816824 50%, #735f26 67%, #605026 83%, #504428); }
 }
+
+/* 로그아웃 LNB — 고객지원 ↔ 명예의 전당 사이 선 없이 한 묶음처럼 (2026-12-31 사용자 요청) */
+[data-auth="out"] .lnb__rule:has(+ .profile) { display: none; }
+[data-auth="out"]:not([data-lnb="mini"]) .profile + .lnb__menu { margin-top: -15px; } /* 메뉴 사이 간격과 같게 — .lnb__content gap 15 상쇄 */
