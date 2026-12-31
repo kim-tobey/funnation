@@ -759,7 +759,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 
   // 로그인 · 로그아웃, 화면 폭이 바뀌면 다시 확인
-  new MutationObserver(function () { sync(); fitTitle(); }).observe(root, { attributes: true, attributeFilter: ["data-auth", "data-view", "data-hl-count"] });
+  new MutationObserver(function () { sync(); fitTitle(); }).observe(root, { attributes: true, attributeFilter: ["data-auth", "data-view"] });
   matchMedia("(min-width: 768px)").addEventListener("change", function () { sync(); fitTitle(); });
 
   render();
@@ -767,7 +767,7 @@
 
 /* 추천 라이브 2 × 2 미리보기 (2026-12-29 사용자 요청) — 마우스를 올리거나 키보드 포커스가 오면 그 자리에서 소리 없이 재생, 벗어나면 썸네일.
    2026-12-30 사용자 요청: 올리자마자 나오게 — 페이지가 뜬 뒤 영상 4개를 가려진 채 미리 불러와 첫 화면에서 멈춰 두고, 올리면 이어서 재생 · 벗어나면 멈춤.
-   보이지 않는 칸(로그아웃 · 모바일 · 영상 노출 수)은 불러오지 않고, 데이터 절약 모드면 올렸을 때 불러옴.
+   보이지 않는 칸(로그아웃 · 모바일 · 좁은 화면에서 빠지는 두 칸)은 불러오지 않고, 데이터 절약 모드면 올렸을 때 불러옴.
    파일로 직접 열면 YouTube 가 막혀(오류 153) 그림만 천천히 확대. 움직임 줄이기 설정이면 재생하지 않음 */
 (function () {
   var tiles = Array.prototype.slice.call(document.querySelectorAll(".hl-tile"));
@@ -850,9 +850,11 @@
   function ready() { loaded = true; sync(); }
   if (document.readyState === "complete") ready();
   else window.addEventListener("load", ready);
-  // 로그인 · 화면 전환 · 영상 노출 수 · 화면 폭이 바뀌면 다시 맞춤
-  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-auth", "data-view", "data-hl-count"] });
+  // 로그인 · 화면 전환 · 화면 폭이 바뀌면 다시 맞춤
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-auth", "data-view"] });
   matchMedia("(max-width: 767px)").addEventListener("change", sync);
+  // 폭에 따라 네 칸 ↔ 두 칸으로 바뀌면(LNB 접기 포함) 보이는 칸만 다시 불러옴
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(document.querySelector(".hero-live__grid"));
   still.addEventListener("change", sync);
 })();
 
@@ -1561,43 +1563,6 @@ window.FunBlock = (function () {
   }
   for (var c = 0; c < chips.length; c++) chips[c].addEventListener("click", function () { setTimeout(sync); });
   sync();
-})();
-
-/* 라이브 방송 서브탭 — 인기라이브 ↔ 전체라이브(64586:116579) 화면 전환.
-   새로고침 없이 바꾸고 주소에 ?tab=all 을 남겨 공유·새로고침해도 같은 탭이 열림 */
-(function () {
-  var tabs = document.querySelectorAll("[data-live-tab]");
-  var views = document.querySelectorAll("[data-live-view]");
-  if (!tabs.length || !views.length) return;
-
-  function show(name) {
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute("data-live-tab") === name;
-      tabs[i].classList.toggle("subnav__tab--active", on);
-      if (on) tabs[i].setAttribute("aria-current", "page");
-      else tabs[i].removeAttribute("aria-current");
-    }
-    for (var j = 0; j < views.length; j++) {
-      views[j].hidden = views[j].getAttribute("data-live-view") !== name;
-    }
-  }
-
-  var params = new URLSearchParams(location.search);
-  show(params.get("tab") === "all" ? "all" : "popular");
-
-  for (var k = 0; k < tabs.length; k++) {
-    tabs[k].addEventListener("click", function (e) {
-      e.preventDefault();
-      var name = this.getAttribute("data-live-tab");
-      show(name);
-      var p = new URLSearchParams(location.search);
-      if (name === "all") p.set("tab", "all");
-      else p.delete("tab");
-      var q = p.toString();
-      history.replaceState(history.state, "", location.pathname + (q ? "?" + q : "") + location.hash);
-      window.scrollTo(0, 0);
-    });
-  }
 })();
 
 /* 회원가입 (64454:202039) — 주소 #signup 일 때 본문 대신 표시. 로그인 화면의 "회원가입" 링크로 열림.
@@ -3991,22 +3956,6 @@ document.addEventListener("click", function (e) {
   new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   syncTheme();
 
-  // 데모 · 홈 영상 노출 수 — 홈 추천 라이브에 보일 방송 수(플레이어 + 오른쪽 칸), 이 브라우저에 저장. 모양은 styles.css [data-hl-count]
-  var HL_KEY = "funnation-hl-count", hlBtns = pop.querySelectorAll("[data-me-hl]"), hl = null;
-  try { hl = localStorage.getItem(HL_KEY); } catch (e) {}
-  function setHl(v) {
-    root.setAttribute("data-hl-count", v);
-    for (var i = 0; i < hlBtns.length; i++) hlBtns[i].setAttribute("aria-pressed", hlBtns[i].getAttribute("data-me-hl") === v ? "true" : "false");
-  }
-  setHl(/^[01235]$/.test(hl) ? hl : "5"); // 4 는 버튼이 없음(예전 저장값이면 5)
-  for (var h = 0; h < hlBtns.length; h++) {
-    hlBtns[h].addEventListener("click", function () {
-      var v = this.getAttribute("data-me-hl");
-      setHl(v);
-      try { localStorage.setItem(HL_KEY, v); } catch (e) {}
-    });
-  }
-
   // 로그아웃 — 내 정보 페이지의 로그아웃과 같게: 로그인 상태만 끄고 홈으로
   pop.querySelector("[data-me-logout]").addEventListener("click", function () {
     close();
@@ -5459,7 +5408,7 @@ document.addEventListener("click", function (e) {
 
 /* 명예의 전당 — 풀페이지 스크롤(fullPage.js 처럼, 2026-12-15 사용자 요청 [구현 제안]).
    PC(≥768)에서 휠 한 번 · ↑ ↓ · PageUp/Down · 스페이스 = 다음/이전 화면으로 0.7초 이동.
-   멈추는 자리: 맨 위(키비주얼) → 각 섹션 시작(고정 탭 띠 69 아래) → … → 맨 아래(푸터).
+   멈추는 자리: 맨 위(키비주얼) → 각 섹션 시작(고정 탭 띠 69 아래) → … → 맨 아래.
    화면보다 긴 섹션(TOP 4~10 · 전체 랭킹)은 그 안에서 한 화면(창 높이 - 80)씩 넘김.
    트랙패드 관성은 한 동작으로 보고(휠이 0.2초 이상 멈춰야 다음 동작), LNB · 팝업 위 휠은 건드리지 않음.
    모바일(터치)은 기본 스크롤, 움직임 줄이기면 애니메이션 없이 바로 이동 */
@@ -5479,7 +5428,7 @@ document.addEventListener("click", function (e) {
       return Math.round(el.getBoundingClientRect().top + y0 - BAND);
     });
     var foot = page.querySelector(".footer");
-    var ends = starts.slice(1).concat([foot ? Math.round(foot.getBoundingClientRect().top + y0) : max]);
+    var ends = starts.slice(1).concat([foot ? Math.round(foot.getBoundingClientRect().top + y0) : max + window.innerHeight]);
     starts.forEach(function (s, i) {
       /* 섹션 끝까지 한 화면씩 — 마지막 조각은 섹션 끝이 화면 아래에 맞게 */
       for (var y = s; y < ends[i] - window.innerHeight + 40; y += step) out.push(y);
@@ -5516,7 +5465,8 @@ document.addEventListener("click", function (e) {
     })(t0);
   }
   function active() {
-    return mq.matches && !document.querySelector(".modal.is-open, .lnb.is-open, [aria-modal='true']:not([hidden])");
+    /* 닫힌 창(감싼 상자가 숨겨진 칭호 변경 창 등)은 세지 않게 실제로 보이는 것만 */
+    return mq.matches && !Array.prototype.some.call(document.querySelectorAll(".modal.is-open, .lnb.is-open, [aria-modal='true']:not([hidden])"), function (el) { return el.getClientRects().length > 0; });
   }
 
   main.addEventListener("wheel", function (e) {
@@ -5565,7 +5515,7 @@ document.addEventListener("click", function (e) {
   function mark() {
     var y = window.scrollY + window.innerHeight * 0.4, cur = 0;
     SECS.forEach(function (s, i) { if (secTop(s) <= y) cur = i; });
-    if (window.scrollY >= maxY() - 2) cur = SECS.length - 1; /* 맨 아래(푸터)는 마지막 점 */
+    if (window.scrollY >= maxY() - 2) cur = SECS.length - 1; /* 맨 아래는 마지막 점 */
     dots.forEach(function (d, i) {
       d.classList.toggle("is-active", i === cur);
       if (i === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");

@@ -155,14 +155,6 @@
           <button type="button" aria-pressed="false" data-me-lang="zh" lang="zh" aria-label="简体中文">简</button>
           <button type="button" aria-pressed="false" data-me-lang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁</button>
         </div>
-        <p class="me-pop__label" id="me-pop-hl">데모 · 홈 영상 노출 수</p>
-        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-hl">
-          <button type="button" aria-pressed="false" data-me-hl="0">0</button>
-          <button type="button" aria-pressed="false" data-me-hl="1">1</button>
-          <button type="button" aria-pressed="false" data-me-hl="2">2</button>
-          <button type="button" aria-pressed="false" data-me-hl="3">3</button>
-          <button type="button" aria-pressed="true" data-me-hl="5">5</button>
-        </div>
         <button class="me-pop__item me-pop__out" type="button" data-me-logout>로그아웃</button>
       </div>
 
@@ -375,779 +367,21 @@
     <!-- ===================== Main ===================== -->
     <main class="main">
 
-      <!-- 2depth 메뉴 -->
-      <div class="subnav" data-node-id="63998:5408">
-        <div class="subnav__title">
-          <a class="subnav__back" href="index.html" aria-label="홈으로">
-            <img src="assets/imgFrame.svg" width="20" height="20" alt="">
-          </a>
-          <h1>유튜브 라이브</h1>
-        </div>
-        <span class="subnav__sep">ㅣ</span>
+      <h1 class="live-h1">유튜브 라이브</h1>
+      <!-- 모바일 2뎁스 탭만 — PC 제목 줄은 없앰 (2026-12-31 사용자 요청) -->
+      <div class="subnav">
         <!-- 모바일 2뎁스 (66171:90080) — 라이브 방송: 펀네이션 라이브 · 유튜브 라이브 목록 페이지로 이동 -->
         <nav class="subnav__tabs subnav__tabs--mo" aria-label="라이브 종류">
           <a class="subnav__tab" href="fun-live.html">펀네이션 라이브</a>
           <a class="subnav__tab subnav__tab--active" href="live.html" aria-current="page">유튜브 라이브</a>
         </nav>
-        <div class="subnav__tabs subnav__tabs--pc">
-          <a class="subnav__tab subnav__tab--active" href="?tab=popular" data-live-tab="popular" aria-current="page">인기라이브</a>
-          <a class="subnav__tab" href="?tab=all" data-live-tab="all">전체라이브</a>
-        </div>
       </div>
 
       <div class="main__inner">
 
-        <!-- 라이브 섹션 -->
-        <section class="live-section live-section--page" data-live-view="popular" data-node-id="64112:22960">
+        <!-- 라이브 목록 — 개인 방송만 (2026-12-31 사용자 요청) -->
+        <section class="live-section live-section--page" data-node-id="64586:116868">
 
-          <!-- 64119:87533 -->
-          <div class="section-header section-header--sub">
-            <div class="section-header__title">
-              <h2>🔥 지금 라이브 중</h2>
-            </div>
-            <p class="section-header__desc">크리에이터의 라이브를 만나보세요.</p>
-          </div>
-
-          <!-- 정렬 칩 + 구분선 + 카테고리 칩 — 홈(65771:60812)과 같은 구성 -->
-          <div class="chip-bar">
-            <div class="sort" data-sort>
-              <button class="sort__btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-pop-yt-1">
-                <img src="assets/v2/sort-ascending.svg" width="16" height="16" alt=""><span data-sort-label>최신순</span>
-              </button>
-              <div class="sort__pop" id="sort-pop-yt-1" role="menu" aria-label="정렬" hidden>
-                <button class="sort__item" type="button" role="menuitemradio" aria-checked="false">랭킹순</button>
-                <button class="sort__item" type="button" role="menuitemradio" aria-checked="false">시청자순</button>
-                <button class="sort__item" type="button" role="menuitemradio" aria-checked="true">최신순</button>
-              </div>
-            </div>
-            <span class="chip-bar__divider" aria-hidden="true"></span>
-          <div class="chips" data-node-id="64112:22964">
-            <button type="button" class="is-active">전체 57</button>
-            <button type="button">인기</button>
-            <button type="button">액션</button>
-            <button type="button">어드벤처</button>
-            <button type="button">캐주얼</button>
-            <button type="button">인디</button>
-            <button type="button">멀티 플레이어</button>
-            <button type="button">레이싱</button>
-            <button type="button">RPG</button>
-            <button type="button">시뮬레이션</button>
-            <button type="button">스포츠</button>
-            <button type="button">전략</button>
-            <button type="button">광고</button>
-          </div>
-          </div>
-
-          <div class="card-rows card-rows--rich" data-node-id="64586:113396">
-            <div class="card-row" data-node-id="64586:114023">
-              <article class="card card--rich card--ad">
-                <div class="card__thumb">
-                  <img src="assets/home/top1-ad.png" alt="">
-                  <div class="ad-badge"><span>AD</span><img src="assets/home/ad-sep.svg" width="4" height="22" alt=""><button type="button" aria-label="광고 닫기"><img src="assets/home/ad-close.svg" width="14" height="14" alt=""></button></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/compuzone.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">컴퓨존이 추천하는 조립 PC 용도 · 가격대별 추천제공</p>
-                    <div>
-                      <p class="card__channel"><span>컴퓨존</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <a class="card__more" href="#">더 알아보기<img src="assets/home/chevron.svg" width="4" height="6" alt=""></a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/top2.jpg" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/chim.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">침펄풍 매력적인 악당 월드컵</p>
-                    <div>
-                      <p class="card__channel"><span>침착맨 원본 박물관</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>라이브방송</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#LIVE</li><li>#TALK</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk7.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/lol.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">🔴 FMC Season 5 Team Draft</p>
-                    <div>
-                      <p class="card__channel"><span>feviknight</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>FMC</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk8.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/vtuber-green.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">80% 모냐는 나쁘다.</p>
-                    <div>
-                      <p class="card__channel"><span>쎄랑</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>팀전</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>리그오브레전드</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="card-row" data-node-id="64586:113520">
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk1.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/lol.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">[앙스티보이즈 17회차] 일반 회차</p>
-                    <div>
-                      <p class="card__channel"><span>[앙엔터] 앙앙~진국 (Jinguk)</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>앙스티보이즈</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk2.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">857명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/default.svg" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">목격자K 나이트 워치</p>
-                    <div>
-                      <p class="card__channel"><span>목격자K</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>나이트워치</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk3.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/lol.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">[앙스티보이즈 22회차] 일반 회차</p>
-                    <div>
-                      <p class="card__channel"><span>[앙엔터] 앙앙~진국 (Jinguk)</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>앙스티보이즈</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb thumb--vertical">
-                  <img class="thumb__blur" src="assets/imgThumbnail3-v.png" alt="" aria-hidden="true"><img class="thumb__main" src="assets/imgThumbnail3-v.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/chatting.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">YC레이블 21회차, 팀전대결!</p>
-                    <div>
-                      <p class="card__channel"><span>YC레이블</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>팀전</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="card-row" data-node-id="64586:113689">
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk5.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/vtuber-white.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">🔴 WORLD CUP SEMIFINAL 🔴 WORLD CUP</p>
-                    <div>
-                      <p class="card__channel"><span>큰별TV</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>월드컵</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#버추얼</li><li>관전</li><li>스포츠</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk6.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">857명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/vtuber-purple.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">NEW리르💙마크 그냥 NEW리르💙마크 그냥</p>
-                    <div>
-                      <p class="card__channel"><span>리르</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>마인크래프트</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#게임</li><li>마인크래프트</li><li>NEW</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk7.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/lol.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">🔴 FMC Season 5 Team Draft</p>
-                    <div>
-                      <p class="card__channel"><span>feviknight</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>FMC</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk8.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/vtuber-green.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">80% 모냐는 나쁘다.</p>
-                    <div>
-                      <p class="card__channel"><span>쎄랑</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>팀전</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>리그오브레전드</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="card-row" data-node-id="64586:113853">
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/top5.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/bear.jpg" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">고멤마을 상점 제작</p>
-                    <div>
-                      <p class="card__channel"><span>우왁굳의 게임방송</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>마인크래프트</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/top6.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">857명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/bear.jpg" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">파산게임2 팀전 리턴즈</p>
-                    <div>
-                      <p class="card__channel"><span>우왁굳의 게임방송</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>파산게임2</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/top7.jpg" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/vtuber-blue.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">파이널판타지 리버스 데모 플레이</p>
-                    <div>
-                      <p class="card__channel"><span>견자희의 게임방송</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>파이널판타지7</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#LIVE</li><li>플스5</li><li>콘솔</li><li>데모</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/top8.jpg" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">20명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/pixel.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">오버로드 유니콘 엔딩까지</p>
-                    <div>
-                      <p class="card__channel"><span>양띵의 게임방송</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>오버로드 유니콘</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#LIVE</li><li>플스5</li><li>스위치</li><li>콘솔</li></ul>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="card-row" data-node-id="64586:114196">
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk1.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/lol.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">[앙스티보이즈 17회차] 일반 회차</p>
-                    <div>
-                      <p class="card__channel"><span>[앙엔터] 앙앙~진국 (Jinguk)</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>앙스티보이즈</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk2.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">857명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/default.svg" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">목격자K 나이트 워치</p>
-                    <div>
-                      <p class="card__channel"><span>목격자K</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>나이트워치</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb">
-                  <img src="assets/home/talk3.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/lol.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">[앙스티보이즈 22회차] 일반 회차</p>
-                    <div>
-                      <p class="card__channel"><span>[앙엔터] 앙앙~진국 (Jinguk)</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>앙스티보이즈</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--rich">
-                <div class="card__thumb thumb--vertical">
-                  <img class="thumb__blur" src="assets/imgThumbnail3-v.png" alt="" aria-hidden="true"><img class="thumb__main" src="assets/imgThumbnail3-v.png" alt="">
-                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
-                </div>
-                <div class="card__info">
-                  <img class="card__avatar" src="assets/home/avatar/chatting.png" width="40" height="40" alt="">
-                  <div class="card__text">
-                    <p class="card__title">YC레이블 21회차, 팀전대결!</p>
-                    <div>
-                      <p class="card__channel"><span>YC레이블</span><img src="assets/watch/v4/verified-16.svg" width="16" height="16" alt="인증"></p>
-                      <p class="card__sub"><span>팀전</span><span class="card__dot" aria-hidden="true"></span><span>2023.04.30</span></p>
-                    </div>
-                    <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="more-wrap" data-node-id="64586:114367">
-            <button class="more-btn" type="button">더 보기 (12/19) +</button>
-          </div>
-
-          <div class="section-header" data-node-id="64586:114371">
-            <h2>🔥 인기 영상</h2>
-          </div>
-
-          <div class="vod-grid vod-grid--rich" data-node-id="64586:114374">
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[리니지 클래식] 아스테어</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>크리에이터</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아이온2 950k검성 공식라방</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>푱비서</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop3.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">벨가나메 막차 출격 로스트아크</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>꽃집언니</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop4.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">유하준 라이브 중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>쫀지TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">스켈리, 맨유에 역제안 ㄷㄷ</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>맨가십</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#스포츠</li><li>축구</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아라우호 영입, 정말 좋은 선택...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>리버풀빅클럽이야</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">🔥날씨가 풀렸네요~시원한 ..</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>로씨의 디아블로</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb thumb--vertical"><img class="thumb__blur" src="assets/vod/thumb8-v.jpg" alt="" aria-hidden="true"><img class="thumb__main" src="assets/vod/thumb8-v.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">#장군고래 영업중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>장군이TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>먹방</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new4.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">좀비 잡는 날</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>하세</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[260811(화)/(LIVE)] 일주...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>스포츠클래식 Sport</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>마골</li></ul>
-            </article>
-          </div>
-
-          <div class="more-wrap" data-node-id="64586:114623">
-            <button class="more-btn" type="button">더 보기 (2/5) +</button>
-          </div>
-
-          <div class="section-header" data-node-id="64586:114627">
-            <h2>🔥 최신 영상</h2>
-          </div>
-
-          <div class="vod-grid vod-grid--rich" data-node-id="64586:114630">
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[리니지 클래식] 아스테어</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>크리에이터</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아이온2 950k검성 공식라방</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>푱비서</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop3.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">벨가나메 막차 출격 로스트아크</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>꽃집언니</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop4.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">유하준 라이브 중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>쫀지TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">스켈리, 맨유에 역제안 ㄷㄷ</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>맨가십</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#스포츠</li><li>축구</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아라우호 영입, 정말 좋은 선택...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>리버풀빅클럽이야</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">🔥날씨가 풀렸네요~시원한 ..</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>로씨의 디아블로</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb thumb--vertical"><img class="thumb__blur" src="assets/vod/thumb8-v.jpg" alt="" aria-hidden="true"><img class="thumb__main" src="assets/vod/thumb8-v.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">#장군고래 영업중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>장군이TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>먹방</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new4.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">좀비 잡는 날</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>하세</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[260811(화)/(LIVE)] 일주...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>스포츠클래식 Sport</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>마골</li></ul>
-            </article>
-          </div>
-
-          <div class="more-wrap" data-node-id="64586:114879">
-            <button class="more-btn" type="button">더 보기 (2/5) +</button>
-          </div>
-
-
-        </section>
-
-        <!-- 전체라이브 (64586:116579) — 서브탭 "전체라이브" 를 누르면 인기라이브 대신 표시 -->
-        <section class="live-section live-section--page" data-live-view="all" data-node-id="64586:116868" hidden>
-
-          <div class="section-header section-header--sub">
-            <div class="section-header__title">
-              <h2>🔥 전체 방송</h2>
-            </div>
-            <p class="section-header__desc">크리에이터의 라이브를 만나보세요.</p>
-          </div>
 
           <!-- 정렬 칩 + 구분선 + 카테고리 칩 — 홈(65771:60812)과 같은 구성 -->
           <div class="chip-bar">
@@ -1163,817 +397,957 @@
             </div>
             <span class="chip-bar__divider" aria-hidden="true"></span>
           <div class="chips" data-node-id="64586:116877">
-            <button type="button" class="is-active">시청자 높은 순</button>
-            <button type="button">시청자 낮은 순</button>
-            <button type="button">최근 방송 순</button>
+            <button type="button" class="is-active">전체</button>
+            <button type="button">인기</button>
+            <button type="button">LIVE</button>
+            <button type="button">엑셀</button>
+            <button type="button">토크</button>
+            <button type="button">버츄얼</button>
+            <button type="button">게임</button>
           </div>
           </div>
 
-          <div class="vod-grid vod-grid--rich" data-node-id="64586:118015">
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[리니지 클래식] 아스테어</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>크리에이터</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아이온2 950k검성 공식라방</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>푱비서</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop3.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">벨가나메 막차 출격 로스트아크</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>꽃집언니</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop4.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">유하준 라이브 중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>쫀지TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">스켈리, 맨유에 역제안 ㄷㄷ</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>맨가십</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#스포츠</li><li>축구</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아라우호 영입, 정말 좋은 선택...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>리버풀빅클럽이야</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">🔥날씨가 풀렸네요~시원한 ..</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>로씨의 디아블로</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb thumb--vertical"><img class="thumb__blur" src="assets/vod/thumb8-v.jpg" alt="" aria-hidden="true"><img class="thumb__main" src="assets/vod/thumb8-v.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">#장군고래 영업중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>장군이TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>먹방</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new4.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">좀비 잡는 날</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>하세</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[260811(화)/(LIVE)] 일주...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>스포츠클래식 Sport</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>마골</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[리니지 클래식] 아스테어</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>크리에이터</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아이온2 950k검성 공식라방</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>푱비서</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop3.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">벨가나메 막차 출격 로스트아크</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>꽃집언니</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop4.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">유하준 라이브 중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>쫀지TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">스켈리, 맨유에 역제안 ㄷㄷ</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>맨가십</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#스포츠</li><li>축구</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아라우호 영입, 정말 좋은 선택...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>리버풀빅클럽이야</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">🔥날씨가 풀렸네요~시원한 ..</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>로씨의 디아블로</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb thumb--vertical"><img class="thumb__blur" src="assets/vod/thumb8-v.jpg" alt="" aria-hidden="true"><img class="thumb__main" src="assets/vod/thumb8-v.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">#장군고래 영업중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>장군이TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>먹방</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new4.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">좀비 잡는 날</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>하세</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[260811(화)/(LIVE)] 일주...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>스포츠클래식 Sport</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>마골</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[리니지 클래식] 아스테어</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>크리에이터</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아이온2 950k검성 공식라방</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>푱비서</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop3.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">벨가나메 막차 출격 로스트아크</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>꽃집언니</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop4.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">유하준 라이브 중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>쫀지TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">스켈리, 맨유에 역제안 ㄷㄷ</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>맨가십</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#스포츠</li><li>축구</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아라우호 영입, 정말 좋은 선택...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>리버풀빅클럽이야</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">🔥날씨가 풀렸네요~시원한 ..</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>로씨의 디아블로</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb thumb--vertical"><img class="thumb__blur" src="assets/vod/thumb8-v.jpg" alt="" aria-hidden="true"><img class="thumb__main" src="assets/vod/thumb8-v.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">#장군고래 영업중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>장군이TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>먹방</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new4.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">좀비 잡는 날</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>하세</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[260811(화)/(LIVE)] 일주...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>스포츠클래식 Sport</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>마골</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[리니지 클래식] 아스테어</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>크리에이터</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아이온2 950k검성 공식라방</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>푱비서</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop3.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">벨가나메 막차 출격 로스트아크</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>꽃집언니</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop4.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">유하준 라이브 중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>쫀지TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">스켈리, 맨유에 역제안 ㄷㄷ</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>맨가십</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#스포츠</li><li>축구</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아라우호 영입, 정말 좋은 선택...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>리버풀빅클럽이야</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">🔥날씨가 풀렸네요~시원한 ..</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>로씨의 디아블로</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb thumb--vertical"><img class="thumb__blur" src="assets/vod/thumb8-v.jpg" alt="" aria-hidden="true"><img class="thumb__main" src="assets/vod/thumb8-v.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">#장군고래 영업중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>장군이TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>먹방</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new4.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">좀비 잡는 날</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>하세</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[260811(화)/(LIVE)] 일주...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>스포츠클래식 Sport</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>마골</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[리니지 클래식] 아스테어</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>크리에이터</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아이온2 950k검성 공식라방</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>푱비서</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop3.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">벨가나메 막차 출격 로스트아크</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>꽃집언니</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop4.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">유하준 라이브 중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>쫀지TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/pop5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">스켈리, 맨유에 역제안 ㄷㄷ</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>맨가십</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#스포츠</li><li>축구</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new1.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">아라우호 영입, 정말 좋은 선택...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>리버풀빅클럽이야</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#인디</li><li>팀플레이</li><li>서바이벌</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new2.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">🔥날씨가 풀렸네요~시원한 ..</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>로씨의 디아블로</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>아이온2</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb thumb--vertical"><img class="thumb__blur" src="assets/vod/thumb8-v.jpg" alt="" aria-hidden="true"><img class="thumb__main" src="assets/vod/thumb8-v.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">#장군고래 영업중</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>장군이TV</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>먹방</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new4.jpg" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">좀비 잡는 날</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>하세</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>로스트아크</li><li>어드벤처</li></ul>
-            </article>
-            <article class="vod-card vod-card--rich">
-              <div class="vod-card__thumb"><img src="assets/home/new5.png" alt=""></div>
-              <div class="vod-card__body">
-                <p class="vod-card__title">[260811(화)/(LIVE)] 일주...</p>
-                <div class="card__meta">
-                  <img src="assets/imgAvatar.svg" width="24" height="24" alt="">
-                  <span>스포츠클래식 Sport</span>
-                </div>
-                <div class="vod-card__history">
-                  <span class="vod-card__plays"><img src="assets/vod/view.svg" width="13" height="15" alt="">24,561회</span>
-                  <span class="vod-card__dot" aria-hidden="true"></span>
-                  <span>2개월 전</span>
-                </div>
-              </div>
-              <ul class="tags"><li>#게임</li><li>마골</li></ul>
-            </article>
+          <div class="card-rows card-rows--rich">
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a44.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-32.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">신청곡 받아요, 편하게 놀다 가세요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오또지</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b28.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">1,853명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-35.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">이터널 리턴 랭크 올리기</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>MS 이지희</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b65.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,310명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-42.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">명조 스토리 같이 밀어요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>파티온컴퍼니_하온</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b93.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">1,077명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-33.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">스텔라나이츠 첫 플레이!</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이나월드</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c61.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">329명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-40.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">리듬게임 올콤보 도전</p>
+                    <div class="card__line"><p class="card__channel"><span>해리라고해♥︎</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">종합게임</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c48.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">88명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-44.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">한밤의 마크 던전 탐험</p>
+                    <div class="card__line"><p class="card__channel"><span>무해한유해</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">마인크래프트</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a00.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-34.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">메이플 사냥하면서 수다 떨어요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이현호</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a08.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">857명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-41.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">마인크래프트 디즈니 월드 맵 탐방</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오직은가비</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a06.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">1,204명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-32.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">연말 분위기 가득 노래하고 놀기 🎄</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오또지</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b25.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">3,120명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-44.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">눈 오는 날, 따뜻한 수다방</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>무해한유해</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b89.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-35.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">좋은 사람들과 좋은 시간 💖</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>MS 이지희</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b07.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-42.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">하스스톤 전설 가는 길</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>파티온컴퍼니_하온</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a35.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-33.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">새해 엽서 깜짝 증정! 합동 방송</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이나월드</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b70.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">857명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-34.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">겨울밤에 어울리는 잔잔한 방송</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이현호</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a03.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-40.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">AI가 하는 스타크래프트 관전</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>해리라고해♥︎</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a43.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">20명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-41.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">메이플 코디 추천 받습니다</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오직은가비</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a18.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">654명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-44.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">롤 한타 이기는 법 알려드림</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>무해한유해</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a12.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">204명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-32.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">롤 증강 칼바람 신입 신고식</p>
+                    <div class="card__line"><p class="card__channel"><span>오또지</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">리그 오브 레전드</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c30.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">208명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-35.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">눈마을 첫 방송, 놀러 오세요!</p>
+                    <div class="card__line"><p class="card__channel"><span>MS 이지희</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">종합게임</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b82.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">97명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-42.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">마인크래프트 원정대 2일차</p>
+                    <div class="card__line"><p class="card__channel"><span>파티온컴퍼니_하온</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">마인크래프트</span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a04.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">156명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-33.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">항아리 게임 끝까지 올라가기</p>
+                    <div class="card__line"><p class="card__channel"><span>이나월드</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">종합게임</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b20.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">73명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-34.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">레이튼 교수와 수수께끼 풀기</p>
+                    <div class="card__line"><p class="card__channel"><span>이현호</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">종합게임</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c06.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">118명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-40.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">마을 산책하면서 수다 떨어요</p>
+                    <div class="card__line"><p class="card__channel"><span>해리라고해♥︎</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">종합게임</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a42.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">61명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-41.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">새 캐릭터 자기소개 시간</p>
+                    <div class="card__line"><p class="card__channel"><span>오직은가비</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c21.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">142명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-44.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">롤토체스 챌린저 도전기</p>
+                    <div class="card__line"><p class="card__channel"><span>무해한유해</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">리그 오브 레전드</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a02.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-32.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">좋은 아침! 모닝 토크 하고 가세요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오또지</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a15.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">857명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-35.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">모캡 생일파티, 다 같이 축하해요 🌹</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>MS 이지희</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a20.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-42.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">메이플 보스 레이드, 오늘은 꼭 깬다</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>파티온컴퍼니_하온</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b32.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-33.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">오버워치 경쟁전 달리는 날</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이나월드</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a17.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-34.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">이터널 리턴 처음으로 찍먹해보기</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이현호</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b21.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">2,051명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-40.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">크리스마스 끝나고 도란도란 토크</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>해리라고해♥︎</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a16.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">986명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-41.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">로스트아크 주간 레이드 같이 가요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오직은가비</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a29.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">742명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-44.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">종합 게임 하는 날, 추천 받아요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>무해한유해</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b93.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">431명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-32.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">스텔라나이츠 첫 플레이!</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오또지</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b89.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">792명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-35.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">좋은 사람들과 좋은 시간 💖</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>MS 이지희</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a12.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">110명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-42.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">롤 증강 칼바람 신입 신고식</p>
+                    <div class="card__line"><p class="card__channel"><span>파티온컴퍼니_하온</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">리그 오브 레전드</span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c21.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">88명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-33.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">롤토체스 챌린저 도전기</p>
+                    <div class="card__line"><p class="card__channel"><span>이나월드</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">리그 오브 레전드</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a16.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">401명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-34.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">로스트아크 주간 레이드 같이 가요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이현호</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c48.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">70명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-40.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">한밤의 마크 던전 탐험</p>
+                    <div class="card__line"><p class="card__channel"><span>해리라고해♥︎</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">마인크래프트</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a35.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">797명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-41.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">새해 엽서 깜짝 증정! 합동 방송</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오직은가비</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b82.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">75명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-44.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">마인크래프트 원정대 2일차</p>
+                    <div class="card__line"><p class="card__channel"><span>무해한유해</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">마인크래프트</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a15.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">358명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-32.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">모캡 생일파티, 다 같이 축하해요 🌹</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오또지</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a44.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">800명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-35.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">신청곡 받아요, 편하게 놀다 가세요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>MS 이지희</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a08.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">360명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-42.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">마인크래프트 디즈니 월드 맵 탐방</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>파티온컴퍼니_하온</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a03.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">802명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-33.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">AI가 하는 스타크래프트 관전</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이나월드</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b20.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">72명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-34.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">레이튼 교수와 수수께끼 풀기</p>
+                    <div class="card__line"><p class="card__channel"><span>이현호</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">종합게임</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b32.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">804명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-40.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">오버워치 경쟁전 달리는 날</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>해리라고해♥︎</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b65.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">901명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-41.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">명조 스토리 같이 밀어요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오직은가비</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b25.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">1,202명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-44.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">눈 오는 날, 따뜻한 수다방</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>무해한유해</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a18.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">290명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-32.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">롤 한타 이기는 법 알려드림</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오또지</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a42.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">72명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-35.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">새 캐릭터 자기소개 시간</p>
+                    <div class="card__line"><p class="card__channel"><span>MS 이지희</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b21.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">809명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-42.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">크리스마스 끝나고 도란도란 토크</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>파티온컴퍼니_하온</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c61.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">173명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-33.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">리듬게임 올콤보 도전</p>
+                    <div class="card__line"><p class="card__channel"><span>이나월드</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">종합게임</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b07.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">811명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-34.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">하스스톤 전설 가는 길</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>이현호</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/c30.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">130명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-40.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">눈마을 첫 방송, 놀러 오세요!</p>
+                    <div class="card__line"><p class="card__channel"><span>해리라고해♥︎</span></p><span class="card__dot" aria-hidden="true"></span><span class="card__cat">종합게임</span></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a02.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">813명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-41.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">좋은 아침! 모닝 토크 하고 가세요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오직은가비</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="card-row">
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a29.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">330명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-44.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">종합 게임 하는 날, 추천 받아요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>무해한유해</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/a00.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">815명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-32.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">메이플 사냥하면서 수다 떨어요</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>오또지</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b70.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">375명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-35.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">겨울밤에 어울리는 잔잔한 방송</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>MS 이지희</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">토크</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--rich">
+                <div class="card__thumb">
+                  <img src="assets/v2/home/live/b07.webp" width="880" height="495" loading="lazy" alt="">
+                  <div class="card__status"><span class="card__live">LIVE</span><span class="card__viewers">47명 시청</span></div>
+                </div>
+                <div class="card__info">
+                  <img class="card__avatar" src="assets/v2/home/avatar/ch-42.webp" width="40" height="40" loading="lazy" alt="">
+                  <div class="card__text">
+                    <p class="card__title">하스스톤 전설 가는 길</p>
+                    <div class="card__line">
+                      <p class="card__channel"><span>파티온컴퍼니_하온</span></p>
+                      <span class="card__dot" aria-hidden="true"></span><span class="card__cat">게임</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
 
           <div class="more-wrap" data-node-id="64586:118264">
-            <button class="more-btn" type="button">더 보기 (2/5) +</button>
+            <button class="more-btn" type="button">더 보기 (60/96) +</button>
           </div>
 
         </section>

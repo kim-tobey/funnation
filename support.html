@@ -155,14 +155,6 @@
           <button type="button" aria-pressed="false" data-me-lang="zh" lang="zh" aria-label="简体中文">简</button>
           <button type="button" aria-pressed="false" data-me-lang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁</button>
         </div>
-        <p class="me-pop__label" id="me-pop-hl">데모 · 홈 영상 노출 수</p>
-        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-hl">
-          <button type="button" aria-pressed="false" data-me-hl="0">0</button>
-          <button type="button" aria-pressed="false" data-me-hl="1">1</button>
-          <button type="button" aria-pressed="false" data-me-hl="2">2</button>
-          <button type="button" aria-pressed="false" data-me-hl="3">3</button>
-          <button type="button" aria-pressed="true" data-me-hl="5">5</button>
-        </div>
         <button class="me-pop__item me-pop__out" type="button" data-me-logout>로그아웃</button>
       </div>
 
@@ -375,14 +367,8 @@
     <!-- ===================== Main ===================== -->
     <main class="main">
       <!-- 고객지원 (2026-12-30, IA 기획서) — LNB 고객지원 메뉴의 서비스 소개 · 이벤트 · 고객센터를 모은 페이지 [구현 제안 · Figma 시안 없음] -->
-      <div class="subnav fav-subnav">
-        <div class="subnav__title">
-          <a class="subnav__back" href="index.html" aria-label="홈으로">
-            <img src="assets/imgFrame.svg" width="20" height="20" alt="">
-          </a>
-          <h1>고객지원</h1>
-        </div>
-      </div>
+      <!-- PC 제목 줄은 없앰 (2026-12-31 사용자 요청) — 제목은 읽기 프로그램용 -->
+      <h1 class="live-h1">고객지원</h1>
       <div class="main__inner support">
         <p class="support__desc">서비스 소개 · 이벤트 · 고객센터를 한곳에 모았어요.</p>
         <ul class="support__cards">

@@ -155,14 +155,6 @@
           <button type="button" aria-pressed="false" data-me-lang="zh" lang="zh" aria-label="简体中文">简</button>
           <button type="button" aria-pressed="false" data-me-lang="zh-Hant" lang="zh-Hant" aria-label="繁體中文">繁</button>
         </div>
-        <p class="me-pop__label" id="me-pop-hl">데모 · 홈 영상 노출 수</p>
-        <div class="me-pop__seg" role="group" aria-labelledby="me-pop-hl">
-          <button type="button" aria-pressed="false" data-me-hl="0">0</button>
-          <button type="button" aria-pressed="false" data-me-hl="1">1</button>
-          <button type="button" aria-pressed="false" data-me-hl="2">2</button>
-          <button type="button" aria-pressed="false" data-me-hl="3">3</button>
-          <button type="button" aria-pressed="true" data-me-hl="5">5</button>
-        </div>
         <button class="me-pop__item me-pop__out" type="button" data-me-logout>로그아웃</button>
       </div>
 
@@ -374,15 +366,8 @@
 
     <!-- ===================== Main ===================== -->
     <main class="main">
-      <!-- 2depth 메뉴 (PC 66390:73301) — "← 즐겨찾기" 제목만, 탭 없음. 모바일 시안엔 없어 숨김 -->
-      <div class="subnav fav-subnav" data-node-id="66390:73301">
-        <div class="subnav__title">
-          <a class="subnav__back" href="index.html" aria-label="홈으로">
-            <img src="assets/imgFrame.svg" width="20" height="20" alt="">
-          </a>
-          <h1>팔로우</h1>
-        </div>
-      </div>
+      <!-- PC 제목 줄은 없앰 (2026-12-31 사용자 요청) — 제목은 읽기 프로그램용 -->
+      <h1 class="live-h1">팔로우</h1>
 
       <!-- 즐겨찾기 (PC 66390:73186 · 모바일 66390:73412 · 모바일 관리 66390:73796 · PC 관리 팝업 66465:75940)
            즐겨찾기한 크리에이터 줄 → 구분선 → 라이브. 데이터는 서버 연동 전이라 시안 내용 그대로 -->
