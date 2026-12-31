@@ -18446,29 +18446,19 @@ button.subnav__tab {
 }
 [data-theme="light"] .quick-cards--slide .quick-card__text strong { color: var(--text-primary); }
 [data-theme="light"] .quick-cards--slide .quick-card__link { color: #2563eb; }
-/* 그림 칸 129×100(시안 69511:79004, 파일 3배 387×300) — 카드 높이 96 에 꽉 차게 124×96, 오른쪽 끝에 붙임(10% 그림은 시안처럼 오른쪽이 잘림).
-   카드가 좁으면 글자와 겹치지 않게 108 까지 줄어듦 (100cqw = 카드 폭 − 좌우 여백 44 − 선 1) */
+/* 그림 124×70(16:9, 새 3D 그림 · 위아래 약 15 남는 처음 크기 — 사용자 요청) — 카드 오른쪽 14(넘김 버튼과 안 닿게) · 세로 가운데. 카드가 약 316 보다 좁으면 글자와 겹치지 않게 108 까지 줄어듦
+   (100cqw = 카드 폭 − 좌우 여백 44 − 선 1) */
 .quick-cards--slide .quick-card { container-type: inline-size; }
 .quick-cards--slide .quick-card img.quick-card__img--v3 {
-  right: 0;
-  width: clamp(108px, calc(100cqw - 133px), 124px);
+  right: clamp(2px, calc(100cqw - 291px), 14px);
+  width: clamp(108px, calc(100cqw - 147px), 124px);
   height: auto;
-  aspect-ratio: 387 / 300;
+  aspect-ratio: 16 / 9;
   margin-top: 0;
-  transform-origin: right center;
 }
-/* 그림이 카드 높이를 꽉 채워 위가 잘리지 않게 마우스 올림 확대는 작게 */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .quick-cards--slide .quick-card:hover img.quick-card__img--v3,
-  .quick-cards--slide .quick-card:focus-visible img.quick-card__img--v3 { animation-name: quick-float-v3; transform: translateY(-50%) scale(1.03); }
-}
-@keyframes quick-float-v3 {
-  0%, 100% { transform: translateY(-50%) scale(1.03); }
-  50% { transform: translateY(calc(-50% - 3px)) scale(1.03); }
-}
-/* 그림 뒤 후광 — 그림 중심(카드 오른쪽에서 62)에 맞춤, 150 */
+/* 그림 뒤 후광 — 그림 중심(카드 오른쪽에서 76)에 맞춤, 150 */
 .quick-cards--slide .quick-card::before {
-  right: -13px;
+  right: 1px;
   width: 150px;
   height: 150px;
 }
