@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="17.1429" viewBox="0 0 24 17.1429" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_tw" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="18">
+<rect width="24" height="17.1429" rx="2" fill="white"/>
+</mask>
+<g mask="url(#mask0_tw)">
+<rect width="24" height="17.1429" fill="#F1361D"/>
+<rect width="12" height="8.57143" fill="#0A328C"/>
+<path d="M6.000 1.086L6.440 2.644L7.600 1.514L7.202 3.084L8.771 2.686L7.642 3.846L9.200 4.286L7.642 4.726L8.771 5.886L7.202 5.488L7.600 7.057L6.440 5.928L6.000 7.486L5.560 5.928L4.400 7.057L4.798 5.488L3.229 5.886L4.358 4.726L2.800 4.286L4.358 3.846L3.229 2.686L4.798 3.084L4.400 1.514L5.560 2.644Z" fill="white"/>
+<circle cx="6" cy="4.28571" r="1.7" fill="#0A328C"/>
+<circle cx="6" cy="4.28571" r="1.5" fill="white"/>
+</g>
+</svg>
