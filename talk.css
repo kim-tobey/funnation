@@ -753,3 +753,29 @@ body:has(.page--talk) .fab-auth { bottom: 112px; }
   .talk-nd__in { padding: 24px 16px 40px; }
   .talk-nd__acts .talk-btn { flex: 1; }
 }
+
+/* PC 대화방 바탕은 왼쪽 목록(BG 200)보다 한 단계 깊게 — 페이지 배경의 가장 어두운 색 (2026-12-31 사용자 요청). 라이트는 흰색 그대로 */
+@media (min-width: 768px) {
+  [data-theme="dark"] .talk-room { background: #07070d; }
+}
+
+/* 라이트 색 위계 (2026-12-31 사용자 요청 — 목록 흰색 · 대화 바탕 푸른 회색 · 받은 말풍선 흰색 · 고른 대화 연파랑, 메신저 공통 구성 참고).
+   이전엔 목록 · 이름 줄 · 입력칸 · 말풍선 · 고른 대화가 모두 거의 같은 옅은 회색이었음 */
+[data-theme="light"] .talk-list,
+[data-theme="light"] .talk-room__head,
+[data-theme="light"] .talk-input { background: #ffffff; }
+[data-theme="light"] .talk-room { background: var(--chip); } /* #e9edf4 */
+[data-theme="light"] .talk-row:hover,
+[data-theme="light"] .talk-nrow:hover { background: var(--color-bg-200); }
+[data-theme="light"] .talk-row[aria-current="true"],
+[data-theme="light"] .talk-nrow:has(.talk-nrow__main[aria-current="true"]),
+[data-theme="light"] .talk-nrow.is-picked { background: #e6efff; } /* Primary 를 흰색에 옅게 섞음 */
+[data-theme="light"] .talk-msg:not(.talk-msg--me) .talk-bubble { background: #ffffff; color: var(--color-text-strong); box-shadow: 0 1px 2px rgba(32, 41, 56, .08); }
+[data-theme="light"] .talk-msg.is-fail .talk-bubble { background: #ffffff; }
+/* 대화 바탕이 회색이라 그 위의 시간 · 날짜 · 안내 글자는 한 단계 진하게 */
+[data-theme="light"] .talk-date { background: #ffffff; color: var(--chip-text); }
+[data-theme="light"] .talk-msg__meta,
+[data-theme="light"] .talk-room .talk-empty,
+[data-theme="light"] .talk-room .talk-empty small { color: var(--chip-text); }
+/* 알림 상세는 읽는 글이라 흰 바탕 */
+[data-theme="light"] .talk-nd { background: #ffffff; }

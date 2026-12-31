@@ -14281,7 +14281,7 @@ button.subnav__tab {
   gap: 36px 20px;
 }
 .event-grid[hidden] { display: none; }
-/* 이벤트 카드 (66533:109770) — 그림 521×244 비율 · radius 16 → 본문 22 */
+/* 이벤트 카드 (66533:109770) — 그림 16:9 · radius 16 → 본문 22 */
 .event-card {
   display: flex;
   flex-direction: column;
@@ -14291,7 +14291,7 @@ button.subnav__tab {
 }
 .event-card__thumb {
   width: 100%;
-  aspect-ratio: 521.33 / 244;
+  aspect-ratio: 16 / 9; /* 시안 521×244 는 납작해 보여 16:9 로 (2026-12-31 사용자 요청) */
   overflow: hidden;
   border-radius: 16px;
   background: var(--color-bg-300);
@@ -20409,3 +20409,9 @@ button.subnav__tab {
   .page .subnav__tab:not(.subnav__tab--active):hover { background: var(--chip-alt); color: var(--text-strong); }
   .page .subnav__tab--active { background: var(--color-brand-primary); font-weight: 700; color: #fff; }
 }
+
+/* 프사 링 안쪽 띠 — 라이트에서는 검은색 대신 놓인 바탕색 (2026-12-31 사용자 요청). 다크는 #0E0E14 그대로 */
+[data-theme="light"] { --av-gap: #ffffff; }
+[data-theme="light"] .lnb .profile { --av-gap: var(--color-bg-400); }
+[data-theme="light"] .tpick__ring.is-on { --av-gap: #e6f0ff; }
+[data-theme="light"] :is(.crew-card, .ecmt__list) { --av-gap: var(--color-bg-300); }
