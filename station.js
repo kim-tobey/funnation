@@ -252,7 +252,7 @@ function newState(){
     alarm:{level:'off',live:true,replay:true,video:false,post:false,crew:false,push:true,email:false},
     overlay:true,station:initStation(),posts:buildPosts(),donations:[],donTotal:0,donCount:0,rankOv:'auto',msg:initMsg(),msgDemo:'',ldr:initLdr(),shell:'station',fn:{view:'fnhome',q:'',tab:'all',cid:null},play:null,viewers:1532,
     admin:{on:false,view:'title',last:'title',prevView:'home',dirty:false,draft:null,touched:new Set(),tried:false,nerr:0,sel:0,pv:'pc',fanTab:'fan',fanQ:'',fanRank:'all',mq:'',mres:null,mpick:null,sq:'',sres:null,spick:null,sfil:'전체',lgf:'전체',lgp:'전체'},
-    ui:{rkTab:'don',rkPer:'all',rkSize:'s',plSize:'l',bigPer:'all',bigPage:1,shIdx:0,cal:{y:2026,m:10,sel:'2026.11.06'},sigPrice:'전체',rkSub:'donate',rkN:10,introOpen:false,sigSort:'rec',shSort:'new',rank:'all',vidSort:'new',vidCat:'전체',vidMore:false,sigCat:'전체',repCat:'전체',subSort:'dur',subTier:'전체',crewF:'all',hotQ:'',board:{},mbi:0}};
+    ui:{rkTab:'don',rkPer:'all',rkSize:'s',plSize:'s',bigPer:'all',bigPage:1,shIdx:0,cal:{y:2026,m:10,sel:'2026.11.06'},sigPrice:'전체',rkSub:'donate',rkN:10,introOpen:false,sigSort:'rec',shSort:'new',rank:'all',vidSort:'new',vidCat:'전체',vidMore:false,sigCat:'전체',repCat:'전체',subSort:'dur',subTier:'전체',crewF:'all',hotQ:'',board:{},mbi:0}};
 }
 let S=newState();
 const TABS=[['home','홈','T-01'],['replay','다시보기','T-06'],['crew','크루원','T-02'],['signature','시그니처','T-04'],['ranker','랭커','T-05']];
@@ -4108,7 +4108,7 @@ function aboutView(){
 }
 {const __rvSA=renderView;renderView=function(){if(S.view==='schedule'){$('#view').innerHTML=scheduleView();return}if(S.view==='about'){$('#view').innerHTML=aboutView();return}__rvSA()};}
 
-/* ===== 홈 생방송 작게 보기 / 크게 보기 (2026-12-28 사용자 요청, SOOP 방송국 참고) — 크게 : 지금 플레이어 + 후원자 순위(기본)
+/* ===== 홈 생방송 작게 보기 / 크게 보기 (2026-12-28 사용자 요청, SOOP 방송국 참고) — 크게 : 지금 플레이어 + 후원자 순위. 기본은 작게 (2026-12-31 사용자 요청)
    작게 : 상단 배너 오른쪽 아래에 생방송 영상 카드만, 홈의 플레이어 자리는 없앰. 모바일은 배너가 낮아 플레이어 자리에 한 줄로 [구현 제안]
    방송 중이 아니면 토글 없이 기존 안내 화면 그대로 */
 function plSizeHTML(){return `<div class="pl-size" role="group" aria-label="생방송 보기 크기">${[['s','작게 보기'],['l','크게 보기']].map(([v,t])=>`<button class="chip${S.ui.plSize===v?' act':''}" data-act="plSize" data-arg="${v}" aria-pressed="${S.ui.plSize===v}">${t}</button>`).join('')}</div>`}

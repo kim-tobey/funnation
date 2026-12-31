@@ -259,7 +259,7 @@
   white-space: nowrap;
 }
 .talk-btn--pri { background: var(--color-brand-primary); color: #fff; }
-.talk-btn--pri:hover { background: var(--color-interaction-hovered, #3569d1); }
+.talk-btn--pri:hover { background: var(--color-interaction-hovered); }
 .talk-btn--sec { background: var(--color-bg-cancel, #2a2d3f); color: var(--color-text-normal); } /* BG Cancel */
 .talk-btn--danger { background: #cd0c0c; color: #fff; }
 .talk-btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
@@ -421,7 +421,7 @@ a.talk-room__who:hover .talk-room__name b span { text-decoration: underline; tex
   font-weight: 700;
   color: #fff;
 }
-.talk-send:hover:not(:disabled) { background: var(--color-interaction-hovered, #3569d1); }
+.talk-send:hover:not(:disabled) { background: var(--color-interaction-hovered); }
 .talk-send:disabled { background: var(--color-bg-cancel, #2a2d3f); color: var(--color-text-depth-500); cursor: default; }
 
 /* 더보기 메뉴 */

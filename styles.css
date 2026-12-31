@@ -34,7 +34,10 @@
   --color-text-depth-400: #7c8594;
   --color-text-depth-500: #515e71;
   --color-border-200: #262838;
+  /* 선택 칸 · 스튜디오 · 팝업 버튼 그라데이션 (LNB 선택 칸 기준) */
+  --grad-active: linear-gradient(90deg, #4864ff 0%, #4466ff 23%, #3c8dff 75%, #418aff 100%);
   --color-interaction-hovered: #3569d1;
+  --color-interaction-pressed: #2c5dbb;
   --color-sys-error: #cd0c0c;
 
   /* 주요 버튼 배경 — 로그인 제출 · 회원가입 다음/시작하기 (334:78939 btn_login 64283:11541, Button/Default 64493:21573).
@@ -145,7 +148,15 @@
    ------------------------------------------------------------ */
 [data-theme="light"] {
   /* 라이트 색상표 [구현 제안 · v2.0 라이트 Figma 미확정] — 다크 Semantic 토큰과 같은 역할에 1:1 대응.
-     브랜드 Primary(#4a92ff)는 테마 공통이라 다시 지정하지 않음 */
+     브랜드 Primary 는 흰 바탕에서 흐려 보여 더 진한 파랑으로 (2026-12-31 사용자 요청, 버튼 · 칩 · 배지 바탕. 글자는 --brand-text #2563eb) */
+  --color-brand-primary: #2970ff;        /* 다크 #4a92ff */
+  --color-interaction-hovered: #1d5be0;  /* 다크 #3569d1 */
+  --color-interaction-pressed: #184cbf;  /* 다크 #2c5dbb */
+  --azure: #2970ff;                      /* 다크 #4782ff */
+  --azure-active: #1f74ff;               /* 다크 #3c8cff */
+  --grad-active: linear-gradient(90deg, #2f52ff 0%, #2b55ff 23%, #1f74ff 75%, #2979ff 100%);
+  --btn-primary-bg: linear-gradient(95deg, #2f55ff 0%, #2d52ff 12%, #2860ff 30%, #2270ff 50%, #1f7aff 70%, #247dff 100%);
+  --btn-primary-bg-hover: linear-gradient(95deg, #2448e0 0%, #2246e0 12%, #1e53e0 30%, #1a61e0 50%, #186ae0 70%, #1c6de0 100%);
   --color-bg-100: #ffffff;          /* 다크 #0e0e14 — GNB */
   --color-bg-200: #f4f6fa;          /* 다크 #12131a — LNB */
   --color-bg-300: #f7f9fc;          /* 다크 #191b24 — 카드 · 팝업 (2026-12-31) */
@@ -574,7 +585,7 @@ ul {
 .me-pop__label { margin: 0; padding: 8px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--color-text-depth-300); }
 .me-pop__seg { display: flex; gap: 6px; padding: 0 8px 8px; }
 .me-pop__seg button { flex: 1 1 0; min-width: 0; padding: 0; height: 32px; border-radius: 8px; background: var(--me-hover); font-size: 13px; font-weight: 600; color: var(--color-text-depth-300); }
-.me-pop__seg button[aria-pressed="true"] { background: #4a92ff; color: #fff; }
+.me-pop__seg button[aria-pressed="true"] { background: var(--color-brand-primary); color: #fff; }
 .me-pop__out { position: relative; margin-top: 9px; color: var(--red-text); }
 .me-pop__out::before { content: ""; position: absolute; right: 0; bottom: calc(100% + 4px); left: 0; height: 1px; background: var(--me-line); }
 [data-theme="light"] .me-pop__out { color: #cd0c0c; }
@@ -696,7 +707,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   height: 40px;
   border: 0;
   border-radius: 28px;
-  background: var(--azure-active) linear-gradient(90deg, #4864ff 0%, #4466ff 23%, #3c8dff 75%, #418aff 100%);
+  background: var(--azure-active) var(--grad-active);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.14px;
@@ -778,8 +789,8 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 /* 포커스 (64299:157625) — 2px 파란 테두리, 돋보기는 왼쪽, 글자는 39px부터.
    테두리는 1px 그대로 두고 안쪽 그림자로 2px을 만들어 글자·아이콘이 밀리지 않게 */
 .nav-search.is-open {
-  border-color: #4a92ff;
-  box-shadow: inset 0 0 0 1px #4a92ff;
+  border-color: var(--color-brand-primary);
+  box-shadow: inset 0 0 0 1px var(--color-brand-primary);
 }
 .nav-search.is-open .nav-search__input {
   padding: 0 38px 0 38px;
@@ -903,7 +914,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 .nav-search__head button {
   font: inherit;
   font-weight: 500;
-  color: #4a92ff;
+  color: var(--color-brand-primary);
 }
 .nav-search__list {
   display: flex;
@@ -1190,9 +1201,9 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   justify-content: center;
   height: 36px;
   padding: 10px 13px;
-  border: 1px solid #4782ff;
+  border: 1px solid var(--azure);
   border-radius: 8px;
-  background: #4782ff;
+  background: var(--azure);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.13px;
@@ -1340,13 +1351,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   border-radius: 8px;
   /* 좌(보라) → 우(시안) 미세 그라디언트 — Figma 의 LNB-list 오버레이 근사 */
   background: var(--azure-active);
-  background-image: linear-gradient(
-    90deg,
-    #4864ff 0%,
-    #4466ff 23%,
-    #3c8dff 75%,
-    #418aff 100%
-  );
+  background-image: var(--grad-active);
   font-weight: 600;
   padding-right: 8px;
   /* 배경이 양 테마 모두 파란색 → 글자는 테마와 무관하게 고정 */
@@ -2555,7 +2560,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   font-size: 12px;
   font-weight: 700;
   line-height: normal;
-  color: #4782ff;
+  color: var(--azure);
 }
 
 /* 홈 라이브 카드 — Card / Video Thumbnail (69591:7328): 썸네일 16:9 · 모서리 10, 정보는 제목 → 2 → 채널 · 카테고리 한 줄.
@@ -2665,7 +2670,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 .more-all:hover { background: rgba(145, 150, 161, 0.14); color: var(--brand-text); }
-.more-all:active { color: var(--color-interaction-pressed, #2c5dbb); }
+.more-all:active { color: var(--color-interaction-pressed); }
 .more-all:focus-visible { outline: 2px solid var(--color-interaction-focus, #81b3ff); outline-offset: 2px; }
 [data-theme="light"] .more-all { color: #515e71; }
 [data-theme="light"] .more-all:hover { color: #2563eb; }
@@ -3025,7 +3030,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 [data-lnb="mini"] .lnb__item--active {
   margin: 6px 0;
   padding: 12px;
-  background: #4782ff;
+  background: var(--azure);
 }
 /* 펀네이션 라이브 상세(fun-watch.html, data-sub="fun-watch") — 영상 상세 중 이 페이지만 PC 에서 접힌 LNB 70 이 늘 보이고,
    햄버거를 누르면 펼친 LNB 260 이 본문 위로 겹쳐 열림 (2026-11-23 사용자 요청). 유튜브 라이브(watch.html)는 그대로 숨김 */
@@ -3523,7 +3528,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 @media (hover: hover) {
   .card:not(.card--ad):hover .card__thumb,
   .vod-card:hover .vod-card__thumb {
-    box-shadow: 0 0 0 2px #4a92ff, 0 10px 24px -8px rgba(74, 146, 255, 0.45);
+    box-shadow: 0 0 0 2px var(--color-brand-primary), 0 10px 24px -8px rgba(74, 146, 255, 0.45);
   }
   .card:not(.card--ad):hover .card__thumb > img,
   .vod-card:hover .vod-card__thumb img {
@@ -3594,7 +3599,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 :root {
   --login-field-border: #343434;
   --login-label: #a0a0a0;
-  --login-label-active: #4a92ff;
+  --login-label-active: var(--color-brand-primary);
   --login-placeholder: #818181;
   --login-value: #e0e0e0;
   --login-caret: #fefefe;
@@ -3605,7 +3610,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 [data-theme="light"] {
   --login-field-border: #d9e0ea;
   --login-label: #687385;
-  --login-label-active: #4a92ff;
+  --login-label-active: var(--color-brand-primary);
   --login-placeholder: #8a93a6;
   --login-value: #202938;
   --login-caret: #202938;
@@ -3715,7 +3720,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .field:focus-within .field__outline {
-  border-color: #4a92ff;
+  border-color: var(--color-brand-primary);
 }
 .field:focus-within .field__outline legend,
 .login__form.is-error .field--pw .field__outline legend {
@@ -3780,7 +3785,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   color: #cd0c0c;
 }
 .field__hint {
-  color: #4a92ff;
+  color: var(--color-brand-primary);
 }
 .field__hint img,
 .field__msg img {
@@ -4643,7 +4648,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 :root {
   --sv-placeholder: #e0e0e0;
   --sv-label: #bbb;
-  --sv-action: #4a92ff;
+  --sv-action: var(--color-brand-primary);
   --sv-term: #bbb;
   --notice-date: #848484;
   --notice-text: #fff;
@@ -4653,7 +4658,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 [data-theme="light"] {
   --sv-placeholder: #687385;
   --sv-label: #687385;
-  --sv-action: #4a92ff;
+  --sv-action: var(--color-brand-primary);
   --sv-term: #515e71;
   --notice-date: #8a93a6;
   --notice-text: #202938;
@@ -4933,7 +4938,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
     height: 100%;
     padding: 0 39px 0 19px;
     transition: padding-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    border: 2px solid #4a92ff;
+    border: 2px solid var(--color-brand-primary);
     border-radius: 99px;
     background: var(--search-bg);
     font: inherit;
@@ -5104,7 +5109,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 :root {
   --su-head: #fff;
   --su-desc: #a0a0a0;
-  --su-primary: #4a92ff;
+  --su-primary: var(--color-brand-primary);
   --su-primary-text: #fefefe;
   --su-btn-bg: #202224;
   --su-btn-text: #bbb;
@@ -5121,7 +5126,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   --su-label: #fff;
   --su-required: #cd0c0c;
   --su-error: #ff5b5b;
-  --su-ok: #4a92ff;
+  --su-ok: var(--color-brand-primary);
   --su-done-desc: #bbb;
   --su-step-off: #848484;
   --su-step-off-ring: #cdd1d5;
@@ -5833,8 +5838,8 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   /* 테두리 (64617:31107 stroke · 시안 픽셀 기준) */
   --w-bar-line: #272727;     /* "주요 채팅" 바 아래 2px */
   --w-notice-bg: #3e3e3e;
-  --w-active: #4a92ff;
-  --w-amount: #4a92ff;
+  --w-active: var(--color-brand-primary);
+  --w-amount: var(--color-brand-primary);
   /* 후원 시트 (64822:112729) — 바탕 · 금액 칸 · 금액 칩 */
   --w-sheet-bg: #101010;
   --w-amount-bg: #101010;
@@ -7284,7 +7289,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 }
 .card__thumb.is-link:focus-visible,
 .vod-card__thumb.is-link:focus-visible {
-  outline: 2px solid #4a92ff;
+  outline: 2px solid var(--color-brand-primary);
   outline-offset: 2px;
 }
 /* 후원 패널 · 펀네이션 라이브 채팅 스크롤바 — 기본 회색 막대 대신 6px 둥근 막대, 바탕 투명.
@@ -7437,7 +7442,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   padding: 6px 20px;
   border-radius: 8px;
   background: var(--color-brand-primary);
-  background-image: linear-gradient(90deg, #4864ff 0%, #4466ff 23%, #3c8dff 75%, #418aff 100%);
+  background-image: var(--grad-active);
   font-size: 15px;
   font-weight: 600;
   line-height: 13.235px;
@@ -8712,7 +8717,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 .fstreamer__follow {
   width: 97px;
   padding: 14px 0;
-  background: #4782ff;
+  background: var(--azure);
   color: #fff;
 }
 .fstreamer__donate {
@@ -11317,6 +11322,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 }
 /* [구현 제안] 시안은 다크만 있음 — 밝은 테마에서도 이 페이지는 다크 색상표를 유지 */
 [data-theme="light"] .about {
+  --color-brand-primary: #4a92ff; --color-interaction-hovered: #3569d1; --color-interaction-pressed: #2c5dbb; --azure: #4782ff;
   --brand-text: #4a92ff;
   --color-bg-100: #0e0e14;
   --color-bg-200: #12131a;
@@ -12452,7 +12458,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   cursor: default;
 }
 .st-btn--primary { background: var(--color-brand-primary); color: #fff; }
-.st-btn--primary:not(:disabled):hover { background: #3569d1; }
+.st-btn--primary:not(:disabled):hover { background: var(--color-interaction-hovered); }
 .st-btn--danger { background: var(--st-error); color: #fff; }
 .st-btn--outline {
   height: 36px;
@@ -12873,7 +12879,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   text-decoration: none;
   cursor: pointer;
 }
-.st-modal__btn--primary { background: #4a92ff; color: #fff; }
+.st-modal__btn--primary { background: var(--color-brand-primary); color: #fff; }
 .st-modal__btn--danger { background: #cd0c0c; color: #fff; }
 
 /* ---------- 바닥 시트 (모바일) ---------- */
@@ -12941,7 +12947,7 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
   color: var(--color-text-normal);
   cursor: pointer;
 }
-.st-sheet__btn--primary { background: #4a92ff; color: #fff; }
+.st-sheet__btn--primary { background: var(--color-brand-primary); color: #fff; }
 .st-seg {
   display: flex;
   gap: 4px;
@@ -14245,7 +14251,7 @@ button.subnav__tab {
   color: #fff;
 }
 .event-hero__cta:hover {
-  background: #3569d1; /* Interaction Hovered */
+  background: var(--color-interaction-hovered); /* Interaction Hovered */
 }
 
 /* 2027 새해 첫 응원 배너 — 가로 썸네일 그림을 오른쪽에 맞추고 왼쪽 끝만 바탕으로 흐림 */
@@ -14698,8 +14704,8 @@ button.subnav__tab {
 @container (min-width: 1340px) {
   .ecmt-fab { bottom: 30px; }
 }
-.ecmt-fab button:hover { background: #3569d1; }
-.ecmt-fab button:active { background: #2c5dbb; }
+.ecmt-fab button:hover { background: var(--color-interaction-hovered); }
+.ecmt-fab button:active { background: var(--color-interaction-pressed); }
 .ecmt-fab button:focus-visible { outline: 2px solid #81b3ff; outline-offset: 2px; }
 
 /* 응원 댓글 — 이벤트 그림과 같은 폭 704, 그림 → 40. SOOP 시네티 이벤트 댓글 구성을 DS 부품으로 [구현 제안] */
@@ -14812,7 +14818,7 @@ button.subnav__tab {
   font-weight: 700;
   color: #fff;
 }
-.ecmt__go:hover { background: #3569d1; }
+.ecmt__go:hover { background: var(--color-interaction-hovered); }
 .ecmt__go[aria-disabled="true"] {
   background: var(--color-bg-cancel);
   color: var(--color-text-depth-500);
@@ -16545,7 +16551,7 @@ button.subnav__tab {
   line-height: 1.5;
   color: var(--color-text-strong);
 }
-.fopt__name button:hover { background: var(--color-interaction-hovered, #3569d1); }
+.fopt__name button:hover { background: var(--color-interaction-hovered); }
 .fopt__msg { margin: 4px 0 0; font-size: 11px; font-weight: 500; line-height: 1.5; color: var(--brand-text); }
 .fopt__msg.is-error { color: var(--red-text); }
 .fopt__chips { display: flex; gap: 4px; }
@@ -18604,7 +18610,7 @@ button.subnav__tab {
   padding: 0 20px 0 24px; /* 화살표 쪽 안쪽 여백 보정 */
   border-radius: 8px;
   /* LNB 선택 칸과 같은 좌(보라) → 우(시안) 그라데이션 */
-  background: var(--azure-active) linear-gradient(90deg, #4864ff 0%, #4466ff 23%, #3c8dff 75%, #418aff 100%);
+  background: var(--azure-active) var(--grad-active);
   color: #ffffff;
   font-size: 14px;
   line-height: 1;
@@ -20058,7 +20064,7 @@ button.subnav__tab {
 .profile__title:empty, .me-pop__who small[hidden] { display: none; }
 .profile__title img { width: auto; height: 20px; }
 .profile__bar { height: 4px; margin-top: 12px; border-radius: 9999px; background: var(--color-border-400); overflow: hidden; }
-.profile__bar span { display: block; height: 100%; border-radius: inherit; background: #4a92ff; }
+.profile__bar span { display: block; height: 100%; border-radius: inherit; background: var(--color-brand-primary); }
 .profile__next {
   display: flex;
   justify-content: space-between;
@@ -20275,7 +20281,7 @@ button.subnav__tab {
 @media (hover: hover) {
   .tpick__x:hover { background: var(--tp-soft); }
   .tpick__row:not(.is-on):hover, .tpick__ring:not(.is-on):hover { background: rgba(124, 133, 148, 0.12); }
-  .tpick__foot .is-primary:hover { background: #3569d1; }
+  .tpick__foot .is-primary:hover { background: var(--color-interaction-hovered); }
 }
 @media (max-width: 767px) {
   .tpick { inset: 0 !important; z-index: 200; display: flex; align-items: flex-end; background: rgba(0, 0, 0, 0.65); }
@@ -20340,7 +20346,7 @@ button.subnav__tab {
 /* ============================================================
    라이트 테마 보정 (2026-12-31) [구현 제안] — 배지 · 채팅 · 파란 버튼 글자
    ============================================================ */
-[data-theme="light"] .hof { --brand-text: #4a92ff; --red-text: #ff6363; }
+[data-theme="light"] .hof { --color-brand-primary: #4a92ff; --color-interaction-hovered: #3569d1; --color-interaction-pressed: #2c5dbb; --azure: #4782ff; --brand-text: #4a92ff; --red-text: #ff6363; }
 [data-theme="light"] :is(.cash__charge, .more-btn, .fav-card__badge) { color: #fff; }
 [data-theme="light"] .fwatch .wdesc__meta { color: var(--color-text-strong); }
 [data-theme="light"] .wdesc__body { color: var(--color-text-depth-300); }
