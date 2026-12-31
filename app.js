@@ -53,7 +53,7 @@
   apply(forced === "light" || forced === "dark" ? forced
         : saved === "light" ? "light" : "dark");
 
-  // LNB 스위치는 2026-12-30 에 뺌 — 내 정보 메뉴의 화면 테마가 부름
+  // LNB 스위치(#theme-toggle)는 로그아웃 상태에만 있음(2026-12-31) — 로그인은 내 정보 메뉴의 화면 테마가 부름
   window.FunThemeToggle = function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
     try { localStorage.setItem(KEY, next); } catch (e) {}

@@ -111,8 +111,8 @@
   --nav-search-panel-border: #1e1e30;
   --nav-search-panel-bg: rgba(21, 23, 36, 0.9);
   --nav-search-term-icon-bg: #515151;
-  --toggle-track: #999999;
-  --toggle-knob: #dfe2ea;
+  --toggle-track: var(--color-border-300);
+  --toggle-knob: #fff;
   --live: #ff0015;
   --orange: #f96217;
   --yellow: #ffd230;
