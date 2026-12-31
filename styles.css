@@ -1,6 +1,6 @@
-/* 기본 UI 서체 — 2026-12-09 사용자 결정으로 Pretendard → 스포카 한 산스 Neo(100 · 300 · 400 · 500 · 700).
-   SemiBold 600 은 700, ExtraBold · Black(800 · 900)도 700 으로 보임. 그래픽 서체(S-Core Dream · 산돌)는 그대로 */
-@import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@v3.3.0/css/SpoqaHanSansNeo.css");
+/* 기본 UI 서체 = Pretendard — 2026-12-31 사용자 결정으로 스포카 한 산스 Neo(12-09 ~ 12-31)에서 되돌림.
+   그래픽 서체(S-Core Dream · 산돌)는 그대로 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 
 /* ============================================================
    FUNNATION — 전체 방송 (Figma 63998:5230)
@@ -122,10 +122,10 @@
   --chip-alt: #2a3340;
   --chip-text: #dadee8;
 
-  --font-base: "Spoqa Han Sans Neo", -apple-system,
+  --font-base: "Pretendard", "Pretendard Variable", -apple-system,
     BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   /* 산돌구름 설치 폰트 — 패밀리명이 한글이라 한글명으로 지정해야 매칭됨.
-     미설치 환경에서는 기본 서체(스포카 한 산스 Neo)로 폴백 */
+     미설치 환경에서는 Pretendard 로 폴백 */
   /* 격동굴림 — 띠 광고 문구. 산돌구름 웹폰트(HTML head, 등록 도메인에서만 로드)를 먼저, 로컬은 설치 폰트(한글명)로 */
   --font-display: "Sandoll Gyeokdonggulim", "Sandoll 격동굴림", var(--font-base);
   /* 에스코어 드림 7 ExtraBold(시안: 네모니2 · G마켓 산스) — 섹션 제목 · 후원 패널 제목 · 퀵 카드 제목 (font-weight: 700 과 함께 사용) */
@@ -1458,19 +1458,6 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 [aria-checked="true"] .toggle__knob {
   background: #fff;
   transform: translateX(20px);
-}
-
-/* 카카오 배너 */
-.kakao-banner {
-  display: block;
-  width: 100%;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.kakao-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* ------------------------------------------------------------
@@ -2994,8 +2981,6 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 [data-lnb="mini"] .lnb__btn-row,
 [data-lnb="mini"] .grade,
 [data-lnb="mini"] .cash,
-[data-lnb="mini"] .lnb__start,
-[data-lnb="mini"] .kakao-banner,
 [data-lnb="mini"] .lnb__caption,
 [data-lnb="mini"] .lnb__rule.auth-in,
 [data-lnb="mini"] .lnb__ext,
@@ -3203,13 +3188,6 @@ html:has(.me-pop:not([hidden])) iframe { pointer-events: none; }
 /* 라이트 모드에선 로그인 버튼 그림자 없음 */
 [data-theme="light"] .login-btn {
   box-shadow: none;
-}
-
-/* LNB — 방송 시작하기 (63998:4842) — 안쪽은 채우지 않고 LNB 바탕 그대로 (64112:13198) */
-.lnb__start {
-  flex: none;
-  width: 100%;
-  --btn-face: var(--bg-lnb);
 }
 
 /* LNB — 추천 크리에이터 (63998:4967) */
@@ -18402,7 +18380,7 @@ button.subnav__tab {
    카드는 사이 없이 한 띠(모서리 12 · BG 400) + 1px 구분선(사용자 요청), 한 화면 장수는 씨미 기준(2026-12-29) 화면 1921 이상 5(2026-12-30 사용자 요청) · 1600 이상 4 · 1024 이상 3 · 그 아래 2 — JS 가 --qc-per,
    5초마다 한 장씩 0.4초 cubic-bezier(0.22, 0.61, 0.36, 1), 끝나면 앞 카드 복제본으로 이어져 끊김 없이 돎,
    마우스 · 포커스 중엔 멈추고 양끝에 넘김 화살표.
-   글자는 씨미 크기 — 제목 14/21 · 설명 Medium 13/19.5 한 줄 · 링크 13/19.5, 줄 사이 0. 제목만 S-Core Dream 16, 나머지는 기본 서체(스포카)라
+   글자는 씨미 크기 — 제목 14/21 · 설명 Medium 13/19.5 한 줄 · 링크 13/19.5, 줄 사이 0. 제목만 S-Core Dream 16, 나머지는 기본 서체라
    씨미 SemiBold 600 은 Bold 700 으로. 색: 제목 Strong · 설명 Depth 300(씨미 #AAB0B6 에 가까운 DS) · 링크 Primary(이전 시안 #9B8CFF) */
 .quick-cards--slide {
   --qc-per: 4;

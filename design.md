@@ -178,7 +178,7 @@ Display와 일부 Headline에는 별도 서체가 사용된다.
 
 fallback 상태를 최종 구현이라고 판단하지 않는다.
 
-## 2026-12-09 기본 UI 서체 → 스포카 한 산스 Neo
+## 2026-12-09 기본 UI 서체 → 스포카 한 산스 Neo (폐기 — 2026-12-31 Pretendard 로 되돌림)
 
 사용자 결정: **Pretendard 를 스포카 한 산스 Neo(Spoqa Han Sans Neo) 로 바꿈 — 그래픽 서체(S-Core Dream · Sandoll Mapssi · Sandoll Gyeokdonggulim)는 그대로.** styles.css 맨 위 import(jsDelivr `spoqa/spoqa-han-sans@v3.3.0`) · `--font-base`. 이 문서의 "Pretendard"는 코드에서 스포카로 읽는다(Figma 시안 글꼴은 아직 Pretendard).
 
@@ -937,6 +937,9 @@ letter-spacing: -0.01em
 - 같은 날 사용자 요청: **LNB 이벤트 다시 추가**(명예의 전당 바로 아래, 전체 페이지) — 들어가는 길은 두 가지: LNB 이벤트 · 고객지원의 이벤트 카드. 이벤트 목록 · 상세에서는 LNB 이벤트가 선택됨. 위의 "LNB 이벤트 메뉴 삭제"는 이걸로 바뀜. 로그아웃 LNB 는 메뉴 6개가 같은 간격.
 - 같은 날 사용자 요청: **홈에서 유튜브 라이브 탑 50 섹션 삭제**(PC · 모바일) — 펀네이션 라이브 → 인기 Shorts 로 이어짐. 유튜브 라이브는 LNB · 라이브 페이지로 들어감.
 - 같은 날 사용자 요청: 2027 새해 이벤트 상세의 추첨 인원 50명 → **27명**.
+- 같은 날 사용자 요청: **LNB 맨 아래 카카오톡 배너("카카오톡에서 바로 해결하세요!")와 그 위 선 삭제**(전체 페이지, PC · 모바일) — 로그인 LNB 는 추천 크리에이터로 끝남. 9장 · 36장의 카카오 배너는 이걸로 바뀜.
+- 같은 날 사용자 결정: 기본 UI 서체를 **스포카 한 산스 Neo → 다시 Pretendard** 로(jsDelivr `orioncactus/pretendard@v1.3.9`, `--font-base`) — 5장 "2026-12-09 기본 UI 서체 → 스포카"는 폐기. SemiBold 600 · ExtraBold 800 · Black 900 이 제 두께로 보임. 그래픽 서체 · 크기 · 간격은 그대로. 이 문서의 "스포카"는 Pretendard 로 읽는다.
+- 같은 날 사용자 요청: 홈 맨 위 **공지 배너 첫 장에 "새해 첫 응원 / 나의 최애에게"** 추가(모두 8장) — "이벤트 참여하기 →", 누르면 2027 새해 이벤트 상세. 그림은 이벤트 보상 테두리 + 샘플 사진(`assets/v2/quick/00-newyear.webp`, 640×360) [구현 제안].
 
 # 25. 구현 규칙
 
