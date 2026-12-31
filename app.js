@@ -6006,6 +6006,13 @@ document.addEventListener("click", function (e) {
       return '<button type="button" class="' + (c[0] === val ? "is-on" : "") + '" aria-pressed="' + (c[0] === val) + '" data-tp="' + key + ":" + c[0] + '">' + c[1] + "</button>";
     }).join("") + "</div>";
   }
+  /* 정렬 방향 — 지금 방향의 화살표만 밝게, 누르면 뒤집힘 (2026-12-31 사용자 요청) */
+  function dirBtn() {
+    var up = ui.dir === "asc", t = ui.sort === "name" ? (up ? "가나다순" : "가나다 역순") : (up ? "오래된순" : "최신순");
+    return '<button type="button" class="tpick__dir is-' + ui.dir + '" data-tp="dir" aria-label="정렬 방향 바꾸기, 지금 ' + t + '" title="' + t + '">' +
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M5 13V3M2.5 5.5 5 3l2.5 2.5"/><path d="M11 3v10M8.5 10.5 11 13l2.5-2.5"/></svg></button>';
+  }
   function render(focusKey) {
     var old = panel.querySelector(".tpick__list"), y = old && focusKey && /^(title:|ring:|show)/.test(focusKey) ? old.scrollTop : 0;
     var html = '<span class="tpick__grip"></span><div class="tpick__head"><h2>칭호 · 프로필 테두리 변경</h2>' +
@@ -6013,10 +6020,12 @@ document.addEventListener("click", function (e) {
       tabs([["title", "칭호"], ["ring", "프로필 테두리"]], "main", ui.main, "tpick__tabs");
     if (ui.main === "title") {
       var list = TITLES.slice();
-      list.sort(ui.sort === "name" ? function (a, b) { return a.name.localeCompare(b.name, "ko", { numeric: true }); } : function (a, b) { return b.got.localeCompare(a.got); });
+      list.sort(function (a, b) {
+        return (ui.sort === "name" ? a.name.localeCompare(b.name, "ko", { numeric: true }) : a.got.localeCompare(b.got)) * (ui.dir === "asc" ? 1 : -1);
+      });
       html += '<button type="button" class="tpick__show" role="switch" aria-checked="' + pick.show + '" data-tp="show"><span><b>칭호 표시</b><small>' +
         (pick.show ? "닉네임과 함께 칭호를 보여줘요" : "칭호를 숨기고 닉네임만 보여줘요") + '</small></span><i aria-hidden="true"></i></button>' +
-        '<div class="tpick__titles"' + (pick.show ? "" : " inert") + '><div class="tpick__sort"><span>획득한 칭호 ' + list.length + "개</span>" + tabs([["date", "획득일순"], ["name", "이름순"]], "sort", ui.sort, "") + "</div>" +
+        '<div class="tpick__titles"' + (pick.show ? "" : " inert") + '><div class="tpick__sort"><span>획득한 칭호 ' + list.length + "개</span>" + tabs([["date", "획득일순"], ["name", "이름순"]], "sort", ui.sort, "").replace(/<\/div>$/, dirBtn() + "</div>") + "</div>" +
         '<div class="tpick__list">' + list.map(row).join("") + "</div></div>";
     } else {
       html += '<div class="tpick__list tpick__rings">' + RINGS.map(function (r) {
@@ -6031,7 +6040,7 @@ document.addEventListener("click", function (e) {
     (f || panel).focus({ preventScroll: true });
   }
   function open() {
-    ui = { main: "title", sort: "date" };
+    ui = { main: "title", sort: "date", dir: "desc" };
     pick = { title: cur.title, ring: cur.ring, show: cur.show };
     pop.hidden = false;
     render();
@@ -6074,7 +6083,12 @@ document.addEventListener("click", function (e) {
       pick[k] = v;
       paint(pick);
       if (k === "ring" && ringOf(v)[3]) toast("미리보기예요 · " + ringOf(v)[3], true);
-    } else ui[k] = v;
+    } else if (k === "dir") {
+      ui.dir = ui.dir === "asc" ? "desc" : "asc";
+    } else {
+      if (k === "sort" && v !== ui.sort) ui.dir = v === "name" ? "asc" : "desc"; /* 기준을 바꾸면 최신순 · 가나다순부터 */
+      ui[k] = v;
+    }
     render(key);
   });
   /* 바깥을 누르면 닫힘 (다시 그리면 눌린 요소가 사라지므로 누르는 순간에 판단) */

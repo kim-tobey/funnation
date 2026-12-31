@@ -20234,6 +20234,9 @@ button.subnav__tab {
 .tpick__sort div { display: flex; gap: 12px; }
 .tpick__sort button { height: 24px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; color: var(--tp-sub); }
 .tpick__sort button.is-on { font-weight: 700; color: var(--tp-strong); }
+.tpick__sort .tpick__dir { display: grid; place-items: center; width: 24px; margin: 0 -4px 0 -8px; border-radius: 4px; }
+.tpick__dir path { opacity: .4; }
+.tpick__dir.is-asc path:first-child, .tpick__dir.is-desc path:last-child { opacity: 1; stroke: var(--tp-strong); }
 .tpick__list { flex: 1 1 0; min-height: 0; margin: 0 -8px 0 0; padding-right: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--tp-line) transparent; }
 .tpick__row { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 60px; padding: 7px 11px; border: 1px solid transparent; border-radius: 10px; background: none; text-align: left; color: inherit; }
 .tpick__row.is-on { border-color: var(--color-brand-primary); background: rgba(74, 146, 255, 0.14); }
@@ -20392,3 +20395,17 @@ button.subnav__tab {
 /* 로그아웃 LNB — 고객지원 ↔ 명예의 전당 사이 선 없이 한 묶음처럼 (2026-12-31 사용자 요청) */
 [data-auth="out"] .lnb__rule:has(+ .profile) { display: none; }
 [data-auth="out"]:not([data-lnb="mini"]) .profile + .lnb__menu { margin-top: -15px; } /* 메뉴 사이 간격과 같게 — .lnb__content gap 15 상쇄 */
+
+/* ============================================================
+   2뎁스 메뉴 선택 표시 = 알약 (2026-12-31 사용자 요청) — 모든 페이지, PC 만.
+   색 · 글자는 라이브 필터 칩과 같게, 높이는 제목 줄에 맞춰 32. 모바일은 화면 폭을 나눠 쓰는 밑줄 그대로
+   ============================================================ */
+@media (min-width: 768px) {
+  .page .subnav__tabs { align-items: center; gap: 8px; margin-left: 10px; }
+  .page .subnav__tab {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 0; border-radius: 9999px;
+    background: var(--chip); font-size: 14px; font-weight: 500; line-height: 20px; color: var(--chip-text);
+  }
+  .page .subnav__tab:not(.subnav__tab--active):hover { background: var(--chip-alt); color: var(--text-strong); }
+  .page .subnav__tab--active { background: var(--color-brand-primary); font-weight: 700; color: #fff; }
+}
