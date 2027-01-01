@@ -577,7 +577,7 @@ ul {
 .me-pop__theme { position: relative; }
 .me-pop__theme::before,
 .me-pop__theme::after { content: ""; position: absolute; border-radius: 9999px; }
-.me-pop__theme::before { top: 6px; right: 8px; width: 44px; height: 24px; background: #c3cad6; transition: background 0.18s ease; }
+.me-pop__theme::before { top: 6px; right: 8px; width: 44px; height: 24px; background: var(--color-border-400); transition: background 0.18s ease; }
 .me-pop__theme::after { top: 9px; right: 31px; width: 18px; height: 18px; background: #fff; transition: transform 0.18s ease; }
 .me-pop__theme[aria-checked="true"]::before { background: var(--color-brand-primary); }
 .me-pop__theme[aria-checked="true"]::after { transform: translateX(20px); }

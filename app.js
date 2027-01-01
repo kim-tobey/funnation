@@ -3918,9 +3918,9 @@ document.addEventListener("click", function (e) {
   }, true);
   window.addEventListener("resize", close);
 
-  // 다크 모드 토글(켜짐 = 다크 · 꺼짐 = 라이트) — 이 브라우저에 저장
+  // 밝은 테마 토글(켜짐 = 라이트 · 꺼짐 = 다크, 로그아웃 LNB 와 같음) — 이 브라우저에 저장
   function syncTheme() {
-    themeBtn.setAttribute("aria-checked", root.getAttribute("data-theme") === "light" ? "false" : "true");
+    themeBtn.setAttribute("aria-checked", root.getAttribute("data-theme") === "light" ? "true" : "false");
   }
   themeBtn.addEventListener("click", function () { window.FunThemeToggle(); });
   new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
